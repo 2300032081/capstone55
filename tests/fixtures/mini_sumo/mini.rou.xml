@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Minimal SUMO route file for testing -->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <!-- Vehicle type -->
+    <vType id="car" accel="2.6" decel="4.5" sigma="0.5" length="5.0" minGap="2.5" maxSpeed="13.89"/>
+    
+    <!-- Route: straight corridor across network -->
+    <route id="route_straight" edges="A0B0 B0C0 C0D0 D0E0"/>
+    
+    <!-- Flow of vehicles -->
+    <flow id="flow_0" type="car" route="route_straight" begin="0" end="180" vehsPerHour="600"/>
+</routes>

@@ -1,0 +1,55 @@
+# ROBO-28 Pinned Dependencies
+# Generated: 2026-10-25
+# Python: 3.11.9
+# SUMO: 1.27.1
+
+# Configuration and validation
+pyyaml==6.0.3
+pydantic==2.14.1
+pydantic-core==2.50.1
+
+# Data processing and analysis
+pandas==3.1.0
+numpy==2.4.6
+scipy==1.17.1
+
+# Visualization
+matplotlib==3.11.2
+seaborn==0.13.2
+
+# Optimization (for calibration)
+optuna==5.0.0
+alembic==1.17.0
+sqlalchemy==2.1.6
+
+# Testing
+pytest==9.1.1
+pytest-cov==7.1.0
+
+# Supporting packages
+colorlog==6.10.1
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.57.1
+greenlet==4.0.1
+iniconfig==2.1.0
+kiwisolver==1.5.0
+Mako==1.3.11
+MarkupSafe==3.0.2
+packaging==26.3
+pillow==13.0.0
+pluggy==1.7.0
+pyparsing==3.3.3
+python-dateutil==3.0.0
+pytz==2026.1
+six==1.17.0
+tqdm==4.70.1
+typing-extensions==4.16.0
+typing-inspection==0.4.4
+tzdata==2026.5
+
+# SUMO integration
+# Note: traci and sumolib come with SUMO installation (version 1.27.1)
+# They are not available via pip; SUMO_HOME must be set
+# traci==0.0.0 (from SUMO 1.27.1)
+# sumolib==1.27.1 (from SUMO 1.27.1)

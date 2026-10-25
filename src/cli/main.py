@@ -21,7 +21,16 @@ def not_implemented(phase: int):
     sys.exit(2)
 
 
-# ==================== DATASETS COMMANDS ====================
+# ==================== ENV COMMANDS ====================
+
+def cmd_env_check(args):
+    """Check environment and dependencies"""
+    import subprocess
+    result = subprocess.run(
+        [sys.executable, "scripts/verify_environment.py"],
+        cwd=Path(__file__).parent.parent.parent
+    )
+    sys.exit(result.returncode)
 
 def cmd_datasets_list(args):
     """List available datasets"""
@@ -125,6 +134,13 @@ def create_parser():
     )
     
     subparsers = parser.add_subparsers(dest="command_group", help="Command groups")
+    
+    # ==================== ENV ====================
+    env_parser = subparsers.add_parser("env", help="Environment checks")
+    env_sub = env_parser.add_subparsers(dest="env_command")
+    
+    env_check = env_sub.add_parser("check", help="Check environment and dependencies")
+    env_check.set_defaults(func=cmd_env_check)
     
     # ==================== DATASETS ====================
     datasets_parser = subparsers.add_parser("datasets", help="Dataset management")
