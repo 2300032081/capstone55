@@ -115,13 +115,33 @@ class EnvironmentVerifier:
         
         try:
             module = __import__(module_name)
-            version = getattr(module, '__version__', 'unknown')
+            
+            # Try to get version from package metadata first
+            version = None
+            try:
+                import importlib.metadata
+                version = importlib.metadata.version(package_name)
+            except (importlib.metadata.PackageNotFoundError, Exception):
+                pass
+            
+            # Fall back to __version__ attribute
+            if not version or version == '0.0.0':
+                version = getattr(module, '__version__', None)
+            
+            # If still no version, mark as UNKNOWN
+            if not version or version == '0.0.0':
+                version = 'UNKNOWN'
+                status = 'WARN'
+                message = f"{package_name} importable but version UNKNOWN"
+            else:
+                status = 'PASS'
+                message = f"{package_name} {version} importable"
             
             return EnvironmentCheck(
                 name=package_name,
-                status="PASS",
+                status=status,
                 version=version,
-                message=f"{package_name} {version} importable"
+                message=message
             )
         except ImportError as e:
             return EnvironmentCheck(
@@ -213,7 +233,7 @@ class EnvironmentVerifier:
         print("SUMMARY")
         print("=" * 70)
         
-        for status in ['PASS', 'FAIL', 'MISSING', 'BLOCKED', 'NOT_CHECKED']:
+        for status in ['PASS', 'WARN', 'FAIL', 'MISSING', 'BLOCKED', 'NOT_CHECKED']:
             count = status_counts.get(status, 0)
             if count > 0:
                 print(f"  {status}: {count}")
@@ -235,6 +255,9 @@ class EnvironmentVerifier:
             else:
                 print("[PARTIAL] Some components missing or failed")
                 return 1
+        elif status_counts.get('WARN', 0) > 0:
+            print("[PASS] All environment checks passed (with warnings)")
+            return 0
         else:
             print("[PASS] All environment checks passed")
             return 0

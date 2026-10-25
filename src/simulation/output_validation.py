@@ -97,39 +97,50 @@ def validate_simulation_outputs(
     error_messages = []
     trip_count = 0
     
-    # Check tripinfo.xml
+    # Check tripinfo.xml (look for both patterns: run_*_tripinfo.xml or tripinfo.xml)
     if require_tripinfo:
-        tripinfo_file = output_dir / "tripinfo.xml"
-        is_valid = validate_xml_file(tripinfo_file)
-        files_checked['tripinfo.xml'] = is_valid
+        # Try to find tripinfo file
+        tripinfo_candidates = list(output_dir.glob("*tripinfo.xml"))
         
-        if not is_valid:
-            if not tripinfo_file.exists():
-                error_messages.append(f"Required file not found: {tripinfo_file}")
-            elif tripinfo_file.stat().st_size == 0:
-                error_messages.append(f"File is empty: {tripinfo_file}")
-            else:
-                error_messages.append(f"File is not valid XML: {tripinfo_file}")
+        if not tripinfo_candidates:
+            error_messages.append(f"Required tripinfo file not found in {output_dir}")
+            files_checked['tripinfo.xml'] = False
         else:
-            trip_count = count_trips(tripinfo_file)
-            if trip_count < min_trips:
-                error_messages.append(
-                    f"Insufficient trips: found {trip_count}, required {min_trips}"
-                )
+            # Use first matching tripinfo file
+            tripinfo_file = tripinfo_candidates[0]
+            is_valid = validate_xml_file(tripinfo_file)
+            files_checked[tripinfo_file.name] = is_valid
+            
+            if not is_valid:
+                if tripinfo_file.stat().st_size == 0:
+                    error_messages.append(f"File is empty: {tripinfo_file}")
+                else:
+                    error_messages.append(f"File is not valid XML: {tripinfo_file}")
+            else:
+                trip_count = count_trips(tripinfo_file)
+                if trip_count < min_trips:
+                    error_messages.append(
+                        f"Insufficient trips: found {trip_count}, required {min_trips}"
+                    )
     
     # Check summary.xml
     if require_summary:
-        summary_file = output_dir / "summary.xml"
-        is_valid = validate_xml_file(summary_file)
-        files_checked['summary.xml'] = is_valid
+        # Try to find summary file
+        summary_candidates = list(output_dir.glob("*summary.xml"))
         
-        if not is_valid:
-            if not summary_file.exists():
-                error_messages.append(f"Required file not found: {summary_file}")
-            elif summary_file.stat().st_size == 0:
-                error_messages.append(f"File is empty: {summary_file}")
-            else:
-                error_messages.append(f"File is not valid XML: {summary_file}")
+        if not summary_candidates:
+            error_messages.append(f"Required summary file not found in {output_dir}")
+            files_checked['summary.xml'] = False
+        else:
+            summary_file = summary_candidates[0]
+            is_valid = validate_xml_file(summary_file)
+            files_checked[summary_file.name] = is_valid
+            
+            if not is_valid:
+                if summary_file.stat().st_size == 0:
+                    error_messages.append(f"File is empty: {summary_file}")
+                else:
+                    error_messages.append(f"File is not valid XML: {summary_file}")
     
     # Determine overall validity
     valid = len(error_messages) == 0

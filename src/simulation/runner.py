@@ -130,6 +130,14 @@ def run_sumo(
     if seed is not None:
         sumo_cmd.extend(["--seed", str(seed)])
     
+    # Override output file locations to write to output_dir
+    tripinfo_file = output_dir / f"{run_id}_tripinfo.xml"
+    summary_file = output_dir / f"{run_id}_summary.xml"
+    sumo_cmd.extend([
+        "--tripinfo-output", str(tripinfo_file),
+        "--summary-output", str(summary_file)
+    ])
+    
     # Open log file
     log_fh = open(log_file, 'w', encoding='utf-8')
     

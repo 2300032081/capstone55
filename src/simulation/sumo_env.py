@@ -100,7 +100,22 @@ def get_traci_version() -> Optional[str]:
     """
     try:
         import traci
-        return getattr(traci, '__version__', 'unknown')
+        # Try to get version from package metadata first
+        try:
+            import importlib.metadata
+            version = importlib.metadata.version('traci')
+            if version and version != '0.0.0':
+                return version
+        except (importlib.metadata.PackageNotFoundError, Exception):
+            pass
+        
+        # Try __version__ attribute
+        version = getattr(traci, '__version__', None)
+        if version and version != '0.0.0':
+            return version
+        
+        # TraCI doesn't have reliable version, return UNKNOWN
+        return 'UNKNOWN'
     except ImportError:
         return None
 
@@ -114,7 +129,22 @@ def get_sumolib_version() -> Optional[str]:
     """
     try:
         import sumolib
-        return getattr(sumolib, '__version__', 'unknown')
+        # Try to get version from package metadata first
+        try:
+            import importlib.metadata
+            version = importlib.metadata.version('sumolib')
+            if version and version != '0.0.0':
+                return version
+        except (importlib.metadata.PackageNotFoundError, Exception):
+            pass
+        
+        # Try __version__ attribute
+        version = getattr(sumolib, '__version__', None)
+        if version:
+            return version
+        
+        # sumolib doesn't have reliable version, return UNKNOWN
+        return 'UNKNOWN'
     except ImportError:
         return None
 
@@ -179,12 +209,12 @@ def check_sumo_environment() -> SumoEnvironment:
     
     return SumoEnvironment(
         sumo_home=sumo_home,
-        sumo_version=sumo_version or "unknown",
+        sumo_version=sumo_version or "UNKNOWN",
         sumo_gui_version=sumo_gui_version or "not_found",
-        netconvert_version=netconvert_version or "unknown",
-        netgenerate_version=netgenerate_version or "unknown",
-        traci_version=traci_version or "unknown",
-        sumolib_version=sumolib_version or "unknown",
+        netconvert_version=netconvert_version or "UNKNOWN",
+        netgenerate_version=netgenerate_version or "UNKNOWN",
+        traci_version=traci_version or "UNKNOWN",
+        sumolib_version=sumolib_version or "UNKNOWN",
         tools_on_path=sumo_version is not None
     )
 
