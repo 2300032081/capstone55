@@ -1,0 +1,43 @@
+ID,source_doc,source_section,requirement_text,type,phase,evidence_file,status
+O1,ROBO-28_Actual_Project_Plan.docx,Objectives,"Week 1-2: Dataset procurement and baseline simulation setup",functional,0-2,docs/00_requirements/verification_log.md,NOT_STARTED
+O2,ROBO-28_Actual_Project_Plan.docx,Objectives,"Week 3-4: Calibration framework implementation",functional,3-5,docs/calibration/calibration_verification.md,NOT_STARTED
+O3,ROBO-28_Actual_Project_Plan.docx,Objectives,"Week 5-6: AV behavior modeling and simulation experiments",functional,6-10,results/experiments/experiment_log.md,NOT_STARTED
+O4,ROBO-28_Actual_Project_Plan.docx,Objectives,"Week 7-8: Analysis of calibration-to-conclusion sensitivity",scientific,11-14,results/analysis/sensitivity_analysis.md,NOT_STARTED
+O5,ROBO-28_Actual_Project_Plan.docx,Objectives,"Week 9-12: Documentation and final deliverables",process,15-17,reports/final_report.md,NOT_STARTED
+NT1,ROBO-28_Actual_Project_Plan.docx,Non-Technical,"All code and documentation version-controlled in Git",process,0,docs/00_requirements/git_verification.md,NOT_STARTED
+NT2,ROBO-28_Actual_Project_Plan.docx,Non-Technical,"Reproducible results with documented random seeds and versions",scientific,0-17,docs/reproducibility/reproducibility_log.md,NOT_STARTED
+NT3,ROBO-28_Actual_Project_Plan.docx,Non-Technical,"Separation of raw data, processed data, and results directories",process,0,docs/00_requirements/directory_verification.md,NOT_STARTED
+NT4,ROBO-28_Actual_Project_Plan.docx,Non-Technical,"Calibration parameter ranges documented with scientific justification",scientific,3-5,docs/calibration/parameter_justification.md,NOT_STARTED
+NT5,ROBO-28_Actual_Project_Plan.docx,Non-Technical,"Independent validation using held-out data",scientific,11-14,results/validation/holdout_validation.md,NOT_STARTED
+KPI1,ROBO-28_Actual_Project_Plan.docx,KPIs,"Calibration fit quality: minimum score on 0-100 rubric per plan",scientific,5,results/calibration/fit_quality_log.md,NOT_STARTED
+KPI2,ROBO-28_Actual_Project_Plan.docx,KPIs,"Conclusion stability: minimum score on 0-100 rubric per plan",scientific,14,results/analysis/stability_scores.md,NOT_STARTED
+KPI3,ROBO-28_Actual_Project_Plan.docx,KPIs,"Independent data agreement: percentage as defined per plan",scientific,14,results/validation/agreement_scores.md,NOT_STARTED
+KPI4,ROBO-28_Actual_Project_Plan.docx,KPIs,"Safe-recovery success rate: percentage as defined per plan",functional,10,results/experiments/safety_log.md,NOT_STARTED
+KPI5,ROBO-28_Actual_Project_Plan.docx,KPIs,"Safety-envelope violations: count/rate as defined per plan",functional,10,results/experiments/violation_log.md,NOT_STARTED
+D1,ROBO-28_Actual_Project_Plan.docx,Deliverables,"Dataset procurement and validation documentation",functional,2,data/datasets/procurement_report.md,NOT_STARTED
+D2,ROBO-28_Actual_Project_Plan.docx,Deliverables,"Calibration framework with at least 3 alternative calibrations",functional,5,src/calibration/README.md,NOT_STARTED
+D3,ROBO-28_Actual_Project_Plan.docx,Deliverables,"Two AV behavior modeling approaches (A and B) implemented",functional,8,src/av_models/README.md,NOT_STARTED
+D4,ROBO-28_Actual_Project_Plan.docx,Deliverables,"Simulation experiment matrix executed with logged results",functional,10,results/experiments/experiment_matrix.md,NOT_STARTED
+D5,ROBO-28_Actual_Project_Plan.docx,Deliverables,"Sensitivity analysis report with AC-1 through AC-4 criteria",scientific,14,results/analysis/sensitivity_report.md,NOT_STARTED
+D6,ROBO-28_Actual_Project_Plan.docx,Deliverables,"Independent validation results on held-out data",scientific,14,results/validation/validation_report.md,NOT_STARTED
+D7,ROBO-28_Actual_Project_Plan.docx,Deliverables,"Final project report with all findings and reproducibility documentation",process,17,reports/final_report.md,NOT_STARTED
+GATE1,ROBO-28_Actual_Project_Plan.docx,Gates,"Gate 1: Dataset procured, baseline simulation verified, smoke tests pass",functional,2,docs/gates/gate1_checklist.md,NOT_STARTED
+GATE2,ROBO-28_Actual_Project_Plan.docx,Gates,"Gate 2: Calibration framework operational, at least 3 calibrations run successfully",functional,5,docs/gates/gate2_checklist.md,NOT_STARTED
+GATE3,ROBO-28_Actual_Project_Plan.docx,Gates,"Gate 3: Both AV approaches implemented, end-to-end simulation test passes",functional,8,docs/gates/gate3_checklist.md,NOT_STARTED
+GATE4,ROBO-28_Actual_Project_Plan.docx,Gates,"Gate 4: Full experiment matrix complete, all KPIs measured, validation on held-out data complete",scientific,14,docs/gates/gate4_checklist.md,NOT_STARTED
+AV_LEVEL_0,ROBO-28_Actual_Project_Plan.docx,AV_Levels,"Baseline: 0% AV penetration (human-only traffic)",functional,6,config/av_scenarios/av_0pct.json,NOT_STARTED
+AV_LEVEL_25,ROBO-28_Actual_Project_Plan.docx,AV_Levels,"Low penetration: 25% AV in traffic mix",functional,7,config/av_scenarios/av_25pct.json,NOT_STARTED
+AV_LEVEL_50,ROBO-28_Actual_Project_Plan.docx,AV_Levels,"Medium penetration: 50% AV in traffic mix",functional,8,config/av_scenarios/av_50pct.json,NOT_STARTED
+AV_LEVEL_75,ROBO-28_Actual_Project_Plan.docx,AV_Levels,"High penetration: 75% AV in traffic mix",functional,9,config/av_scenarios/av_75pct.json,NOT_STARTED
+AV_LEVEL_100,ROBO-28_Actual_Project_Plan.docx,AV_Levels,"Full automation: 100% AV (AV-only traffic)",functional,10,config/av_scenarios/av_100pct.json,NOT_STARTED
+AV_APPROACH_A,Master_Prompt,AV_Modeling,"Implement AV Approach A with documented trade-offs",functional,6-8,src/av_models/approach_a/README.md,NOT_STARTED
+AV_APPROACH_B,Master_Prompt,AV_Modeling,"Implement AV Approach B with documented trade-offs",functional,6-8,src/av_models/approach_b/README.md,NOT_STARTED
+AV_TRADEOFF_DOC,Master_Prompt,AV_Modeling,"Document trade-offs between Approach A and Approach B",scientific,8,docs/av_models/approach_comparison.md,NOT_STARTED
+INDEPENDENT_ORACLE,Master_Prompt,Validation,"Implement independent oracle for validation",scientific,11-13,src/validation/oracle.py,NOT_STARTED
+HOLDOUT_SPLIT,Master_Prompt,Validation,"Maintain held-out data split never used in calibration",scientific,2,data/datasets/holdout_split_log.md,NOT_STARTED
+DATASET_NGSIM,Master_Prompt,Datasets,"NGSIM I-80 dataset as primary analysis corridor",functional,1-2,data/datasets/ngsim_i80/README.md,NOT_STARTED
+DATASET_TAPAS,Master_Prompt,Datasets,"TAPASCologne dataset (optional additional corridor)",functional,1-2,data/datasets/tapas_cologne/README.md,NOT_STARTED
+DATASET_SUMO_EXAMPLE,Master_Prompt,Datasets,"SUMO example network for smoke testing",functional,0-1,data/datasets/sumo_example/README.md,NOT_STARTED
+CLI_INTERFACE,Master_Prompt,Interface,"Command-line interface for all experiments and calibrations",functional,3-5,src/cli/README.md,NOT_STARTED
+GUI_OPTIONAL,Master_Prompt,Interface,"Optional GUI for visualization (not required for acceptance)",functional,11-14,src/gui/README.md,NOT_STARTED
+MIN_3_CALIBRATIONS,Master_Prompt,Calibration,"Minimum 3 alternative calibration parameter sets, configurable count",functional,4-5,config/calibration/calibration_sets.json,NOT_STARTED

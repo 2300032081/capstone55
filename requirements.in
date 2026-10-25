@@ -1,0 +1,30 @@
+# ROBO-28 Core Dependencies
+# Python >=3.11 required
+
+# Configuration and validation
+pyyaml
+pydantic>=2.0
+
+# Data processing and analysis
+pandas
+numpy
+scipy
+
+# Visualization
+matplotlib
+seaborn
+
+# Optimization (for calibration)
+optuna
+
+# Testing
+pytest
+pytest-cov
+
+# SUMO integration
+# Note: traci and sumolib come with SUMO installation
+# They are not available via pip; SUMO_HOME must be set
+# These are listed here for documentation but will not be pip-installed
+
+# traci (from SUMO)
+# sumolib (from SUMO)

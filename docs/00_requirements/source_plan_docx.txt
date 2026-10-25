@@ -1,0 +1,141 @@
+ROBO-28
+Traffic Simulation Calibration
+for Autonomous Transport Studies
+Full Two-Semester Project Plan (CP1 + CP2)
+Prepared from the supplied ROBO-28_Project_Plan.md.pdf.
+1. Project Summary
+Problem: Studies of how autonomous vehicles (AVs) affect traffic often calibrate microscopic simulations only against aggregate flow, such as total throughput. This can leave car-following and lane-changing parameters underdetermined. Two simulations may match observed flow but produce different conclusions about AV benefits.
+Project objective: Build a SUMO traffic simulation, introduce AVs as the O2 reference, develop a method that finds alternative calibrations fitting the same observed data equally well (O3), and test whether AV-benefit conclusions remain stable when re-derived under those alternative calibrations (O4/O5). If conclusions change with calibration choice, that is a central research finding.
+Viva pitch from the source plan: “We show that conclusions about autonomous vehicle benefits in traffic simulations are not robust — they depend on calibration choices that standard flow-matching calibration never constrains, and we built a framework to detect and quantify this.”
+2. Technology Stack
+Estimated cost in the source plan: ₹0–3,000. SUMO, Python and libraries are free; optional cloud compute may incur cost if local hardware is slow. A college lab machine or free Google Colab CPU tier is suggested as a possible fallback.
+3. Environment Setup (Week 0)
+Install SUMO using the official SUMO repository or the platform-appropriate package/installer.
+Verify that SUMO_HOME is configured; it is needed for TraCI imports.
+Install the Python packages: traci, sumolib, pandas, numpy, scipy, matplotlib and optuna.
+Choose a small real road network: SUMO OSM Web Wizard to import a real corridor/intersection (recommended in the source plan), or an official SUMO example network.
+Create a GitHub repository with README, requirements.txt and folders such as /networks, /scripts, /data and /results from the beginning.
+4. Semester VII (CP1) — Problem + Reference (~14 weeks)
+O1 — Validate the problem and freeze the engineering contract (Weeks 1–3)
+Goal: Demonstrate that the underdetermination problem is present on the project network before building the more complex system.
+Week 1: Select/build a small road network (single corridor or intersection; 3–6 lanes rather than a whole city) and run a human-driver-only baseline in SUMO.
+Week 2: Obtain a public traffic-flow dataset for calibration and create a source-to-claim map explaining which claims the dataset supports and what it does not establish.
+Week 3: Calibrate to aggregate throughput only (naive calibration). Manually demonstrate at least two different parameter sets (e.g. accel, decel, tau, minGap) that achieve the same throughput.
+Gate 1 checklist: stakeholder/beneficiary statement; risk register (including fallback to a synthetic ground-truth network if SUMO cannot reproduce the effect); architecture decision record explaining SUMO versus alternatives such as VISSIM/CityFlow; requirements document.
+O2 — Build the reproducible reference (Weeks 4–8)
+Goal: Introduce AVs into the simulation and establish the O2 reference baseline.
+Weeks 4–5: Implement AV behavior. Compare at least two approaches and document the trade-off: Approach A uses SUMO built-in CACC or adjusted Krauss/IDM parameters to represent more consistent/cautious AV behavior; Approach B uses a custom TraCI-controlled AV behavior script.
+Week 6: Run mixed-autonomy scenarios at 0%, 25%, 50%, 75% and 100% AV penetration; record throughput, travel time and other selected metrics.
+Week 7: Build an independent oracle (a simple analytical or hand-calculated expected result, such as theoretical maximum throughput at a specified penetration) to sanity-check the simulation.
+Week 8: Package the baseline as executable fixtures so one command reproduces results; write unit tests, including throughput behavior and unusual/invalid inputs.
+Gate 2 checklist: baseline calibration-fit score, resource profile (runtime/resource use), failure log and D2 deliverable draft.
+CP1 wrap-up (Weeks 9–14)
+Weeks 9–11: Buffer and polish; write CP1 report and prepare a SUMO-GUI demo/recording showing mixed-autonomy traffic.
+Weeks 12–14: CP1 submission, presentation preparation and response to panel feedback before CP2.
+5. Semester VIII (CP2) — Contribution + System + Acceptance (~14 weeks)
+O3 — Engineer the differentiating contribution (Weeks 1–5)
+Goal: Find alternative calibrations that match the same observed flow data as the O2 baseline but differ in underlying parameters.
+Weeks 1–2: Define the search space of free parameters (e.g. tau, accel, decel, minGap, lcStrategic, lcCooperative) and a fitness function measuring agreement with observed throughput/speed.
+Week 3: Implement Optuna (Bayesian optimization) or a genetic algorithm. Use multiple seeds/starting points to find multiple parameter sets above a pre-defined acceptable-fit threshold.
+Week 4: Re-run the O2 mixed-autonomy experiments for each alternative calibration and record the AV-benefit conclusion (whether and how much throughput changes with AV percentage).
+Week 5: Perform an ablation: compare calibration against aggregate flow alone with calibration that also matches a secondary measure such as speed variance or headway distribution. Assess whether the alternative-calibration set narrows and conclusions stabilize.
+Gate 3 checklist: baseline-versus-candidate comparison table, uncertainty reporting, condition-wise failure analysis and D3 draft.
+O4 — Integrate the complete system (Weeks 6–9)
+Goal: Connect the components into one operable pipeline suitable for a live demonstration.
+Weeks 6–7: Build a single-command pipeline (run_experiment.py or equivalent) that loads the network, runs baseline calibration, searches alternative calibrations, tests mixed-autonomy scenarios under each calibration, and automatically produces comparison reports/plots.
+Week 8: Add an operator interface: a CLI with configuration file or a lightweight Streamlit dashboard showing calibration-fit scores and conclusion-stability plots.
+Week 9: Add degraded-mode handling for optimizer non-convergence or SUMO crashes, including retry logic, logging and safe partial-result saving.
+Gate 4 checklist: documented interface contracts, telemetry/logging and a demonstrated degraded-mode/recovery path.
+O5 — Independent acceptance and validation (Weeks 10–13)
+Goal: Test whether conclusions are robust, or demonstrate honestly that they are not robust.
+Week 10: Hold out a portion of the traffic dataset that was never used for calibration; use it as independent evidence to validate whether conclusions that appeared robust across alternative calibrations also hold on the held-out data.
+Week 11: Run all five mandatory negative tests (NT1–NT5) as scripted fixtures.
+Week 12: Obtain independent review from a professor outside the immediate guide or a peer team.
+Week 13: Finalize the KPI table (baseline versus achieved), document limitations and residual risks honestly.
+Week 14: Buffer, final report, demo video and viva preparation.
+6. Mandatory Negative Tests (NT1–NT5)
+7. Datasets
+PeMS (Caltrans Performance Measurement System): free freeway loop-detector flow data; described in the source plan as well documented.
+SUMO example scenarios, such as TAPASCologne or official SUMO documentation/tutorial networks with real-world calibrated demand.
+OpenStreetMap + SUMO OSM Web Wizard to build a real network; an Indian city road segment is an option for local relevance.
+Optional NGSIM: a US Federal Highway Administration vehicle-trajectory dataset; provides finer-grained car-following data but is heavier to process.
+Source-plan recommendation: use TAPASCologne or a similarly pre-packaged scenario as the primary corridor to save network-building time, and PeMS-style flow counts as independent held-out validation data.
+8. KPI Tracking
+Important requirement from the source plan: freeze the 0–100 rubric criteria before running O2. Do not define acceptable calibration fit after viewing results.
+9. Team and Role Split
+For a solo project, the source plan recommends completing O1–O2 independently, trimming O3 to 2–3 alternative calibrations rather than a full search-space sweep, and skipping the Streamlit dashboard in favor of static plots if needed to protect the timeline.
+10. Major Risks and Mitigations
+11. Deliverables Checklist (D1–D7)
+12. Viva and Demo Guidance
+Lead with a visual: side-by-side SUMO-GUI recordings of the same network under two different equally fitting calibrations, showing different AV-benefit outcomes.
+Frame the finding as a methodological contribution to safety/reliability, not merely a coding exercise.
+Keep the KPI table and negative-test results ready as a single summary slide; be prepared to explain whether the system passes its own acceptance criteria.
+Implementation note
+This document preserves the objectives, semester sequence, tools, tests, datasets, KPI targets and deliverables in the supplied project-plan PDF. It is a plan, not evidence that any stage has been completed. Any mapping from this plan to the current ROBO-28 repository should be performed separately and verified against actual files and experiment outputs.
+
+[TABLE 1]
+Core research question: Can different microscopic traffic-model calibrations fit the same observed traffic data yet lead to different conclusions about autonomous-vehicle (AV) benefits?
+[END TABLE]
+
+
+[TABLE 2]
+Layer | Tool | Purpose
+Simulator | Eclipse SUMO | Free, open-source microscopic traffic simulator.
+Control/API | TraCI (Python) | Script SUMO, inject AVs and collect live metrics.
+Calibration | SciPy optimization, DEAP genetic algorithm, or Optuna Bayesian optimization | Search alternative parameter sets that fit observed flow.
+Data handling | pandas, NumPy | Process traffic-flow datasets and simulation outputs.
+Statistics/visualization | matplotlib, seaborn, scipy.stats | Compare calibrations and plot conclusion stability.
+Version control | Git + GitHub | Reproducibility deliverables (D6).
+Documentation | Markdown / LaTeX (Overleaf) | Final report and D7 deliverables.
+[END TABLE]
+
+
+[TABLE 3]
+ID | Fault injected | Expected safe behavior
+NT1 | Leave calibration parameters fully free / unconstrained. | Flag the problem as underdetermined instead of silently treating one conclusion as ground truth.
+NT2 | Two equally fitting calibrations produce different AV-benefit conclusions. | Detect and explicitly report the disagreement; do not average it away.
+NT3 | Throughput matches in a correct and a clearly wrong scenario. | Detect the issue using a secondary metric such as speed distribution, rather than relying only on throughput.
+NT4 | Inject sensor/data noise or dropout into observed flow data. | Degrade gracefully, flag reduced confidence and avoid crashing.
+NT5 | Use a car-following model that omits important real-world dynamics, e.g. disable reaction-time delay. | Detect instability or unrealistic behavior in outputs.
+[END TABLE]
+
+
+[TABLE 4]
+KPI | Target | Baseline (O2) | Result (O3+)
+Conclusion stability across calibrations | ≥ 80/100 rubric score | To be filled | To be filled
+Calibration fit to observed flow | ≥ 80/100 rubric score | To be filled | To be filled
+Independent data agreement | ≥ baseline + 3 percentage points | To be filled | To be filled
+Safe-recovery success under injected faults | ≥ baseline + 3 percentage points | To be filled | To be filled
+Safety-envelope violations | 0 | To be filled | To be filled
+[END TABLE]
+
+
+[TABLE 5]
+Role | Responsibilities
+Simulation & network lead | SUMO network setup, AV behavior implementation and TraCI scripting.
+Calibration/optimization lead | Optuna/genetic search, fitness-function design and sensitivity analysis.
+Data & validation lead | Dataset sourcing, held-out split, statistical comparison and negative tests.
+Integration & documentation lead | Pipeline wiring, CLI/dashboard, reproducibility package and report/deliverables.
+[END TABLE]
+
+
+[TABLE 6]
+Risk | Mitigation
+Optimizer does not converge / takes too long | Cap search iterations early and use a small network rather than a city-scale model.
+Underdetermination effect cannot be found on the selected network | Use a synthetic ground-truth network as a pilot/fallback: inject known parameters, hide them and test whether calibration recovers them.
+TraCI/Python version mismatch | Pin exact SUMO, Python and library versions in requirements.txt from Week 0.
+Insufficient time for O5 | Timebox O3; three well-documented alternative calibrations are preferable to 20 rushed ones.
+[END TABLE]
+
+
+[TABLE 7]
+Deliverable | Required content
+D1 | Problem charter, requirements, architecture decision record and source-to-claim map.
+D2 | Reproducible O2 baseline: fixtures, independent oracle, tests and results.
+D3 | O3 alternative-calibration subsystem: design rationale and comparative evidence.
+D4 | Integrated pipeline: CLI/dashboard, configuration, degraded mode and recovery.
+D5 | Acceptance harness: AC-1 to AC-4, all KPIs, all five negative tests, automated.
+D6 | GitHub repository, evidence manifest, install/operating guide and reproducibility instructions.
+D7 | Final report, demo video, poster and individual contribution log.
+[END TABLE]
+

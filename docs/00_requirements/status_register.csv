@@ -1,0 +1,43 @@
+Requirement_ID,Requirement_Short_Name,Status,Last_Updated,Notes
+O1,Week 1-2 Dataset & Setup,IN_PROGRESS,2026-10-25,Phase 0 complete; Prompt 1 (repository foundation) complete
+O2,Week 3-4 Calibration,NOT_STARTED,2026-10-25,
+O3,Week 5-6 AV Experiments,NOT_STARTED,2026-10-25,
+O4,Week 7-8 Sensitivity Analysis,NOT_STARTED,2026-10-25,
+O5,Week 9-12 Documentation,IN_PROGRESS,2026-10-25,Phase 0 requirements docs + Prompt 1 architecture docs complete
+NT1,Git Version Control,PARTIAL,2026-10-25,Git initialized; first commit and tag pending
+NT2,Reproducibility,PARTIAL,2026-10-25,Manifest system created; awaiting implementation in simulations
+NT3,Directory Separation,COMPLETE,2026-10-25,Full directory structure created (30 dirs)
+NT4,Parameter Justification,NOT_STARTED,2026-10-25,Framework ready; awaiting calibration implementation
+NT5,Held-out Validation,NOT_STARTED,2026-10-25,
+KPI1,Calibration Fit Quality,FROZEN,2026-10-25,KPI definitions frozen with SHA-256 hash
+KPI2,Conclusion Stability,FROZEN,2026-10-25,Rubric frozen with SHA-256 hash
+KPI3,Independent Data Agreement,FROZEN,2026-10-25,KPI definitions frozen with SHA-256 hash
+KPI4,Safe-Recovery Rate,FROZEN,2026-10-25,KPI definitions frozen with SHA-256 hash
+KPI5,Safety Violations,FROZEN,2026-10-25,KPI definitions frozen with SHA-256 hash
+D1,Dataset Procurement Doc,PARTIAL,2026-10-25,Registry schema and ADR-002 created; awaiting dataset preparation
+D2,Calibration Framework,PARTIAL,2026-10-25,ADR-005 created; implementation deferred to Phase 3
+D3,Two AV Approaches,NOT_STARTED,2026-10-25,
+D4,Experiment Matrix,PARTIAL,2026-10-25,Framework documented in architecture overview
+D5,Sensitivity Analysis Report,NOT_STARTED,2026-10-25,AC-1 through AC-4 all PROPOSED (approved)
+D6,Validation Results,NOT_STARTED,2026-10-25,
+D7,Final Report,NOT_STARTED,2026-10-25,
+GATE1,Dataset & Baseline,NOT_STARTED,2026-10-25,
+GATE2,Calibration Operational,NOT_STARTED,2026-10-25,
+GATE3,AV Modeling Complete,NOT_STARTED,2026-10-25,
+GATE4,Full Analysis Complete,NOT_STARTED,2026-10-25,
+AV_LEVEL_0,0% AV Baseline,NOT_STARTED,2026-10-25,
+AV_LEVEL_25,25% AV Penetration,NOT_STARTED,2026-10-25,
+AV_LEVEL_50,50% AV Penetration,NOT_STARTED,2026-10-25,
+AV_LEVEL_75,75% AV Penetration,NOT_STARTED,2026-10-25,
+AV_LEVEL_100,100% AV Penetration,NOT_STARTED,2026-10-25,
+AV_APPROACH_A,AV Approach A,NOT_STARTED,2026-10-25,
+AV_APPROACH_B,AV Approach B,NOT_STARTED,2026-10-25,
+AV_TRADEOFF_DOC,Approach Trade-off Doc,NOT_STARTED,2026-10-25,
+INDEPENDENT_ORACLE,Independent Oracle,NOT_STARTED,2026-10-25,
+HOLDOUT_SPLIT,Held-out Data Split,NOT_STARTED,2026-10-25,
+DATASET_NGSIM,NGSIM I-80 Dataset,NOT_STARTED,2026-10-25,
+DATASET_TAPAS,TAPASCologne (optional),NOT_STARTED,2026-10-25,
+DATASET_SUMO_EXAMPLE,SUMO Example Network,NOT_STARTED,2026-10-25,
+CLI_INTERFACE,Command-line Interface,PARTIAL,2026-10-25,CLI skeleton created; all commands stubbed
+GUI_OPTIONAL,GUI (optional),NOT_STARTED,2026-10-25,
+MIN_3_CALIBRATIONS,Minimum 3 Calibrations,NOT_STARTED,2026-10-25,

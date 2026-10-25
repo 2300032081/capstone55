@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Results and data
+results/
+datasets/*/raw/
+datasets/*/processed/
+
+# SUMO outputs
+*.xml.gz
+*.log
+*.tripinfo.xml
+*.summary.xml
+*.emissions.xml
+*.fcd.xml
+*.netstate.xml
+*.statistic.xml
+
+# Legacy code (untrusted reference)
+legacy/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+.~lock.*

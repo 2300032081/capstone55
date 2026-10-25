@@ -1,0 +1,270 @@
+[PAGE 1]
+ROBO-28 — Traffic Simulation Calibration for Autonomous
+Transport Studies
+Full Two-Semester Project Plan (CP1 + CP2)
+1. Project Summary
+Problem: Studies of how autonomous vehicles (AVs) affect traffic typically calibrate
+microscopic simulations only against aggregate ﬂow (e.g., total throughput). This leaves the
+underlying car-following and lane-changing parameters underdetermined — two
+simulations can both match real traffic ﬂow yet produce completely different conclusions
+about AV beneﬁt, because the calibration never constrained those parameters.
+Your job: Build a traffic simulation (using SUMO), introduce autonomous vehicles into it
+(O2 reference), then build a method that ﬁnds alternative calibrations which ﬁt the same
+observed data equally well (O3 contribution), and test whether your AV-beneﬁt conclusions
+survive being re-derived under those alternative calibrations (O4/O5). If conclusions ﬂip
+depending on an unconstrained calibration choice, that's your key ﬁnding.
+One-line pitch for your viva:"We show that conclusions about autonomous vehicle beneﬁts
+in traffic simulations are not robust — they depend on calibration choices that standard
+ﬂow-matching calibration never constrains, and we built a framework to detect and quantify
+this."
+
+[PAGE 2]
+2. Tech Stack
+Layer Tool Why
+Simulator Eclipse SUMO (Simulation of Urban
+Mobility)
+Free, open-source, huge
+community, industry-standard for
+microscopic traffic sim
+Control/API TraCI (Traffic Control Interface, Python) Lets you script SUMO, inject AVs,
+pull live metrics
+Calibration Python — scipy.optimize , or a
+genetic algorithm (DEAP ), or Bayesian
+optimization (Optuna )
+Search alternative parameter sets
+that ﬁt observed ﬂow
+Data handling pandas , numpy Process traffic ﬂow datasets,
+simulation outputs
+Stats/visualization matplotlib , seaborn , scipy.stats Compare calibrations, plot
+conclusion stability
+Version control Git + GitHub Mandatory for reproducibility
+deliverables (D6)
+Docs Markdown / LaTeX (Overleaf) for report Final report, D7
+Cost: ₹ 0–3,000 (SUMO, Python, and all libraries are free; only cost is optional cloud
+compute if your laptop is slow — a college lab machine or free Google Colab CPU tier is
+enough since SUMO doesn't need a GPU).
+3. Environment Setup (Week 0, before CP1 officially starts)
+1. Install SUMO: https://github.com/eclipse-sumo/sumo  (Windows installer / apt 
+install sumo  on Ubuntu / brew install sumo  on Mac)
+2. Verify SUMO_HOME  environment variable is set (needed for TraCI imports)
+3. pip install traci sumolib pandas numpy scipy matplotlib optuna
+4. Get a small real road network to work with — options:
+Use SUMO's built-in OSM Web Wizard to pull a real intersection/corridor from
+OpenStreetMap (recommended — fastest path to a "real" network)
+Or use one of SUMO's official example networks (sumo/tests  or
+sumo/docs/tutorial ) to start simpler
+5. Set up a GitHub repo with a README , requirements.txt , and folder structure
+(/networks , /scripts , /data , /results , /docs ) from day one — this becomes your
+D6 reproducibility package later, so don't leave it to the end.
+
+[PAGE 3]
+4. SEMESTER VII (CP1) — Problem + Reference — ~14 weeks
+O1 — Validate the problem and freeze the engineering contract (Weeks 1–3)
+Goal: Prove the underdetermination problem is real, on your own network, before building
+anything fancy.
+Week 1: Pick and build your road network (start small — a single corridor or one
+intersection, 3-6 lanes, not a whole city). Get baseline SUMO simulation running with
+human-driver traffic only.
+Week 2: Source a public traffic ﬂow dataset to calibrate against (see §7 below). Write
+the source-to-claim map: which dataset claim you're relying on, and what it
+does/doesn't establish.
+Week 3: Deliverable — calibrate your network to match aggregate throughput only
+(the "naive" calibration), and manually show that at least 2 different parameter sets
+(e.g., different SUMO car-following model parameters — accel , decel , tau ,
+minGap ) both hit the same throughput. This is your proof-of-concept for the whole
+thesis.
+Gate 1 checklist: stakeholder/beneﬁciary statement, risk register (what if SUMO can't
+reproduce the effect? — fallback: use a synthetic ground-truth network where you know
+the true parameters, and show recovery fails), architecture decision record (why SUMO
+over alternatives like VISSIM/CityFlow), requirements doc.
+O2 — Build the reproducible reference (Weeks 4–8)
+Goal: Introduce AVs into the simulation as your O2 reference baseline.
+Week 4-5: Implement AV behavior in SUMO. Two feasible approaches to compare
+(spec requires you document a trade-off between ≥2 approaches):
+Approach A: Use SUMO's built-in carFollowModel="CACC"  or adjust standard
+Krauss/IDM model parameters to represent more "cautious/consistent" AV
+behavior (faster to implement, less realistic)
+Approach B: Write a custom TraCI-controlled AV behavior script (more ﬂexible,
+lets you tune reaction time/gap-acceptance precisely, more implementation
+work)
+Recommendation: pick Approach A for time budget, but write up the
+comparison with B for your trade-off documentation requirement.
+Week 6: Run mixed-autonomy scenarios (0%, 25%, 50%, 75%, 100% AV penetration)
+and record throughput, travel time, etc.
+Week 7: Build your independent oracle — a separate, simple analytical or hand-
+calculated expected result (e.g., theoretical max throughput at a given penetration
+rate) to sanity-check your simulation isn't silently broken.
+Week 8: Package as executable ﬁxtures (a script that runs one command →
+reproducible baseline results). Write unit tests (e.g., "does throughput increase
+monotonically with AV %, does it break with weird inputs").
+
+[PAGE 4]
+Gate 2 checklist: baseline calibration-ﬁt score, resource proﬁle (how long/heavy each
+simulation run is), failure log, D2 deliverable draft.
+CP1 wrap-up (Weeks 9–14)
+Weeks 9-11: Buffer + polish. Write CP1 report, prepare demo (SUMO GUI recording
+showing mixed-autonomy traffic).
+Weeks 12-14: CP1 submission, presentation prep, address any panel feedback before
+CP2 starts.
+5. SEMESTER VIII (CP2) — Contribution + System + Acceptance — ~14 weeks
+O3 — Engineer the differentiating contribution (Weeks 1–5)
+Goal: Find alternative calibrations that match the same observed ﬂow data as your O2
+baseline, but differ in underlying parameters.
+Week 1-2: Deﬁne your calibration search space (which SUMO car-following/lane-
+changing parameters are "free" — tau , accel , decel , minGap , lcStrategic ,
+lcCooperative , etc.) and your ﬁtness function (how close simulated
+throughput/speed is to real observed data).
+Week 3: Implement the search using Optuna (Bayesian optimization) or a genetic
+algorithm — run it multiple times with different random seeds/starting points to
+surface multiple parameter sets that all score above your "acceptable ﬁt" threshold.
+Week 4: For each alternative calibration found, re-run your O2 mixed-autonomy
+experiment and record the AV-beneﬁt conclusion (does throughput improve with
+AV%? by how much?).
+Week 5: Ablation — show what happens if you calibrate to more than just aggregate
+ﬂow (e.g., also match speed variance or headway distribution) — does that narrow the
+alternative-calibration set and stabilize conclusions? This is your strongest technical
+contribution.
+Gate 3 checklist: baseline-vs-candidate comparison table, uncertainty reporting,
+condition-wise failure analysis, D3 draft.
+O4 — Integrate the complete system (Weeks 6–9)
+Goal: Connect everything into one operable pipeline — this is what your live demo will run.
+Week 6-7: Build a single-command pipeline: run_experiment.py  → loads network →
+runs baseline calibration → runs alternative calibration search → runs mixed-
+autonomy tests under each → outputs a comparison report/plots automatically.
+Week 8: Add a simple operator interface — even a basic CLI with conﬁg ﬁle or a
+lightweight Streamlit dashboard showing calibration ﬁt scores and conclusion-
+stability plots (nice for demo day, not overly complex to build).
+Week 9: Add degraded-mode handling — what happens if the optimizer doesn't
+converge, or SUMO crashes mid-run (retry logic, logging, safe partial-results save).
+
+[PAGE 5]
+Gate 4 checklist: interface contracts documented, telemetry/logging in place, degraded-
+mode + recovery demonstrated.
+O5 — Independent acceptance and validation (Weeks 10–13)
+Goal: Prove your conclusions are robust (or prove they're not robust — that's a valid, even
+more interesting, ﬁnding).
+Week 10: Split your traffic dataset — hold out a portion never used in calibration (AC-3
+independent evidence). Validate whether your "robust" conclusions (ones that held
+across alternative calibrations) also hold on this held-out data.
+Week 11: Run all 5 mandatory negative tests (see §6 below) as scripted ﬁxtures.
+Week 12: Get an independent review — a professor outside your immediate guide, or a
+peer team, to look at your results and sign off.
+Week 13: Finalize KPI table (baseline vs achieved), write limitations and residual risks
+honestly.
+Weeks 14 — Buffer, ﬁnal report, demo video, viva prep
+6. Mandatory Negative Tests (map directly to spec's NT1–NT5)
+Build these as scripted, reproducible ﬁxtures — each should have a clear pass/fail and a
+documented recovery behavior:
+ID What to break Expected safe behavior
+NT1 Run calibration leaving parameters fully
+free (no constraints)
+System should ﬂag "underdetermined" rather
+than silently reporting one conclusion as ground
+truth
+NT2 Two equally-ﬁtting calibrations give
+different AV-beneﬁt conclusions
+System should detect and report the
+disagreement explicitly, not average it away
+NT3 Throughput matches in both a "correct"
+and clearly wrong scenario
+System should catch this via a secondary metric
+(e.g., speed distribution), not rely on throughput
+alone
+NT4 Inject sensor/data noise or dropout into
+your observed ﬂow dataset
+System should degrade gracefully, ﬂag reduced
+conﬁdence, not crash
+NT5 Use a car-following model that omits
+key real-world dynamics (e.g., disable
+reaction-time delay)
+System should detect the resulting
+instability/unrealistic behavior in outputs
+7. Datasets (Public, Free — No Custom Collection Needed)
+PeMS (Caltrans Performance Measurement System) — free, real freeway loop-
+detector ﬂow data (US, well-documented, widely used in traffic research)
+
+[PAGE 6]
+SUMO's own example scenarios (e.g., TAPASCologne , or German Sumo Docs example
+networks with real-world calibrated demand)
+OpenStreetMap + SUMO OSM Web Wizard — to build a real network geometry
+(India-based: you can pull any Indian city road segment if you want local relevance for
+your viva)
+Optional: NGSIM (US Federal Highway Administration vehicle trajectory dataset) —
+good if you want ﬁner-grained car-following calibration ground truth, but heavier to
+process.
+Recommendation: Use SUMO's TAPASCologne or a similarly pre-packaged scenario for
+your primary corridor (saves weeks of network-building), and PeMS-style ﬂow counts as
+your independent held-out validation data.
+8. KPI Tracking Table (ﬁll in as you go)
+KPI Target Your Baseline
+(O2)
+Your Result
+(O3+)
+Conclusion stability across calibrations ≥ 80/100 rubric
+score
+— —
+Calibration ﬁt to observed ﬂow ≥ 80/100 rubric
+score
+— —
+Independent data agreement ≥ baseline + 3pp — —
+Safe-recovery success rate under
+injected faults
+≥ baseline + 3pp — —
+Safety-envelope violation count 0 — —
+(Freeze your 0–100 rubric criteria BEFORE running O2, per the spec's measurement
+method — don't deﬁne "good calibration ﬁt" after seeing results, or your evaluators will ﬂag
+it as unscientiﬁc.)
+
+[PAGE 7]
+9. Team & Role Split (if 3–4 students)
+Role Owns
+Simulation & network lead SUMO network setup, AV behavior implementation, TraCI scripting
+Calibration/optimization
+lead
+Optuna/genetic search, ﬁtness function design, sensitivity analysis
+Data & validation lead Dataset sourcing, held-out split, statistical comparison, negative
+tests
+Integration & docs lead Pipeline wiring, dashboard/CLI, reproducibility package,
+report/deliverables
+If solo: do O1-O2 (weeks 1-8) alone as scoped above, but consider trimming O3 to 2-3
+alternative calibrations instead of a full search space sweep, and skip the Streamlit
+dashboard (use static plots) to protect your timeline.
+10. Major Risks & Mitigations
+Risk Mitigation
+SUMO's optimizer search doesn't
+converge / takes too long
+Cap search iterations early, use a small network (not city-
+scale)
+Can't ﬁnd real
+"underdetermination" effect on
+your speciﬁc network
+Start with synthetic ground-truth network (you inject known
+parameters, hide them, see if calibration recovers them) as a
+fallback/pilot before trying it on real data
+TraCI/Python version mismatches Pin exact SUMO + Python + library versions in
+requirements.txt  from week 0
+Running out of time before O5
+acceptance testing
+Timebox O3 search — 3 well-documented alternative
+calibrations beat 20 rushed ones
+11. Deliverables Checklist (maps to D1–D7 in spec)
+ D1 — Problem charter, requirements, architecture decision record, source-to-claim map
+ D2 — Reproducible O2 baseline (ﬁxtures, oracle, tests, results)
+ D3 — O3 alternative-calibration subsystem (design rationale, comparative evidence)
+ D4 — Integrated pipeline (CLI/dashboard, conﬁg, degraded mode, recovery)
+ D5 — Acceptance harness (AC-1 to AC-4, all KPIs, all 5 negative tests, automated)
+ D6 — GitHub repo, evidence manifest, install/operating guide, reproducibility
+instructions
+ D7 — Final report, demo video, poster, individual contribution log
+
+[PAGE 8]
+12. Presentation Tips for Viva/Demo Day
+Lead with a visual: side-by-side SUMO GUI recordings of the same network under
+two different "equally ﬁtting" calibrations, showing different AV-beneﬁt outcomes.
+This is your money shot.
+Frame the ﬁnding as a methodological contribution to safety/reliability, not just a
+coding exercise — examiners in AI & Autonomous Systems respond well to "we found
+a way current practice can silently mislead conclusions."
+Have your KPI table and negative-test results ready as a single summary slide —
+panels often ask "does it actually pass its own acceptance criteria?"
+
