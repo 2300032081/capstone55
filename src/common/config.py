@@ -14,12 +14,12 @@ from pydantic import BaseModel, ValidationError
 from .errors import ConfigError
 
 
-def load_yaml(config_path: Path) -> Dict[str, Any]:
+def load_yaml(config_path) -> Dict[str, Any]:
     """
     Load YAML configuration file.
     
     Args:
-        config_path: Path to YAML file
+        config_path: Path to YAML file (str or Path)
     
     Returns:
         Configuration dictionary
@@ -27,10 +27,10 @@ def load_yaml(config_path: Path) -> Dict[str, Any]:
     Raises:
         ConfigError: If file not found or invalid YAML
     """
+    config_path = Path(config_path)
     if not config_path.exists():
         raise ConfigError(
-            f"Configuration file not found: {config_path}",
-            details={"path": str(config_path)}
+            f"Configuration file not found: {config_path}"
         )
     
     try:
@@ -39,13 +39,11 @@ def load_yaml(config_path: Path) -> Dict[str, Any]:
         return config or {}
     except yaml.YAMLError as e:
         raise ConfigError(
-            f"Invalid YAML in configuration file",
-            details={"path": str(config_path), "error": str(e)}
+            f"Failed to parse YAML in {config_path}: {e}"
         )
     except Exception as e:
         raise ConfigError(
-            f"Failed to load configuration",
-            details={"path": str(config_path), "error": str(e)}
+            f"Failed to load configuration from {config_path}: {e}"
         )
 
 
@@ -67,8 +65,7 @@ def validate_config(config: Dict[str, Any], schema: type[BaseModel]) -> BaseMode
         return schema(**config)
     except ValidationError as e:
         raise ConfigError(
-            "Configuration validation failed",
-            details={"errors": e.errors()}
+            f"Configuration validation failed: {e}"
         )
 
 
@@ -139,8 +136,7 @@ def load_config_snapshot(snapshot_path: Path) -> tuple[Dict[str, Any], str]:
     """
     if not snapshot_path.exists():
         raise ConfigError(
-            f"Configuration snapshot not found: {snapshot_path}",
-            details={"path": str(snapshot_path)}
+            f"Configuration snapshot not found: {snapshot_path}"
         )
     
     try:
@@ -148,8 +144,7 @@ def load_config_snapshot(snapshot_path: Path) -> tuple[Dict[str, Any], str]:
             snapshot = json.load(f)
     except Exception as e:
         raise ConfigError(
-            "Failed to load configuration snapshot",
-            details={"path": str(snapshot_path), "error": str(e)}
+            f"Failed to load configuration snapshot from {snapshot_path}: {e}"
         )
     
     stored_hash = snapshot.get("config_hash")
@@ -157,20 +152,14 @@ def load_config_snapshot(snapshot_path: Path) -> tuple[Dict[str, Any], str]:
     
     if not stored_hash or not config:
         raise ConfigError(
-            "Invalid configuration snapshot format",
-            details={"path": str(snapshot_path)}
+            f"Invalid configuration snapshot format in {snapshot_path}"
         )
     
     # Verify hash
     computed_hash = compute_config_hash(config)
     if computed_hash != stored_hash:
         raise ConfigError(
-            "Configuration snapshot hash mismatch (file may be corrupted)",
-            details={
-                "path": str(snapshot_path),
-                "stored_hash": stored_hash,
-                "computed_hash": computed_hash
-            }
+            f"Configuration snapshot hash mismatch in {snapshot_path}: stored={stored_hash}, computed={computed_hash}"
         )
     
     return config, stored_hash

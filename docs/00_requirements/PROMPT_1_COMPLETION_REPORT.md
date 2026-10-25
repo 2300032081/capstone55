@@ -309,27 +309,11 @@ Per ROBO-28 global rules:
 
 ## Next Steps (Prompt 2)
 
-1. **Dataset Procurement:**
-   - Register datasets in `configs/datasets/registry.yaml`
-   - Download NGSIM I-80 data
-   - Create SUMO example network
-   - Implement `datasets list` and `datasets validate` commands
-
-2. **SUMO Setup:**
+1. **Environment and SUMO Verification:**
    - Verify SUMO_HOME environment variable
    - Test traci/sumolib imports
-   - Create smoke test network
-
-3. **Data Preparation:**
-   - Implement parsers in `src/data/parsers/`
-   - Convert NGSIM trajectories to SUMO routes
-   - Build SUMO network from NGSIM I-80 geometry
-   - Implement `datasets prepare` command
-
-4. **Validation:**
-   - Create dataset validation checks
-   - Smoke test: run single SUMO simulation
-   - Verify output file formats
+   - Create and run smoke test simulation
+   - Verify SUMO version and output formats
 
 ## Verification Commands
 
@@ -366,7 +350,7 @@ The repository foundation is complete with:
 
 No dataset contents, simulation metrics, or KPI baselines were invented. All KPI targets come from the project plan. The two-stage freeze protocol is documented and Stage 1 (design decisions) is now frozen.
 
-Ready to proceed to **Prompt 2: Dataset Procurement and Preparation**.
+Ready to proceed to **Prompt 2: Environment and SUMO Verification**.
 
 ---
 

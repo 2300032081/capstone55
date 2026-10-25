@@ -1,57 +1,69 @@
 #!/usr/bin/env python3
 """
-Verify that frozen KPI and rubric files haven't been modified.
+Verify Frozen Definition Integrity
 
-Computes SHA-256 hashes of kpi_definitions.md and rubrics.md
-and compares them against the frozen hashes in FROZEN_HASHES.json.
+Checks that frozen KPI definitions and rubrics have not been modified
+by comparing current SHA-256 hashes against stored expected hashes.
 
 Exit codes:
-    0 = hashes match (integrity verified)
-    1 = hash mismatch (files have been modified)
-    2 = missing files or JSON
+  0: All frozen files match expected hashes
+  1: One or more files have been modified (hash mismatch)
+  2: Error (missing file, missing hash, etc.)
 """
 
 import sys
-import json
 import hashlib
+import json
 from pathlib import Path
 
 
-def compute_sha256(file_path):
-    """Compute SHA-256 hash of a file"""
+def compute_sha256(file_path: Path) -> str:
+    """
+    Compute SHA-256 hash of a file.
+    
+    Args:
+        file_path: Path to file
+    
+    Returns:
+        Hex digest of SHA-256 hash
+    """
     sha256 = hashlib.sha256()
     with open(file_path, 'rb') as f:
-        while chunk := f.read(8192):
+        while True:
+            chunk = f.read(8192)
+            if not chunk:
+                break
             sha256.update(chunk)
     return sha256.hexdigest()
 
 
 def main():
-    """Verify frozen hashes"""
+    """Main verification function"""
     print("=" * 60)
     print("ROBO-28 Frozen Definition Verifier")
     print("=" * 60)
     
     # Paths
-    script_dir = Path(__file__).parent
-    project_root = script_dir.parent
-    docs_dir = project_root / "docs" / "00_requirements"
-    
+    repo_root = Path(__file__).parent.parent
+    docs_dir = repo_root / "docs" / "00_requirements"
     frozen_hashes_path = docs_dir / "FROZEN_HASHES.json"
     kpi_defs_path = docs_dir / "kpi_definitions.md"
     rubrics_path = docs_dir / "rubrics.md"
     
     # Check files exist
     if not frozen_hashes_path.exists():
-        print(f"❌ ERROR: {frozen_hashes_path} not found")
+        print(f"\n[ERROR] {frozen_hashes_path} not found")
+        print("=" * 60)
         return 2
     
     if not kpi_defs_path.exists():
-        print(f"❌ ERROR: {kpi_defs_path} not found")
+        print(f"\n[ERROR] {kpi_defs_path} not found")
+        print("=" * 60)
         return 2
     
     if not rubrics_path.exists():
-        print(f"❌ ERROR: {rubrics_path} not found")
+        print(f"\n[ERROR] {rubrics_path} not found")
+        print("=" * 60)
         return 2
     
     # Load frozen hashes
@@ -59,7 +71,8 @@ def main():
         with open(frozen_hashes_path, 'r', encoding='utf-8') as f:
             frozen_data = json.load(f)
     except Exception as e:
-        print(f"❌ ERROR: Failed to load frozen hashes: {e}")
+        print(f"\n[ERROR] Failed to load frozen hashes: {e}")
+        print("=" * 60)
         return 2
     
     frozen_hashes = frozen_data.get('hashes', {})
@@ -77,7 +90,8 @@ def main():
     expected_rubrics_hash = frozen_hashes.get('rubrics.md')
     
     if not expected_kpi_hash or not expected_rubrics_hash:
-        print("\n❌ ERROR: Missing expected hashes in FROZEN_HASHES.json")
+        print("\n[ERROR] Missing expected hashes in FROZEN_HASHES.json")
+        print("=" * 60)
         return 2
     
     print("\nExpected frozen hashes:")
@@ -89,24 +103,24 @@ def main():
     all_match = True
     
     if current_kpi_hash == expected_kpi_hash:
-        print("  ✅ kpi_definitions.md: MATCH")
+        print("  [PASS] kpi_definitions.md: MATCH")
     else:
-        print("  ❌ kpi_definitions.md: MISMATCH")
+        print("  [FAIL] kpi_definitions.md: MISMATCH")
         all_match = False
     
     if current_rubrics_hash == expected_rubrics_hash:
-        print("  ✅ rubrics.md: MATCH")
+        print("  [PASS] rubrics.md: MATCH")
     else:
-        print("  ❌ rubrics.md: MISMATCH")
+        print("  [FAIL] rubrics.md: MISMATCH")
         all_match = False
     
     print("\n" + "=" * 60)
     if all_match:
-        print("✅ VERIFICATION PASSED: All frozen files intact")
+        print("[PASS] VERIFICATION PASSED: All frozen files intact")
         print("=" * 60)
         return 0
     else:
-        print("❌ VERIFICATION FAILED: Frozen files have been modified")
+        print("[FAIL] VERIFICATION FAILED: Frozen files have been modified")
         print("\nFrozen definitions must not be changed after freezing.")
         print("If changes are necessary, create a new versioned file")
         print("and document the justification.")
