@@ -1,9 +1,16 @@
 # PROMPT 2 COMPLETION REPORT: Environment and SUMO Verification
 
 **Date:** 2026-10-25  
-**Status:** ✅ COMPLETE  
+**Status:** ✅ COMPLETE (Updated with Prompt 2-FIX)  
 **Python:** 3.11.9  
 **SUMO:** 1.27.1
+
+> **Note:** This report reflects the original Prompt 2 completion plus Prompt 2-FIX corrections:
+> - TraCI version now reports 'UNKNOWN' with WARN status (not '0.0.0')
+> - SUMO outputs now written to output_dir via CLI options
+> - Skipped timeout test replaced with reliable tests
+> - Added tests for invalid sumocfg, empty tripinfo, corrupt tripinfo
+> - All 41 tests pass with no skips
 
 ## Objectives Achieved
 
@@ -31,7 +38,7 @@
 - sumo-gui: 1.27.1
 - netconvert: 1.27.1
 - netgenerate: 1.27.1
-- traci: 0.0.0 (from SUMO 1.27.1)
+- traci: UNKNOWN (bundled with SUMO 1.27.1, marked WARN)
 - sumolib: 1.27.1
 
 ### 2. Environment Verification Script (`scripts/verify_environment.py`)
@@ -214,15 +221,19 @@ tests/unit/test_manifest.py ... [ 81%]
 tests/unit/test_verify_frozen.py ... [ 89%]
 ```
 
-### Integration Tests: 3 PASSED, 1 SKIPPED
+### Integration Tests: 7 PASSED, 0 SKIPPED
 
 ```
-tests/integration/test_sumo_minimal.py ...s [100%]
-
-SKIPPED [1]: Timeout test unreliable with fast simulation
+tests/integration/test_sumo_minimal.py ....... [100%]
 ```
 
-### Total: 37 PASSED, 1 SKIPPED, 0 FAILED
+**New Tests Added in Prompt 2-FIX:**
+- `test_invalid_sumocfg_content` - Verifies proper handling of corrupt config files
+- `test_empty_tripinfo_fails_validation` - Verifies empty output file detection
+- `test_corrupt_tripinfo_fails_validation` - Verifies malformed XML detection
+- `test_timeout_raises_error` - Now reliable with 0.1s timeout (was previously skipped)
+
+### Total: 41 PASSED, 0 SKIPPED, 0 FAILED
 
 ## Evidence
 
@@ -244,9 +255,16 @@ SKIPPED [1]: Timeout test unreliable with fast simulation
     "sumo-gui": { "status": "PASS", "version": "1.27.1" },
     "netconvert": { "status": "PASS", "version": "1.27.1" },
     "netgenerate": { "status": "PASS", "version": "1.27.1" },
-    "traci": { "status": "PASS", "version": "0.0.0" },
+    "traci": { "status": "WARN", "version": "UNKNOWN" },
     "sumolib": { "status": "PASS", "version": "1.27.1" },
     ...
+  },
+  "summary": {
+    "passed": 16,
+    "warned": 1,
+    "failed": 0,
+    "missing": 0,
+    "blocked": 0
   }
 }
 ```
@@ -279,7 +297,7 @@ Success: True
 ### Pytest Summary
 
 ```
-======================== 37 passed, 1 skipped in 3.24s ========================
+======================== 41 passed in 5.11s ========================
 ```
 
 ## Verification Commands
@@ -289,15 +307,15 @@ All commands executed successfully:
 ```powershell
 # Environment check
 python scripts/verify_environment.py
-# Result: [PASS] All environment checks passed
+# Result: [PASS] 16 checks, [WARN] 1 check (traci version UNKNOWN)
 
 # CLI env check
 python -m src.cli.main env check
-# Result: Exit code 0, [PASS] All environment checks passed
+# Result: Exit code 0, [PASS] All critical checks passed
 
 # Run tests
-pytest tests/unit tests/integration -q -rs
-# Result: 37 passed, 1 skipped in 3.24s
+pytest tests/unit tests/integration -rs -v
+# Result: 41 passed in 5.11s
 
 # SUMO version
 sumo --version
@@ -322,7 +340,10 @@ sumo-gui --version
 ✅ **Failure paths tested**
 - Missing sumocfg: PASSED (raises SimulationError)
 - Bad path: PASSED (raises SimulationError with "not found")
-- Timeout: SKIPPED (unreliable with fast 0.66s simulation)
+- Invalid sumocfg content: PASSED (raises SimulationError)
+- Timeout: PASSED (0.1s timeout reliably triggers with 1000s duration)
+- Empty tripinfo: PASSED (fails validation)
+- Corrupt XML tripinfo: PASSED (fails validation)
 
 ✅ **Pinned requirements.txt exists**
 - Created with == pins for all packages
@@ -358,22 +379,20 @@ sumo-gui --version
 
 ## Known Limitations
 
-1. **Timeout test unreliable:** The mini scenario completes in ~0.66s, making timeout testing difficult. Test is skipped with clear reason.
+1. **TraCI version reporting:** TraCI package version may not always be determinable via standard methods. When unavailable, version is reported as "UNKNOWN" with WARN status. This does not affect functionality as TraCI comes bundled with SUMO 1.27.1.
 
-2. **SUMO output location:** SUMO writes outputs relative to sumocfg directory, not the specified output_dir. Tests handle this by checking both locations.
-
-3. **TraCI version reporting:** TraCI reports version "0.0.0" but is actually from SUMO 1.27.1. This is documented in all version files.
+2. **Line ending warnings:** Git may show CRLF/LF line ending warnings on Windows. This is normal and does not affect functionality.
 
 ## Next Steps: Prompt 3
 
-**Objective:** Baseline Simulation Setup
+**Objective:** Dataset Registry and Schemas
 
 Focus areas:
-1. Dataset registry implementation
-2. NGSIM I-80 data procurement
-3. Network and demand generation
-4. Baseline simulation execution
-5. KPI computation framework
+1. Dataset registry implementation with metadata and validation
+2. NGSIM I-80 dataset schemas (trajectory data structure)
+3. YAML dataset metadata definitions
+4. Dataset discovery and listing CLI commands
+5. Preparation for Prompt 4 (data procurement and network generation)
 
 ## Conclusion
 
@@ -385,7 +404,7 @@ Environment verified with real SUMO 1.27.1 execution. Minimal TraCI simulation c
 
 ---
 
-**Report Generated:** 2026-10-25  
+**Report Generated:** 2026-10-25 (Updated with Prompt 2-FIX)  
 **Python:** 3.11.9  
 **SUMO:** 1.27.1  
-**Tests:** 37 PASSED, 1 SKIPPED, 0 FAILED
+**Tests:** 41 PASSED, 0 SKIPPED, 0 FAILED
