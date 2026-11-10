@@ -131,8 +131,15 @@ def get_dataset_adapter(dataset_id: str) -> DatasetAdapter:
     config = load_dataset_config(dataset_id)
     
     # Create adapter based on dataset kind
-    # For now, use a generic adapter since specific adapters aren't implemented yet
-    adapter = GenericDatasetAdapter(config)
+    if config.kind == "trajectory":
+        from src.data.ngsim import NgsimAdapter
+        adapter = NgsimAdapter(config)
+    elif config.kind == "aggregate_flow":
+        from src.data.pems import PemsAdapter
+        adapter = PemsAdapter(config)
+    else:
+        # Fallback to generic adapter
+        adapter = GenericDatasetAdapter(config)
     
     # Cache and return
     _adapter_cache[dataset_id] = adapter

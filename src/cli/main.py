@@ -165,6 +165,141 @@ def cmd_datasets_validate(args):
         return 1
 
 
+def cmd_data_prepare(args):
+    """Prepare/process dataset"""
+    from src.data.registry import load_dataset_config
+    from src.data.ngsim import NgsimAdapter
+    from src.data.pems import PemsAdapter
+    from src.common.errors import ConfigError, DatasetNotReadyError
+    
+    try:
+        config = load_dataset_config(args.dataset)
+        
+        print()
+        print(f"Preparing dataset: {config.id}")
+        print(f"Kind: {config.kind}")
+        print("=" * 70)
+        print()
+        
+        # Get appropriate adapter
+        if config.kind == "trajectory":
+            adapter = NgsimAdapter(config)
+        elif config.kind == "aggregate_flow":
+            adapter = PemsAdapter(config)
+        elif config.kind == "synthetic":
+            # For synthetic, just create placeholder processed directory
+            from pathlib import Path
+            processed_path = Path(config.processed_data_path)
+            processed_path.mkdir(parents=True, exist_ok=True)
+            
+            # Copy metadata
+            import shutil
+            import json
+            data_dir = config.get_dataset_root() / "data"
+            if (data_dir / "metadata.json").exists():
+                shutil.copy(data_dir / "metadata.json", processed_path / "metadata.json")
+            
+            print(f"✓ Synthetic dataset ready: {processed_path}")
+            return 0
+        else:
+            print(f"✗ Unknown dataset kind: {config.kind}")
+            return 1
+        
+        # Prepare data
+        output_dir = adapter.prepare(force=args.force)
+        
+        print()
+        print(f"✓ Dataset prepared successfully")
+        print(f"  Output directory: {output_dir}")
+        print()
+        
+        return 0
+    
+    except DatasetNotReadyError as e:
+        print()
+        print(f"✗ Dataset Not Ready: {e}")
+        print()
+        print("See docs/datasets/DATA_ACQUISITION.md for procurement instructions.")
+        print()
+        return 1
+    
+    except ConfigError as e:
+        print()
+        print(f"✗ Configuration Error: {e}")
+        print()
+        return 1
+    
+    except Exception as e:
+        print()
+        print(f"✗ Processing Error: {e}")
+        import traceback
+        traceback.print_exc()
+        print()
+        return 1
+
+
+def cmd_data_inspect(args):
+    """Inspect processed dataset"""
+    from src.data.registry import get_dataset_adapter
+    from src.common.errors import ConfigError, DatasetNotReadyError
+    
+    try:
+        adapter = get_dataset_adapter(args.dataset)
+        
+        print()
+        print(f"Dataset Inspection: {args.dataset}")
+        print("=" * 70)
+        print()
+        
+        description = adapter.describe()
+        
+        if description.get("status") == "not_processed":
+            print(f"✗ {description['message']}")
+            return 1
+        
+        # Print properties
+        if "properties" in description:
+            print("Properties:")
+            for key, value in description["properties"].items():
+                print(f"  {key}: {value}")
+            print()
+        
+        # Print quality report
+        if "quality_report" in description:
+            print("Quality Report:")
+            for key, value in description["quality_report"].items():
+                print(f"  {key}: {value}")
+            print()
+        
+        # Print capabilities
+        if "capabilities" in description:
+            print("Capabilities:")
+            for key, value in description["capabilities"].items():
+                print(f"  {key}: {value}")
+            print()
+        
+        # Print limitations
+        if "limitations" in description:
+            print("Limitations:")
+            for limitation in description["limitations"]:
+                print(f"  - {limitation}")
+            print()
+        
+        print("✓ Inspection complete")
+        return 0
+    
+    except (ConfigError, DatasetNotReadyError) as e:
+        print()
+        print(f"✗ Error: {e}")
+        print()
+        return 1
+    except Exception as e:
+        print()
+        print(f"✗ Inspection Error: {e}")
+        print()
+        return 1
+
+
 # ==================== SIMULATION COMMANDS ====================
 
 def cmd_simulation_run(args):
@@ -274,6 +409,19 @@ def create_parser():
     datasets_validate = datasets_sub.add_parser("validate", help="Validate dataset")
     datasets_validate.add_argument("--dataset", required=True, dest="dataset_id", help="Dataset identifier")
     datasets_validate.set_defaults(func=cmd_datasets_validate)
+    
+    # ==================== DATA ====================
+    data_parser = subparsers.add_parser("data", help="Data preparation and inspection")
+    data_sub = data_parser.add_subparsers(dest="data_command")
+    
+    data_prepare = data_sub.add_parser("prepare", help="Prepare/process dataset")
+    data_prepare.add_argument("--dataset", required=True, help="Dataset identifier")
+    data_prepare.add_argument("--force", action="store_true", help="Force reprocessing")
+    data_prepare.set_defaults(func=cmd_data_prepare)
+    
+    data_inspect = data_sub.add_parser("inspect", help="Inspect processed dataset")
+    data_inspect.add_argument("--dataset", required=True, help="Dataset identifier")
+    data_inspect.set_defaults(func=cmd_data_inspect)
     
     # ==================== SIMULATION ====================
     simulation_parser = subparsers.add_parser("simulation", help="SUMO simulation")
