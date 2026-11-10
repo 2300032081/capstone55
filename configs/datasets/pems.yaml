@@ -1,0 +1,143 @@
+# PeMS Dataset Configuration
+# Aggregate flow/occupancy data from California Performance Measurement System
+
+id: pems
+description: "PeMS aggregate flow and occupancy data (California freeways)"
+kind: aggregate_flow
+
+# Data source flags
+is_synthetic: false
+is_empirical: true
+
+# File paths
+raw_data_path: datasets/pems/raw
+processed_data_path: datasets/pems/processed
+
+# Expected data schema (to be discovered from actual files in Prompt 4)
+expected_columns: null  # to_be_discovered
+expected_units:
+  Timestamp: "datetime"
+  Station: "id"
+  District: "id"
+  Freeway: "id"
+  Direction: "N/S/E/W"
+  Lane: "id"
+  Flow: "vehicles/5min"
+  Occupancy: "percent"
+  Speed: "mph"
+
+# Coverage (to be discovered from actual data)
+time_coverage:
+  start_time: null  # to_be_discovered
+  end_time: null  # to_be_discovered
+  total_duration_seconds: null
+
+spatial_coverage:
+  corridor_name: null  # to_be_discovered
+  length_meters: null  # to_be_discovered
+  num_lanes: null  # to_be_discovered
+  num_sensors: null  # to_be_discovered
+  sensor_ids: null  # to_be_discovered
+
+# Observations (aggregate detector data)
+observations:
+  - name: flow_5min
+    quantity: traffic_flow
+    units: "veh/5min"
+    location: "loop_detector_stations"
+    interval_seconds: 300
+    description: "5-minute aggregate flow counts per lane"
+  
+  - name: occupancy_5min
+    quantity: lane_occupancy
+    units: "percent"
+    location: "loop_detector_stations"
+    interval_seconds: 300
+    description: "5-minute average lane occupancy"
+  
+  - name: speed_5min
+    quantity: speed
+    units: "mph"
+    location: "loop_detector_stations"
+    interval_seconds: 300
+    description: "5-minute average speed (g-factor method)"
+
+# Dataset capabilities
+capabilities:
+  supports_trajectories: false  # PeMS is aggregate only, NO trajectories
+  supports_flow_counts: true
+  supports_speed_distribution: false  # Only means, not distributions
+  supports_headway: false
+  supports_occupancy: true
+  supports_lane_changes: false
+
+# SUMO configuration (network only, demand must be generated from observations)
+sumo:
+  network_file: sumo/pems.net.xml
+  routes_file: sumo/pems.rou.xml
+  additional_file: sumo/pems.add.xml
+  sumocfg_file: sumo/pems.sumocfg
+
+# Simulation parameters
+simulation:
+  duration_seconds: 3600  # 1 hour placeholder, to be updated from actual data
+  warmup_seconds: 300
+  step_length: 1.0
+
+# Calibration settings
+calibration:
+  objective_id: "rmse_flow_occupancy"
+  metrics:
+    - "flow_rmse"
+    - "occupancy_rmse"
+    - "speed_mae"
+  parameter_bounds_file: "configs/calibration/pems_bounds.yaml"
+  min_observations: 500
+
+# Validation split (spatial holdout - different detector stations)
+validation_split:
+  method: spatial
+  split_ratio: 0.25
+  temporal_cutoff: null
+  spatial_holdout: null  # Will be list of held-out station IDs
+  seed: 42
+  description: "Spatial split: randomly hold out 25% of detector stations"
+
+# AV scenarios (all levels supported)
+av_scenarios_allowed: [0, 25, 50, 75, 100]
+
+# Output directories
+output_base_dir: results/pems
+
+# Metadata
+citation: |
+  California Department of Transportation (Caltrans)
+  Performance Measurement System (PeMS)
+  https://pems.dot.ca.gov/
+license: "Caltrans PeMS Data License (academic/research use)"
+version: "1.0"
+notes: |
+  Aggregate loop detector data at 5-minute intervals.
+  
+  IMPORTANT LIMITATIONS:
+  - PeMS is AGGREGATE ONLY: no individual vehicle trajectories
+  - Cannot calibrate car-following or lane-changing models directly
+  - Speed is estimated via g-factor, not directly measured
+  - Missing data common during detector malfunctions
+  
+  Suitable for:
+  - Aggregate flow/occupancy calibration
+  - Macroscopic validation
+  - Network-level demand estimation
+  
+  NOT suitable for:
+  - Trajectory-based calibration
+  - Headway distribution calibration
+  - Lane change behavior calibration
+  
+  Procurement instructions:
+  1. Create account at https://pems.dot.ca.gov/
+  2. Request data clearance (academic use)
+  3. Download station metadata and 5-minute aggregate data
+  4. Extract to datasets/pems/raw/
+  5. Run: python scripts/process_pems.py

@@ -1,0 +1,143 @@
+# NGSIM I-80 Dataset Configuration
+# Empirical trajectory data from I-80 freeway in Emeryville, CA
+
+id: ngsim_i80
+description: "NGSIM I-80 freeway trajectory dataset (Emeryville, CA)"
+kind: trajectory
+
+# Data source flags
+is_synthetic: false
+is_empirical: true
+
+# File paths
+raw_data_path: datasets/ngsim_i80/raw
+processed_data_path: datasets/ngsim_i80/processed
+
+# Expected data schema (to be discovered from actual files in Prompt 4)
+expected_columns: null  # to_be_discovered
+expected_units:
+  Vehicle_ID: "id"
+  Frame_ID: "frame"
+  Total_Frames: "frames"
+  Global_Time: "milliseconds"
+  Local_X: "feet"
+  Local_Y: "feet"
+  Global_X: "feet"
+  Global_Y: "feet"
+  v_Length: "feet"
+  v_Width: "feet"
+  v_Class: "class"
+  v_Vel: "feet/second"
+  v_Acc: "feet/second^2"
+  Lane_ID: "id"
+  Preceding: "id"
+  Following: "id"
+  Space_Headway: "feet"
+  Time_Headway: "seconds"
+
+# Coverage (to be discovered from actual data)
+time_coverage:
+  start_time: null  # to_be_discovered
+  end_time: null  # to_be_discovered
+  total_duration_seconds: null
+
+spatial_coverage:
+  corridor_name: "I-80 Eastbound, Emeryville, CA"
+  length_meters: null  # to_be_discovered
+  num_lanes: 6
+  num_sensors: null
+  sensor_ids: null
+
+# Observations (trajectory-based)
+observations:
+  - name: vehicle_trajectory
+    quantity: position_velocity_acceleration
+    units: "feet, feet/s, feet/s^2"
+    location: "I-80 corridor"
+    interval_seconds: 0.1
+    description: "Individual vehicle trajectories at 10 Hz"
+  
+  - name: lane_change_events
+    quantity: lane_change
+    units: "event"
+    location: "I-80 corridor"
+    interval_seconds: null
+    description: "Lane change maneuvers"
+  
+  - name: headway_measurements
+    quantity: "space_headway, time_headway"
+    units: "feet, seconds"
+    location: "vehicle pairs"
+    interval_seconds: 0.1
+    description: "Following headway measurements"
+
+# Dataset capabilities
+capabilities:
+  supports_trajectories: true
+  supports_flow_counts: true
+  supports_speed_distribution: true
+  supports_headway: true
+  supports_occupancy: true
+  supports_lane_changes: true
+
+# SUMO configuration
+sumo:
+  network_file: sumo/i80.net.xml
+  routes_file: sumo/i80.rou.xml
+  additional_file: sumo/i80.add.xml
+  sumocfg_file: sumo/i80.sumocfg
+
+# Simulation parameters
+simulation:
+  duration_seconds: 900  # 15 minutes placeholder, to be updated from actual data
+  warmup_seconds: 60
+  step_length: 0.1
+
+# Calibration settings
+calibration:
+  objective_id: "rmse_trajectory_following"
+  metrics:
+    - "flow_rmse"
+    - "speed_rmse"
+    - "headway_rmse"
+    - "trajectory_theil_u"
+  parameter_bounds_file: "configs/calibration/ngsim_i80_bounds.yaml"
+  min_observations: 1000
+
+# Validation split (temporal holdout)
+validation_split:
+  method: temporal
+  split_ratio: null
+  temporal_cutoff: null  # Will be set to split calibration/validation periods
+  spatial_holdout: null
+  seed: 42
+  description: "Temporal split: first 75% for calibration, last 25% held out"
+
+# AV scenarios (all levels supported)
+av_scenarios_allowed: [0, 25, 50, 75, 100]
+
+# Output directories
+output_base_dir: results/ngsim_i80
+
+# Metadata
+citation: |
+  US Department of Transportation, Federal Highway Administration
+  Next Generation Simulation (NGSIM) Vehicle Trajectories and Supporting Data
+  I-80 Freeway Dataset, Emeryville, CA
+  https://ops.fhwa.dot.gov/trafficanalysistools/ngsim.htm
+license: "Public Domain (US Government)"
+version: "1.0"
+notes: |
+  High-resolution trajectory data from 2005-04-13.
+  Three study periods: 4:00-4:15pm, 5:00-5:15pm, 5:15-5:30pm.
+  Six-lane freeway segment approximately 500m long.
+  
+  Data quality notes:
+  - Some trajectories have reconstruction artifacts
+  - Lane change timing may have ~0.1s uncertainty
+  - Acceleration computed by numerical differentiation (noisy)
+  
+  Procurement instructions:
+  1. Download from FHWA NGSIM website
+  2. Extract to datasets/ngsim_i80/raw/
+  3. Run: python scripts/process_ngsim.py --dataset i80

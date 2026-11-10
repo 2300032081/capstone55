@@ -34,17 +34,135 @@ def cmd_env_check(args):
 
 def cmd_datasets_list(args):
     """List available datasets"""
-    not_implemented(3)
+    from src.data.registry import list_datasets_with_status
+    
+    datasets = list_datasets_with_status()
+    
+    if not datasets:
+        print("No datasets configured.")
+        print("Dataset configs should be in: configs/datasets/*.yaml")
+        return 0
+    
+    # Header
+    print()
+    print(f"{'ID':<20} {'Kind':<15} {'Status':<30} {'Description':<40}")
+    print("=" * 105)
+    
+    # Rows
+    for ds in datasets:
+        desc_short = ds["description"][:37] + "..." if len(ds["description"]) > 40 else ds["description"]
+        
+        # Status symbol
+        if "READY" in ds["status"]:
+            status_symbol = "[OK]"
+        elif "BLOCKED" in ds["status"]:
+            status_symbol = "[!]"
+        else:
+            status_symbol = "[?]"
+        
+        print(f"{ds['id']:<20} {ds['kind']:<15} {status_symbol} {ds['status']:<27} {desc_short:<40}")
+    
+    print()
+    print(f"Total: {len(datasets)} dataset(s)")
+    print()
+    
+    return 0
 
 
 def cmd_datasets_info(args):
     """Show dataset information"""
-    not_implemented(3)
+    from src.data.registry import load_dataset_config
+    from src.common.errors import ConfigError
+    
+    try:
+        config = load_dataset_config(args.dataset_id)
+        
+        print()
+        print(f"Dataset: {config.id}")
+        print("=" * 70)
+        print()
+        print(f"Description: {config.description}")
+        print(f"Kind: {config.kind}")
+        print(f"Synthetic: {config.is_synthetic}")
+        print(f"Empirical: {config.is_empirical}")
+        print()
+        
+        print("Capabilities:")
+        caps = config.capabilities
+        print(f"  - Trajectories: {caps.supports_trajectories}")
+        print(f"  - Flow counts: {caps.supports_flow_counts}")
+        print(f"  - Speed distribution: {caps.supports_speed_distribution}")
+        print(f"  - Headway: {caps.supports_headway}")
+        print(f"  - Occupancy: {caps.supports_occupancy}")
+        print(f"  - Lane changes: {caps.supports_lane_changes}")
+        print()
+        
+        print(f"SUMO network: {config.get_sumo_network_path()}")
+        print(f"SUMO routes: {config.get_sumo_routes_path()}")
+        print(f"SUMO config: {config.get_sumo_config_path()}")
+        print()
+        
+        if config.observations:
+            print(f"Observations ({len(config.observations)}):")
+            for obs in config.observations:
+                print(f"  - {obs.name}: {obs.quantity} [{obs.units}]")
+            print()
+        
+        if config.citation:
+            print("Citation:")
+            for line in config.citation.strip().split('\n'):
+                print(f"  {line}")
+            print()
+        
+        return 0
+    
+    except ConfigError as e:
+        print(f"Error: {e}")
+        return 1
 
 
 def cmd_datasets_validate(args):
     """Validate dataset completeness"""
-    not_implemented(3)
+    from src.data.readiness import check_readiness
+    from src.common.errors import ConfigError
+    
+    try:
+        result = check_readiness(args.dataset_id)
+        
+        print()
+        print(f"Dataset Validation: {result.dataset_id}")
+        print("=" * 70)
+        print()
+        
+        for finding in result.findings:
+            print(f"  {finding}")
+        
+        print()
+        print(f"Status: {result.status}")
+        print(f"Checked at: {result.checked_at}")
+        print()
+        
+        # Exit code: 0 for READY, 1 for BLOCKED
+        if result.is_ready():
+            print("✓ Dataset is ready for use")
+            return 0
+        elif result.is_blocked():
+            print("✗ Dataset is blocked (see findings above)")
+            return 1
+        else:
+            print("? Dataset status unknown")
+            return 2
+    
+    except ConfigError as e:
+        print()
+        print(f"✗ Configuration Error: {e}")
+        print()
+        return 1
+    except Exception as e:
+        print()
+        print(f"✗ Validation Error: {e}")
+        print()
+        return 1
 
 
 # ==================== SIMULATION COMMANDS ====================
@@ -154,7 +272,7 @@ def create_parser():
     datasets_info.set_defaults(func=cmd_datasets_info)
     
     datasets_validate = datasets_sub.add_parser("validate", help="Validate dataset")
-    datasets_validate.add_argument("dataset_id", help="Dataset identifier")
+    datasets_validate.add_argument("--dataset", required=True, dest="dataset_id", help="Dataset identifier")
     datasets_validate.set_defaults(func=cmd_datasets_validate)
     
     # ==================== SIMULATION ====================

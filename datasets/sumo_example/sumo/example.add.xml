@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <!-- Induction loop detectors for flow/speed measurements -->
+    <inductionLoop id="det_0" lane="A0toA1_0" pos="100.0" freq="300" file="NUL" />
+    <inductionLoop id="det_1" lane="A1toA2_0" pos="100.0" freq="300" file="NUL" />
+    <inductionLoop id="det_2" lane="A2toB2_0" pos="100.0" freq="300" file="NUL" />
+</additional>

@@ -1,0 +1,30 @@
+{
+  "dataset_id": "sumo_example",
+  "dataset_type": "SYNTHETIC",
+  "generated_by": "scripts/make_sumo_example.py",
+  "generation_seed": 12345,
+  "network": {
+    "type": "grid",
+    "dimensions": "3x1",
+    "edge_length_m": 200,
+    "total_length_m": 600,
+    "lanes": 2,
+    "speed_limit_m_s": 16.67
+  },
+  "demand": {
+    "flow_rate_veh_hour": 600,
+    "duration_seconds": 3600,
+    "total_vehicles": 600
+  },
+  "warning": "This is SYNTHETIC data. Do not use for empirical validation or scientific claims.",
+  "valid_use_cases": [
+    "smoke_testing",
+    "pipeline_demonstration",
+    "unit_testing"
+  ],
+  "invalid_use_cases": [
+    "empirical_calibration",
+    "real_world_validation",
+    "scientific_publication"
+  ]
+}

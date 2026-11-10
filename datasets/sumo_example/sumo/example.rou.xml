@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <!-- Vehicle type: passenger car with deterministic parameters -->
+    <vType id="car" accel="2.6" decel="4.5" sigma="0.0" length="5.0" minGap="2.5" maxSpeed="16.67" guiShape="passenger" speedDev="0.0">
+        <carFollowing-Krauss accel="2.6" decel="4.5" emergencyDecel="9.0" apparentDecel="4.5" sigma="0.0" tau="1.0" />
+    </vType>
+    
+    <!-- Flow: 600 veh/hour for 1 hour -->
+    <flow id="flow_example" type="car" begin="0" end="3600" number="600" from="A0toA1" to="C0toC1" departLane="best" departSpeed="max" />
+</routes>
