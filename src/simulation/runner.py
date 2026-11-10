@@ -133,9 +133,11 @@ def run_sumo(
     # Override output file locations to write to output_dir
     tripinfo_file = output_dir / f"{run_id}_tripinfo.xml"
     summary_file = output_dir / f"{run_id}_summary.xml"
+    collision_file = output_dir / f"{run_id}_collisions.xml"
     sumo_cmd.extend([
         "--tripinfo-output", str(tripinfo_file),
-        "--summary-output", str(summary_file)
+        "--summary-output", str(summary_file),
+        "--collision-output", str(collision_file)
     ])
     
     # Open log file

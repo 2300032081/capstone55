@@ -50,6 +50,7 @@ class SimulationManifest:
     output_dir: str
     tripinfo_file: str
     summary_file: Optional[str]
+    collision_file: Optional[str]
     metrics_file: str
     log_file: str
     
@@ -209,6 +210,7 @@ def run_dataset_scenario(
         output_dir=str(output_dir),
         tripinfo_file='',  # Will be filled after run
         summary_file='',  # Will be filled after run
+        collision_file='',  # Will be filled after run
         metrics_file=str(output_dir / 'metrics.json'),
         log_file=str(output_dir / f"{run_id}.log"),
         success=False,
@@ -250,6 +252,10 @@ def run_dataset_scenario(
         summary_files = list(output_dir.glob("*summary.xml"))
         if summary_files:
             manifest.summary_file = str(summary_files[0])
+        
+        collision_files = list(output_dir.glob("*collisions.xml"))
+        if collision_files:
+            manifest.collision_file = str(collision_files[0])
         
         # Validate outputs
         if result.success:

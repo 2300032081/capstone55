@@ -73,6 +73,9 @@ class SimulationInstrument:
         # Tracked vehicles (for consistent sampling)
         self.sampled_vehicles: Set[str] = set()
         
+        # Previous speeds for acceleration/emergency brake detection
+        self.previous_speeds: Dict[str, float] = {}
+        
         # Collision tracking (persistent across steps)
         self.collision_count = 0
         self.emergency_brake_count = 0
@@ -129,15 +132,21 @@ class SimulationInstrument:
                 leader_info = traci.vehicle.getLeader(veh_id, dist=200)
                 leader_gap = leader_info[1] if leader_info else None
                 
-                # Check for collisions and emergency braking
-                # Note: SUMO doesn't have direct collision detection via TraCI
-                # We approximate with very low speed after high speed (deceleration)
-                # or use collision output file post-simulation
-                collision = False  # Would need collision output file
+                # Collision detection - would need collision output file parsed separately
+                collision = False
                 
                 # Emergency brake detection: deceleration > 6 m/s^2
-                # (requires storing previous speed, simplified here)
-                emergency_brake = False  # Simplified, would need acceleration
+                # Acceleration = (v_current - v_previous) / dt
+                # dt = 1 second (SUMO default step length)
+                emergency_brake = False
+                if veh_id in self.previous_speeds:
+                    decel = self.previous_speeds[veh_id] - speed  # Positive = deceleration
+                    if decel > 6.0:
+                        emergency_brake = True
+                        self.emergency_brake_count += 1
+                
+                # Update previous speed
+                self.previous_speeds[veh_id] = speed
                 
                 data = VehicleStepData(
                     step=step,
@@ -164,10 +173,18 @@ class SimulationInstrument:
         
         # Get speeds
         speeds = []
+        step_emergency_brakes = 0
+        
         for veh_id in vehicle_ids:
             try:
                 speed = traci.vehicle.getSpeed(veh_id)
                 speeds.append(speed)
+                
+                # Check for emergency braking
+                if veh_id in self.previous_speeds:
+                    decel = self.previous_speeds[veh_id] - speed
+                    if decel > 6.0:
+                        step_emergency_brakes += 1
             except Exception:
                 continue
         
@@ -179,8 +196,8 @@ class SimulationInstrument:
             time=time,
             vehicle_count=len(vehicle_ids),
             mean_speed=sum(speeds) / len(speeds),
-            collisions=0,  # Would need collision detection
-            emergency_brakes=0  # Would need acceleration tracking
+            collisions=0,  # Would need collision output file
+            emergency_brakes=step_emergency_brakes
         )
         
         self.step_summaries.append(summary)
