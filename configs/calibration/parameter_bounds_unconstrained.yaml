@@ -1,0 +1,172 @@
+# Unconstrained Parameter Bounds for Calibration (NT1 Experiment)
+# WIDE bounds for exploring parameter space without physical constraints
+
+# ⚠️ WARNING: UNCONSTRAINED - FOR NT1 EXPERIMENT ONLY ⚠️
+# These bounds are intentionally wide and may produce UNPHYSICAL behavior.
+# Use ONLY for NT1 (No Theory 1) comparative experiment.
+# Do NOT use for standard calibration.
+
+bounds_version: "1.0-unconstrained"
+created: "2026-10-25"
+car_following_model: "Krauss"
+experiment_type: "NT1"
+
+# Purpose of unconstrained bounds
+purpose: |
+  NT1 (No Theory 1) experiment: Test what happens when optimization is allowed
+  to explore parameter space WITHOUT physical constraints.
+  
+  Questions addressed:
+  - Can optimizer find better fit outside physically plausible bounds?
+  - Do unphysical parameters produce better numerical fit?
+  - How much does theory-informed bounds restrict fit quality?
+  
+  This is NOT for production calibration. Results may be nonsensical.
+
+warning: |
+  ⚠️ THESE BOUNDS MAY PRODUCE UNPHYSICAL BEHAVIOR ⚠️
+  
+  Examples of unphysical outcomes:
+  - tau < 0: Negative reaction time (time travel)
+  - accel > 10 m/s²: Rocket-like acceleration (1g+)
+  - decel < accel: Vehicles accelerate faster than they brake (unrealistic)
+  - minGap < 0: Vehicle overlap (collision)
+  - sigma > 1: Undefined behavior in Krauss model
+  
+  If NT1 calibration produces significantly better fit than constrained bounds,
+  INVESTIGATE WHY rather than accepting the result. Unphysical parameters
+  may be compensating for model structural deficiencies.
+
+parameters:
+  # Desired time headway (tau)
+  - name: "tau"
+    description: "Desired time headway (UNCONSTRAINED)"
+    units: "seconds"
+    bounds: [0.01, 10.0]  # Extremely wide
+    default: 1.0
+    note: "Physical: [0.5, 3.0]. Unconstrained: [0.01, 10.0]. May produce unrealistic behavior."
+  
+  # Maximum acceleration
+  - name: "accel"
+    description: "Maximum acceleration (UNCONSTRAINED)"
+    units: "m/s²"
+    bounds: [0.1, 15.0]  # Up to ~1.5g
+    default: 2.6
+    note: "Physical: [1.5, 4.0]. Unconstrained: [0.1, 15.0]. Above 5 m/s² is uncomfortable."
+  
+  # Maximum deceleration
+  - name: "decel"
+    description: "Maximum deceleration (UNCONSTRAINED)"
+    units: "m/s²"
+    bounds: [0.5, 15.0]  # Up to ~1.5g
+    default: 4.5
+    note: "Physical: [3.0, 6.0]. Unconstrained: [0.5, 15.0]. Above 7 m/s² rarely achievable."
+  
+  # Emergency deceleration
+  - name: "emergencyDecel"
+    description: "Maximum emergency deceleration (UNCONSTRAINED)"
+    units: "m/s²"
+    bounds: [1.0, 20.0]  # Up to ~2g
+    default: 9.0
+    note: "Physical: [7.0, 11.0]. Unconstrained: [1.0, 20.0]. Above 12 m/s² exceeds tire friction."
+  
+  # Minimum gap
+  - name: "minGap"
+    description: "Minimum standing gap (UNCONSTRAINED)"
+    units: "meters"
+    bounds: [0.0, 10.0]  # Including zero (bumper contact)
+    default: 2.5
+    note: "Physical: [1.0, 4.0]. Unconstrained: [0.0, 10.0]. Zero gap = contact."
+  
+  # Driver imperfection (sigma)
+  - name: "sigma"
+    description: "Driver imperfection (UNCONSTRAINED)"
+    units: "dimensionless"
+    bounds: [0.0, 2.0]  # Beyond model definition (>1 undefined)
+    default: 0.5
+    note: "Physical: [0.0, 1.0]. Unconstrained: [0.0, 2.0]. Above 1.0 undefined in Krauss model."
+  
+  # Strategic lane change urgency
+  - name: "lcStrategic"
+    description: "Strategic lane change urgency (UNCONSTRAINED)"
+    units: "dimensionless"
+    bounds: [0.0, 5.0]  # Very wide
+    default: 1.0
+    note: "Physical: [0.5, 2.0]. Unconstrained: [0.0, 5.0]. Extreme values may cause gridlock or crashes."
+  
+  # Cooperative lane change
+  - name: "lcCooperative"
+    description: "Cooperative lane change (UNCONSTRAINED)"
+    units: "dimensionless"
+    bounds: [0.0, 2.0]  # Beyond full cooperation
+    default: 1.0
+    note: "Physical: [0.0, 1.0]. Unconstrained: [0.0, 2.0]. Above 1.0 undefined behavior."
+  
+  # Speed gain lane change
+  - name: "lcSpeedGain"
+    description: "Speed gain threshold (UNCONSTRAINED)"
+    units: "dimensionless"
+    bounds: [0.0, 5.0]  # Very wide
+    default: 1.0
+    note: "Physical: [0.0, 2.0]. Unconstrained: [0.0, 5.0]. Extreme values unrealistic."
+
+# NO physical constraints enforced (for NT1 experiment)
+constraints: []
+
+# Comparison with constrained bounds
+comparison_table: |
+  Parameter          | Constrained      | Unconstrained   | Ratio
+  -------------------|------------------|-----------------|-------
+  tau                | [0.5, 3.0]      | [0.01, 10.0]    | 60×
+  accel              | [1.5, 4.0]      | [0.1, 15.0]     | 6×
+  decel              | [3.0, 6.0]      | [0.5, 15.0]     | 5×
+  emergencyDecel     | [7.0, 11.0]     | [1.0, 20.0]     | 5×
+  minGap             | [1.0, 4.0]      | [0.0, 10.0]     | ∞ (includes 0)
+  sigma              | [0.0, 1.0]      | [0.0, 2.0]      | 2×
+  lcStrategic        | [0.5, 2.0]      | [0.0, 5.0]      | 3×
+  lcCooperative      | [0.0, 1.0]      | [0.0, 2.0]      | 2×
+  lcSpeedGain        | [0.0, 2.0]      | [0.0, 5.0]      | 2.5×
+
+# Expected outcomes
+expected_outcomes: |
+  If NT1 calibration achieves significantly better fit than constrained calibration:
+  
+  Possible interpretations:
+  1. Model structural deficiency: The Krauss model cannot represent observed
+     behavior with physically plausible parameters. Consider alternative models.
+  
+  2. Compensating errors: Unphysical parameters compensate for other missing
+     model features (e.g., heterogeneity, network effects).
+  
+  3. Overfitting: Unconstrained optimization fits noise rather than signal.
+  
+  4. Observation errors: Measurements may have systematic bias that unphysical
+     parameters "correct."
+  
+  If NT1 and constrained calibration achieve similar fit:
+  - Physical constraints do not significantly restrict model expressiveness.
+  - Theory-informed bounds are appropriate.
+  - Model is adequate for observed phenomena.
+  
+  Action: Document NT1 results in comparison table. DO NOT use NT1 parameters
+  for AV experiments or final validation.
+
+# Usage instructions
+usage: |
+  To run NT1 calibration:
+  
+  python -m src.cli.main calibration optimize \
+    --dataset <dataset> \
+    --bounds configs/calibration/parameter_bounds_unconstrained.yaml \
+    --experiment-label NT1
+  
+  Results will be clearly labeled as "NT1 - UNCONSTRAINED" to prevent confusion
+  with standard calibration.
+  
+  NEVER use NT1 parameters for:
+  - AV impact experiments
+  - Final validation
+  - Scientific conclusions
+  - Comparison with other studies
+  
+  NT1 is for methodological comparison ONLY.

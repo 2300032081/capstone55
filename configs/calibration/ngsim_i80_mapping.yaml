@@ -1,0 +1,142 @@
+# Observation Mapping for ngsim_i80 Dataset
+# Maps observed NGSIM trajectory data to simulated counterparts
+
+dataset_id: ngsim_i80
+dataset_type: EMPIRICAL_TRAJECTORY
+mapping_version: "1.0"
+created: "2026-10-25"
+
+# Data source: FHWA NGSIM I-80 Freeway Dataset
+# High-resolution vehicle trajectories at 10 Hz
+
+observations:
+  # Aggregate flow from trajectory data
+  - name: "flow_per_lane_5min"
+    observed_quantity: "traffic_flow"
+    units: "veh/5min"
+    location: "aggregated_from_trajectories"
+    detector_id: null
+    interval_seconds: 300
+    aggregation: "count"
+    simulated_counterpart: "tripinfo_aggregated_flow"
+    measurement_type: "DERIVED"
+    description: "Vehicle count per lane per 5-minute interval, derived from trajectory data"
+    notes: "Computed by counting unique vehicle IDs entering each lane segment per time window"
+  
+  # Mean speed distribution
+  - name: "mean_speed_per_lane_5min"
+    observed_quantity: "speed"
+    units: "m/s"
+    location: "aggregated_from_trajectories"
+    detector_id: null
+    interval_seconds: 300
+    aggregation: "mean"
+    simulated_counterpart: "tripinfo_aggregated_speed"
+    measurement_type: "DERIVED"
+    description: "Mean speed per lane per 5-minute interval"
+    notes: "Computed from v_Vel field in trajectory data, converted from feet/s to m/s"
+  
+  # Speed variance
+  - name: "speed_variance_per_lane_5min"
+    observed_quantity: "speed_variance"
+    units: "m²/s²"
+    location: "aggregated_from_trajectories"
+    detector_id: null
+    interval_seconds: 300
+    aggregation: "variance"
+    simulated_counterpart: "tripinfo_aggregated_speed_variance"
+    measurement_type: "DERIVED"
+    description: "Speed variance per lane per 5-minute interval"
+    notes: "Variance of instantaneous v_Vel measurements within each time window and lane"
+  
+  # Headway distribution (car-following pairs)
+  - name: "time_headway_following_pairs"
+    observed_quantity: "time_headway"
+    units: "seconds"
+    location: "vehicle_pairs"
+    detector_id: null
+    interval_seconds: null
+    aggregation: "distribution"
+    simulated_counterpart: "traci_leader_gap_time"
+    measurement_type: "MEASURED"
+    description: "Time headway distribution for car-following pairs (headway < 5s)"
+    notes: "From Time_Headway field in NGSIM data, filtered for following regime"
+  
+  # Space headway distribution
+  - name: "space_headway_following_pairs"
+    observed_quantity: "space_headway"
+    units: "meters"
+    location: "vehicle_pairs"
+    detector_id: null
+    interval_seconds: null
+    aggregation: "distribution"
+    simulated_counterpart: "traci_leader_gap_distance"
+    measurement_type: "MEASURED"
+    description: "Space headway distribution for car-following pairs"
+    notes: "From Space_Headway field in NGSIM data, converted from feet to meters"
+
+# Unit conversions from NGSIM format
+unit_conversions:
+  feet_to_meters: 0.3048
+  feet_per_second_to_meters_per_second: 0.3048
+  note: "NGSIM data uses US customary units; converted to SI for calibration"
+
+# Spatial aggregation zones
+# NGSIM I-80 covers ~500m with 6 lanes
+spatial_zones:
+  - zone_id: "upstream"
+    x_range_feet: [0, 800]
+    lanes: [1, 2, 3, 4, 5, 6]
+    description: "Upstream section"
+  - zone_id: "midstream"
+    x_range_feet: [800, 1600]
+    lanes: [1, 2, 3, 4, 5, 6]
+    description: "Midstream section"
+  - zone_id: "downstream"
+    x_range_feet: [1600, 2400]
+    lanes: [1, 2, 3, 4, 5, 6]
+    description: "Downstream section"
+
+# Temporal aggregation
+temporal_windows:
+  interval_seconds: 300
+  warmup_seconds: 60
+  note: "5-minute aggregation windows after 60-second warmup"
+
+# Calibration data availability
+calibration_data_source: "processed_ngsim_trajectories"
+calibration_data_files:
+  - "datasets/ngsim_i80/processed/trajectories_calibration.parquet"
+  - "datasets/ngsim_i80/processed/aggregates_calibration.parquet"
+  - "datasets/ngsim_i80/processed/headway_distribution_calibration.parquet"
+
+# Data quality notes
+data_quality:
+  completeness: "~95% (some vehicles have incomplete trajectories)"
+  temporal_resolution: "0.1 seconds (10 Hz)"
+  spatial_coverage: "~500m corridor, 6 lanes"
+  measurement_noise: "Moderate (trajectory reconstruction artifacts)"
+  outlier_handling: "Filter headways > 10s, speeds < 0 or > 40 m/s"
+  known_issues:
+    - "Lane change timing uncertainty ~0.1s"
+    - "Acceleration noisy due to numerical differentiation"
+    - "Some trajectories truncated at study area boundaries"
+
+# Held-out validation split
+# First 75% temporal for calibration, last 25% held out
+validation_split_note: |
+  Temporal split applied: first 75% of time series for calibration,
+  last 25% held out for validation. Held-out data MUST NOT be accessed
+  during calibration parameter tuning.
+
+# Scientific integrity statement
+integrity_statement: |
+  This mapping describes EMPIRICAL observations from the NGSIM I-80 dataset.
+  These are REAL-WORLD measurements suitable for traffic model calibration.
+  
+  Data source: US DOT FHWA NGSIM Vehicle Trajectories
+  Location: I-80 Freeway, Emeryville, CA
+  Date: 2005-04-13
+  
+  Held-out validation data must not influence calibration. Results on
+  held-out data are for final validation only, not for tuning.

@@ -1,0 +1,132 @@
+# Observation Mapping for pems Dataset
+# Maps observed PeMS loop detector data to simulated counterparts
+
+dataset_id: pems
+dataset_type: EMPIRICAL_AGGREGATE
+mapping_version: "1.0"
+created: "2026-10-25"
+
+# Data source: California PeMS (Performance Measurement System)
+# Aggregate loop detector measurements at 5-minute intervals
+
+observations:
+  # Flow measurements
+  - name: "flow_5min_per_station"
+    observed_quantity: "traffic_flow"
+    units: "veh/5min"
+    location: "loop_detector_stations"
+    detector_id: "station_id_list"
+    interval_seconds: 300
+    aggregation: "count"
+    simulated_counterpart: "detector_flow"
+    measurement_type: "MEASURED"
+    description: "Vehicle count per detector station per 5-minute interval"
+    notes: "Direct loop detector measurements from PeMS"
+  
+  # Speed measurements (if available in dataset)
+  - name: "speed_5min_per_station"
+    observed_quantity: "speed"
+    units: "mph"
+    location: "loop_detector_stations"
+    detector_id: "station_id_list"
+    interval_seconds: 300
+    aggregation: "mean"
+    simulated_counterpart: "detector_mean_speed"
+    measurement_type: "DERIVED"
+    description: "Mean speed per station per 5-minute interval (g-factor method)"
+    notes: "Speed estimated from flow and occupancy using g-factor; NOT directly measured. May be absent in some PeMS datasets."
+    availability: "CONDITIONAL"
+  
+  # Occupancy measurements
+  - name: "occupancy_5min_per_station"
+    observed_quantity: "lane_occupancy"
+    units: "percent"
+    location: "loop_detector_stations"
+    detector_id: "station_id_list"
+    interval_seconds: 300
+    aggregation: "mean"
+    simulated_counterpart: "detector_occupancy"
+    measurement_type: "MEASURED"
+    description: "Lane occupancy percentage per station per 5-minute interval"
+    notes: "Time fraction detector is occupied by vehicles"
+
+# Unit conversions
+unit_conversions:
+  mph_to_meters_per_second: 0.44704
+  note: "PeMS speed (if present) is in mph; convert to m/s for SUMO comparison"
+
+# Detector station list
+# Station IDs must match those in processed PeMS data and SUMO additional file
+detector_stations:
+  source: "datasets/pems/processed/station_metadata.csv"
+  note: "Station IDs loaded dynamically from processed data; validated against SUMO detector configuration"
+
+# Calibration data availability
+calibration_data_source: "pems_processed_aggregates"
+calibration_data_files:
+  - "datasets/pems/processed/flow_occupancy_calibration.parquet"
+  - "datasets/pems/processed/station_metadata.csv"
+
+# Spatial aggregation
+# PeMS data is already aggregated at detector station level
+spatial_aggregation: "detector_station"
+
+# Temporal aggregation
+temporal_windows:
+  interval_seconds: 300
+  warmup_seconds: 300
+  note: "5-minute aggregation (PeMS native resolution)"
+
+# Data quality notes
+data_quality:
+  completeness: "Variable (~70-90% depending on station and time period)"
+  temporal_resolution: "300 seconds (5-minute native)"
+  spatial_coverage: "Multiple detector stations along corridor"
+  measurement_noise: "Low (direct loop detector counts)"
+  outlier_handling: "Filter: flow < 0, occupancy < 0 or > 100%, speed outliers (if present)"
+  known_issues:
+    - "Missing data common during detector malfunctions"
+    - "Speed (g-factor method) has systematic bias, especially in congestion"
+    - "Occupancy-to-density conversion requires detector length assumption"
+    - "Multi-lane stations aggregate across lanes"
+
+# Limitations for calibration
+calibration_limitations:
+  no_trajectories: true
+  no_headway_distribution: true
+  no_lane_changes: true
+  no_speed_distribution: true
+  note: |
+    PeMS is AGGREGATE ONLY. Cannot calibrate:
+    - Car-following models directly (no headway)
+    - Lane change models (no lateral movement)
+    - Speed distribution (only mean speed, if available)
+    
+    Suitable for:
+    - Aggregate flow/occupancy calibration
+    - Demand estimation
+    - Macroscopic validation
+
+# Held-out validation split
+# Spatial split: randomly hold out detector stations
+validation_split_note: |
+  Spatial split applied: 75% of detector stations for calibration,
+  25% held out for validation. Held-out stations MUST NOT be used
+  during calibration parameter tuning.
+
+# Scientific integrity statement
+integrity_statement: |
+  This mapping describes EMPIRICAL observations from the California PeMS system.
+  These are REAL-WORLD measurements suitable for aggregate traffic calibration.
+  
+  Data source: Caltrans Performance Measurement System (PeMS)
+  Type: Loop detector aggregate measurements
+  Resolution: 5-minute intervals
+  
+  IMPORTANT LIMITATIONS:
+  - Aggregate data only; no individual vehicle trajectories
+  - Cannot calibrate microscopic car-following or lane change behavior
+  - Speed (if present) is estimated via g-factor, not directly measured
+  
+  Held-out validation data must not influence calibration. Results on
+  held-out stations are for final validation only, not for tuning.
