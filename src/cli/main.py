@@ -312,6 +312,48 @@ def cmd_simulation_validate(args):
     not_implemented(4)
 
 
+def cmd_simulation_validate_assets(args):
+    """Validate SUMO asset files for a dataset"""
+    from src.network.validate_assets import validate_assets
+    from src.common.errors import ConfigError, DatasetNotReadyError
+    
+    try:
+        print()
+        print(f"Validating SUMO assets: {args.dataset}")
+        print("=" * 70)
+        print()
+        
+        result = validate_assets(args.dataset)
+        
+        # Print findings
+        for finding in result.findings:
+            print(f"  {finding}")
+        
+        print()
+        
+        if result.success:
+            print("[OK] All asset validation checks passed")
+            print()
+            return 0
+        else:
+            print("[!] Asset validation failed (see findings above)")
+            print()
+            return 1
+    
+    except (ConfigError, DatasetNotReadyError, FileNotFoundError) as e:
+        print()
+        print(f"[!] Validation Error: {e}")
+        print()
+        return 1
+    except Exception as e:
+        print()
+        print(f"[!] Unexpected Error: {e}")
+        import traceback
+        traceback.print_exc()
+        print()
+        return 1
+
+
 # ==================== CALIBRATION COMMANDS ====================
 
 def cmd_calibration_run(args):
@@ -435,6 +477,10 @@ def create_parser():
     simulation_validate = simulation_sub.add_parser("validate", help="Validate outputs")
     simulation_validate.add_argument("run_id", help="Run identifier")
     simulation_validate.set_defaults(func=cmd_simulation_validate)
+    
+    simulation_validate_assets = simulation_sub.add_parser("validate-assets", help="Validate SUMO asset files")
+    simulation_validate_assets.add_argument("--dataset", required=True, help="Dataset identifier")
+    simulation_validate_assets.set_defaults(func=cmd_simulation_validate_assets)
     
     # ==================== CALIBRATION ====================
     calibration_parser = subparsers.add_parser("calibration", help="Parameter calibration")

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<viewsettings>
+    <scheme name="real world"/>
+    <viewport zoom="100.0" x="200.0" y="0.0" angle="0.0"/>
+    <delay value="100.0"/>
+    <breakpoints-file value=""/>
+    
+    <decal/>
+    
+    <legend showSizeLegend="true" showColorLegend="true"/>
+    
+    <event_color time="1.00" speedFactor="1.00" show="0"/>
+    
+    <background backgroundColor="255,255,255" showGrid="0" gridXSize="100.0" gridYSize="100.0"/>
+</viewsettings>
