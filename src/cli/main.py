@@ -302,14 +302,196 @@ def cmd_data_inspect(args):
 
 # ==================== SIMULATION COMMANDS ====================
 
+def cmd_simulation_smoke_test(args):
+    """Run short smoke test simulation"""
+    from src.simulation.dataset_runner import run_dataset_scenario
+    from src.data.registry import load_dataset_config
+    from src.common.errors import ConfigError, DatasetNotReadyError, SimulationError
+    
+    try:
+        # Load config to get duration
+        config = load_dataset_config(args.dataset)
+        
+        print()
+        print(f"Running smoke test for dataset: {args.dataset}")
+        print(f"This is a SHORT test run to verify simulation works.")
+        print()
+        
+        # Run with default seed
+        manifest = run_dataset_scenario(
+            dataset_id=args.dataset,
+            scenario='baseline',
+            seed=1,
+            calibration_id=None,
+            use_gui=False,
+            timeout_s=300  # 5 minute timeout for smoke test
+        )
+        
+        if manifest.success:
+            print()
+            print("[OK] Smoke test PASSED")
+            return 0
+        else:
+            print()
+            print(f"[!] Smoke test FAILED: {manifest.error_message}")
+            return 1
+    
+    except (ConfigError, DatasetNotReadyError, SimulationError) as e:
+        print()
+        print(f"[!] Smoke test error: {e}")
+        print()
+        return 1
+    except Exception as e:
+        print()
+        print(f"[!] Unexpected error: {e}")
+        import traceback
+        traceback.print_exc()
+        print()
+        return 1
+
+
 def cmd_simulation_run(args):
     """Run SUMO simulation"""
-    not_implemented(4)
+    from src.simulation.dataset_runner import run_dataset_scenario
+    from src.evaluation.metrics import compute_metrics, metrics_to_dict, format_metrics_report
+    from src.data.registry import load_dataset_config
+    from src.common.errors import ConfigError, DatasetNotReadyError, SimulationError
+    from pathlib import Path
+    import json
+    
+    try:
+        # Load config
+        config = load_dataset_config(args.dataset)
+        
+        print()
+        print(f"Running simulation:")
+        print(f"  Dataset: {args.dataset}")
+        print(f"  Scenario: {args.scenario}")
+        print(f"  Seed: {args.seed}")
+        print()
+        
+        # Run simulation
+        manifest = run_dataset_scenario(
+            dataset_id=args.dataset,
+            scenario=args.scenario,
+            seed=args.seed,
+            calibration_id=getattr(args, 'calibration', None),
+            use_gui=False,
+            timeout_s=None
+        )
+        
+        if not manifest.success:
+            print()
+            print(f"[!] Simulation FAILED: {manifest.error_message}")
+            return 1
+        
+        # Compute metrics
+        print()
+        print("Computing metrics...")
+        
+        output_dir = Path(manifest.output_dir)
+        tripinfo_file = Path(manifest.tripinfo_file)
+        
+        metrics = compute_metrics(
+            tripinfo_file=tripinfo_file,
+            warmup_seconds=config.simulation.warmup_seconds,
+            simulation_duration=config.simulation.duration_seconds
+        )
+        
+        # Save metrics
+        metrics_dict = metrics_to_dict(metrics)
+        metrics_dict['seed'] = args.seed
+        metrics_dict['scenario'] = args.scenario
+        metrics_dict['run_id'] = manifest.run_id
+        
+        metrics_file = output_dir / 'metrics.json'
+        with open(metrics_file, 'w') as f:
+            json.dump(metrics_dict, f, indent=2)
+        
+        # Save report
+        report = format_metrics_report(metrics, args.dataset, manifest.run_id)
+        report_file = output_dir / 'metrics_report.md'
+        with open(report_file, 'w') as f:
+            f.write(report)
+        
+        print(f"[OK] Metrics computed")
+        print(f"  Metrics JSON: {metrics_file}")
+        print(f"  Metrics report: {report_file}")
+        print()
+        
+        # Print key metrics
+        print("Key Metrics:")
+        if metrics.throughput_veh_per_hour.is_valid():
+            print(f"  Throughput: {metrics.throughput_veh_per_hour.value:.1f} veh/h")
+        if metrics.mean_travel_time.is_valid():
+            print(f"  Mean Travel Time: {metrics.mean_travel_time.value:.1f} s")
+        if metrics.mean_speed.is_valid():
+            print(f"  Mean Speed: {metrics.mean_speed.value:.2f} m/s")
+        print()
+        
+        print("[OK] Simulation and analysis COMPLETE")
+        return 0
+    
+    except (ConfigError, DatasetNotReadyError, SimulationError) as e:
+        print()
+        print(f"[!] Simulation error: {e}")
+        print()
+        return 1
+    except Exception as e:
+        print()
+        print(f"[!] Unexpected error: {e}")
+        import traceback
+        traceback.print_exc()
+        print()
+        return 1
+
+
+def cmd_simulation_gui(args):
+    """Launch sumo-gui with dataset configuration"""
+    from src.data.registry import load_dataset_config
+    from src.common.errors import ConfigError
+    import subprocess
+    
+    try:
+        config = load_dataset_config(args.dataset)
+        sumocfg = config.get_sumo_config_path()
+        
+        if not sumocfg.exists():
+            print(f"[!] SUMO config not found: {sumocfg}")
+            return 1
+        
+        # Look for GUI settings
+        gui_settings = sumocfg.parent / 'gui-settings.xml'
+        
+        cmd = ['sumo-gui', '-c', str(sumocfg)]
+        if gui_settings.exists():
+            cmd.extend(['--gui-settings-file', str(gui_settings)])
+        
+        # Add seed if specified
+        if hasattr(args, 'seed') and args.seed:
+            cmd.extend(['--seed', str(args.seed)])
+        
+        print()
+        print(f"Launching sumo-gui for dataset: {args.dataset}")
+        print(f"Config: {sumocfg}")
+        print(f"Command: {' '.join(cmd)}")
+        print()
+        
+        # Launch (blocking)
+        result = subprocess.run(cmd)
+        return result.returncode
+    
+    except ConfigError as e:
+        print(f"[!] Error: {e}")
+        return 1
+    except FileNotFoundError:
+        print("[!] sumo-gui not found. Is SUMO installed and in PATH?")
+        return 1
 
 
 def cmd_simulation_validate(args):
     """Validate simulation outputs"""
-    not_implemented(4)
+    not_implemented(6)
 
 
 def cmd_simulation_validate_assets(args):
@@ -384,6 +566,48 @@ def cmd_experiments_status(args):
 
 
 # ==================== EVALUATION COMMANDS ====================
+
+def cmd_evaluation_baseline_variability(args):
+    """Run baseline variability study"""
+    from src.evaluation.baseline_variability import run_baseline_variability_study
+    from src.common.errors import ConfigError, DatasetNotReadyError, SimulationError
+    
+    try:
+        result = run_baseline_variability_study(
+            dataset_id=args.dataset,
+            n_seeds=args.n_seeds,
+            start_seed=args.start_seed,
+            timeout_per_run=None,
+            retry_failures=True
+        )
+        
+        if result['n_seeds_successful'] > 0:
+            print("[OK] Baseline variability study COMPLETE")
+            print()
+            print("NEXT STEP:")
+            print("1. Review the baseline_variability.json file")
+            print("2. Approve the variability values")
+            print("3. Update FROZEN_HASHES.json with baseline SHA-256")
+            print("4. Create git tag: baseline-variability-frozen-v1")
+            print()
+            return 0
+        else:
+            print("[!] Baseline variability study FAILED - no successful runs")
+            return 1
+    
+    except (ConfigError, DatasetNotReadyError, SimulationError) as e:
+        print()
+        print(f"[!] Error: {e}")
+        print()
+        return 1
+    except Exception as e:
+        print()
+        print(f"[!] Unexpected error: {e}")
+        import traceback
+        traceback.print_exc()
+        print()
+        return 1
+
 
 def cmd_evaluation_stability(args):
     """Compute conclusion stability metrics"""
@@ -469,10 +693,21 @@ def create_parser():
     simulation_parser = subparsers.add_parser("simulation", help="SUMO simulation")
     simulation_sub = simulation_parser.add_subparsers(dest="simulation_command")
     
+    simulation_smoke_test = simulation_sub.add_parser("smoke-test", help="Run short smoke test")
+    simulation_smoke_test.add_argument("--dataset", required=True, help="Dataset identifier")
+    simulation_smoke_test.set_defaults(func=cmd_simulation_smoke_test)
+    
     simulation_run = simulation_sub.add_parser("run", help="Run simulation")
-    simulation_run.add_argument("--config", required=True, help="Configuration file")
-    simulation_run.add_argument("--seed", type=int, help="Random seed")
+    simulation_run.add_argument("--dataset", required=True, help="Dataset identifier")
+    simulation_run.add_argument("--scenario", required=True, help="Scenario (baseline, av_25, av_50, av_75, av_100)")
+    simulation_run.add_argument("--seed", type=int, required=True, help="Random seed")
+    simulation_run.add_argument("--calibration", help="Calibration ID (optional)")
     simulation_run.set_defaults(func=cmd_simulation_run)
+    
+    simulation_gui = simulation_sub.add_parser("gui", help="Launch sumo-gui")
+    simulation_gui.add_argument("--dataset", required=True, help="Dataset identifier")
+    simulation_gui.add_argument("--seed", type=int, help="Random seed (optional)")
+    simulation_gui.set_defaults(func=cmd_simulation_gui)
     
     simulation_validate = simulation_sub.add_parser("validate", help="Validate outputs")
     simulation_validate.add_argument("run_id", help="Run identifier")
@@ -514,6 +749,12 @@ def create_parser():
     # ==================== EVALUATION ====================
     evaluation_parser = subparsers.add_parser("evaluation", help="Results evaluation")
     evaluation_sub = evaluation_parser.add_subparsers(dest="evaluation_command")
+    
+    evaluation_baseline_variability = evaluation_sub.add_parser("baseline-variability", help="Run baseline variability study")
+    evaluation_baseline_variability.add_argument("--dataset", required=True, help="Dataset identifier")
+    evaluation_baseline_variability.add_argument("--n-seeds", type=int, default=10, help="Number of seeds (default: 10)")
+    evaluation_baseline_variability.add_argument("--start-seed", type=int, default=1, help="Starting seed (default: 1)")
+    evaluation_baseline_variability.set_defaults(func=cmd_evaluation_baseline_variability)
     
     evaluation_stability = evaluation_sub.add_parser("stability", help="Conclusion stability")
     evaluation_stability.add_argument("experiment_id", help="Experiment ID")

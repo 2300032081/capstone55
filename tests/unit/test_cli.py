@@ -30,16 +30,16 @@ class TestCLIStubs:
         # Should fail due to missing required argument
         assert result.returncode != 0
     
-    def test_simulation_run_stub(self):
-        """simulation run exits with code 2"""
+    def test_simulation_run_requires_args(self):
+        """simulation run requires dataset, scenario, and seed"""
         result = subprocess.run(
-            ["python", "-m", "src.cli.main", "simulation", "run", "--config", "test.yaml"],
+            ["python", "-m", "src.cli.main", "simulation", "run", "--dataset", "sumo_example"],
             cwd="d:/ROBO-28-v2",
             capture_output=True,
             text=True
         )
         assert result.returncode == 2
-        assert "NOT IMPLEMENTED" in result.stdout
+        assert "required" in result.stderr.lower() or "error" in result.stderr.lower()
     
     def test_calibration_run_stub(self):
         """calibration run exits with code 2"""
