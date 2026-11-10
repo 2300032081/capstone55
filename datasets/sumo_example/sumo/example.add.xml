@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
-    <!-- Induction loop detectors for flow/speed measurements -->
-    <!-- Note: Lane IDs from 3x1 grid network (A0-B0-C0) -->
-    <inductionLoop id="det_0" lane="A0B0_0" pos="100.0" freq="300" file="NUL" />
-    <inductionLoop id="det_1" lane="B0C0_0" pos="100.0" freq="300" file="NUL" />
+    <!-- Induction loop detectors for flow/speed/headway measurements -->
+    <inductionLoop id="det_approach_0" lane="approach_0" pos="250.0" freq="60" file="NUL" />
+    <inductionLoop id="det_approach_1" lane="approach_1" pos="250.0" freq="60" file="NUL" />
+    <inductionLoop id="det_bottleneck" lane="bottleneck_0" pos="100.0" freq="60" file="NUL" />
+    <inductionLoop id="det_departure_0" lane="departure_0" pos="250.0" freq="60" file="NUL" />
+    <inductionLoop id="det_departure_1" lane="departure_1" pos="250.0" freq="60" file="NUL" />
 </additional>

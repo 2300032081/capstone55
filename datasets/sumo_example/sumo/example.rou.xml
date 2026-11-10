@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <!-- Vehicle type: passenger car with deterministic parameters -->
-    <vType id="car" accel="2.6" decel="4.5" sigma="0.0" length="5.0" minGap="2.5" maxSpeed="16.67" 
-           guiShape="passenger" speedDev="0.0" tau="1.0" carFollowModel="Krauss" />
+    <!-- Vehicle type: passenger car with STOCHASTIC parameters -->
+    <!-- sigma=0.5: introduces driver imperfection -->
+    <!-- speedDev=0.1: 10% speed variation -->
+    <vType id="car" accel="2.6" decel="4.5" emergencyDecel="9.0" sigma="0.5" length="5.0" minGap="2.5" maxSpeed="16.67" guiShape="passenger" speedDev="0.1" tau="1.0" />
     
-    <!-- Flow: 600 veh/hour for 1 hour -->
-    <!-- Note: Routes must match network edges (A0B0 -> B0C0) -->
-    <flow id="flow_example" type="car" begin="0" end="3600" number="600" from="A0B0" to="B0C0" departLane="best" departSpeed="max" />
+    <!-- Flow: 2125 veh/hour (85% of bottleneck capacity) -->
+    <!-- period=1.694 seconds between vehicles (= 3600s / 2125veh) -->
+    <!-- Random departSpeed and departLane for variation -->
+    <flow id="flow_congested" type="car" begin="0" end="3600" vehsPerHour="2125" from="approach" to="departure" 
+          departLane="random" departSpeed="random" departPos="random_free" />
 </routes>

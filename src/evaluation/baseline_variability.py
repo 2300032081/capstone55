@@ -101,8 +101,37 @@ def estimate_runtime_and_storage(
     Returns:
         Dictionary with estimates
     """
-    # Estimate sim time: ~2x real-time for baseline SUMO
-    sim_time_per_run = simulation_duration * 2  # seconds
+    # Run a smoke test to measure actual runtime
+    print("Running smoke test to measure runtime...")
+    from src.simulation.dataset_runner import run_dataset_scenario
+    import time
+    
+    smoke_start = time.time()
+    try:
+        manifest = run_dataset_scenario(
+            dataset_id=dataset_id,
+            scenario='baseline',
+            seed=9999,  # Smoke test seed
+            calibration_id=None,
+            use_gui=False,
+            timeout_s=60
+        )
+        smoke_elapsed = time.time() - smoke_start
+        
+        if manifest.success:
+            # Scale to full duration
+            # Smoke test uses full duration, so we use it directly
+            sim_time_per_run = smoke_elapsed
+            print(f"  Measured runtime: {sim_time_per_run:.1f}s for {simulation_duration}s simulation")
+        else:
+            # Fallback: conservative estimate
+            sim_time_per_run = 10.0
+            print(f"  Smoke test failed, using conservative estimate: {sim_time_per_run}s")
+    except Exception as e:
+        # Fallback: conservative estimate
+        sim_time_per_run = 10.0
+        print(f"  Smoke test error ({e}), using conservative estimate: {sim_time_per_run}s")
+    
     total_sim_time = sim_time_per_run * n_seeds
     
     # Estimate storage: ~5MB per run (tripinfo, summary, metrics)

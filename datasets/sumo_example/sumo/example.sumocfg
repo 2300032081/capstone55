@@ -12,10 +12,6 @@
         <step-length value="1.0"/>
     </time>
     
-    <random>
-        <seed value="12345"/>
-    </random>
-    
     <processing>
         <time-to-teleport value="-1"/>
     </processing>
@@ -24,7 +20,4 @@
         <verbose value="false"/>
         <no-step-log value="true"/>
     </report>
-    
-    <!-- Note: output paths (tripinfo, summary, detector files) are specified at runtime -->
-    <!-- via command-line arguments to write to results/<run_id>/ directories -->
 </configuration>

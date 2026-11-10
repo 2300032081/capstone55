@@ -1,92 +1,65 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-11-10T21:08:40.790284+05:30 by Eclipse SUMO netgenerate 1.27.1
-<netgenerateConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netgenerateConfiguration.xsd">
+<!-- generated on 2026-11-10T22:49:27.279727+05:30 by Eclipse SUMO netconvert 1.27.1
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
-    <grid_network>
-        <grid value="true"/>
-        <grid.length value="200"/>
-        <grid.x-number value="3"/>
-        <grid.y-number value="1"/>
-    </grid_network>
+    <input>
+        <node-files value="D:\ROBO-28-v2\datasets\sumo_example\sumo\example.nod.xml"/>
+        <edge-files value="D:\ROBO-28-v2\datasets\sumo_example\sumo\example.edg.xml"/>
+    </input>
 
     <output>
-        <output-file value="datasets\sumo_example\sumo\example.net.xml"/>
+        <output-file value="D:\ROBO-28-v2\datasets\sumo_example\sumo\example.net.xml"/>
     </output>
 
-    <building_defaults>
-        <default.lanenumber value="2"/>
-        <default.speed value="16.67"/>
-    </building_defaults>
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.corner-detail value="0"/>
+    </junctions>
 
-    <random_number>
-        <seed value="12345"/>
-    </random_number>
-
-</netgenerateConfiguration>
+</netconvertConfiguration>
 -->
 
-<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+<net version="1.20" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
 
-    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,400.00,0.00" origBoundary="0.00,0.00,400.00,0.00" projParameter="!"/>
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,800.00,0.00" origBoundary="0.00,0.00,800.00,0.00" projParameter="!"/>
 
-    <edge id=":A0_0" function="internal">
-        <lane id=":A0_0_0" index="0" speed="3.65" length="4.67" shape="0.00,1.60 -1.20,0.80 -1.60,0.00 -1.20,-0.80 0.00,-1.60"/>
+    <edge id=":expand_0" function="internal">
+        <lane id=":expand_0_0" index="0" speed="16.67" length="8.40" shape="496.00,-1.60 498.46,-2.10 500.00,-3.20 501.54,-4.30 504.00,-4.80"/>
+        <lane id=":expand_0_1" index="1" speed="16.67" length="8.40" shape="496.00,-1.60 504.00,-1.60"/>
     </edge>
-    <edge id=":B0_0" function="internal">
-        <lane id=":B0_0_0" index="0" speed="16.67" length="0.10" shape="200.00,4.80 200.00,4.80"/>
-        <lane id=":B0_0_1" index="1" speed="16.67" length="0.10" shape="200.00,1.60 200.00,1.60"/>
-    </edge>
-    <edge id=":B0_2" function="internal">
-        <lane id=":B0_2_0" index="0" speed="16.67" length="0.10" shape="200.00,-4.80 200.00,-4.80"/>
-        <lane id=":B0_2_1" index="1" speed="16.67" length="0.10" shape="200.00,-1.60 200.00,-1.60"/>
-    </edge>
-    <edge id=":C0_0" function="internal">
-        <lane id=":C0_0_0" index="0" speed="3.65" length="4.67" shape="400.00,-1.60 401.20,-0.80 401.60,0.00 401.20,0.80 400.00,1.60"/>
+    <edge id=":merge_0" function="internal">
+        <lane id=":merge_0_0" index="0" speed="16.67" length="8.00" shape="296.00,-1.60 304.00,-1.60"/>
     </edge>
 
-    <edge id="A0B0" from="A0" to="B0" priority="-1">
-        <lane id="A0B0_0" index="0" speed="16.67" length="200.00" shape="0.00,-4.80 200.00,-4.80"/>
-        <lane id="A0B0_1" index="1" speed="16.67" length="200.00" shape="0.00,-1.60 200.00,-1.60"/>
+    <edge id="approach" from="start" to="merge" priority="-1">
+        <lane id="approach_0" index="0" speed="16.67" length="296.00" shape="0.00,-4.80 296.00,-4.80"/>
+        <lane id="approach_1" index="1" speed="16.67" length="296.00" shape="0.00,-1.60 296.00,-1.60"/>
     </edge>
-    <edge id="B0A0" from="B0" to="A0" priority="-1">
-        <lane id="B0A0_0" index="0" speed="16.67" length="200.00" shape="200.00,4.80 0.00,4.80"/>
-        <lane id="B0A0_1" index="1" speed="16.67" length="200.00" shape="200.00,1.60 0.00,1.60"/>
+    <edge id="bottleneck" from="merge" to="expand" priority="-1">
+        <lane id="bottleneck_0" index="0" speed="16.67" length="192.00" shape="304.00,-1.60 496.00,-1.60"/>
     </edge>
-    <edge id="B0C0" from="B0" to="C0" priority="-1">
-        <lane id="B0C0_0" index="0" speed="16.67" length="200.00" shape="200.00,-4.80 400.00,-4.80"/>
-        <lane id="B0C0_1" index="1" speed="16.67" length="200.00" shape="200.00,-1.60 400.00,-1.60"/>
-    </edge>
-    <edge id="C0B0" from="C0" to="B0" priority="-1">
-        <lane id="C0B0_0" index="0" speed="16.67" length="200.00" shape="400.00,4.80 200.00,4.80"/>
-        <lane id="C0B0_1" index="1" speed="16.67" length="200.00" shape="400.00,1.60 200.00,1.60"/>
+    <edge id="departure" from="expand" to="end" priority="-1">
+        <lane id="departure_0" index="0" speed="16.67" length="296.00" shape="504.00,-4.80 800.00,-4.80"/>
+        <lane id="departure_1" index="1" speed="16.67" length="296.00" shape="504.00,-1.60 800.00,-1.60"/>
     </edge>
 
-    <junction id="A0" type="priority" x="0.00" y="0.00" incLanes="B0A0_0 B0A0_1" intLanes=":A0_0_0" shape="0.00,0.00 0.00,6.40 0.00,0.00">
+    <junction id="end" type="dead_end" x="800.00" y="0.00" incLanes="departure_0 departure_1" intLanes="" shape="800.00,-6.40 800.00,0.00"/>
+    <junction id="expand" type="priority" x="500.00" y="0.00" incLanes="bottleneck_0" intLanes=":expand_0_0 :expand_0_1" shape="504.00,0.00 504.00,-6.40 496.00,-3.20 496.00,0.00">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="merge" type="priority" x="300.00" y="0.00" incLanes="approach_0 approach_1" intLanes=":merge_0_0" shape="304.00,0.00 304.00,-3.20 296.00,-6.40 296.00,0.00">
         <request index="0" response="0" foes="0" cont="0"/>
     </junction>
-    <junction id="B0" type="priority" x="200.00" y="0.00" incLanes="C0B0_0 C0B0_1 A0B0_0 A0B0_1" intLanes=":B0_0_0 :B0_0_1 :B0_2_0 :B0_2_1" shape="200.00,6.40 200.00,-6.40 200.00,6.40">
-        <request index="0" response="0000" foes="0000" cont="0"/>
-        <request index="1" response="0000" foes="0000" cont="0"/>
-        <request index="2" response="0000" foes="0000" cont="0"/>
-        <request index="3" response="0000" foes="0000" cont="0"/>
-    </junction>
-    <junction id="C0" type="priority" x="400.00" y="0.00" incLanes="B0C0_0 B0C0_1" intLanes=":C0_0_0" shape="400.00,0.00 400.00,-6.40 400.00,0.00">
-        <request index="0" response="0" foes="0" cont="0"/>
-    </junction>
+    <junction id="start" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,0.00 0.00,-6.40"/>
 
-    <connection from="A0B0" to="B0C0" fromLane="0" toLane="0" via=":B0_2_0" dir="s" state="M"/>
-    <connection from="A0B0" to="B0C0" fromLane="1" toLane="1" via=":B0_2_1" dir="s" state="M"/>
-    <connection from="B0A0" to="A0B0" fromLane="1" toLane="1" via=":A0_0_0" dir="t" state="M"/>
-    <connection from="B0C0" to="C0B0" fromLane="1" toLane="1" via=":C0_0_0" dir="t" state="M"/>
-    <connection from="C0B0" to="B0A0" fromLane="0" toLane="0" via=":B0_0_0" dir="s" state="M"/>
-    <connection from="C0B0" to="B0A0" fromLane="1" toLane="1" via=":B0_0_1" dir="s" state="M"/>
+    <connection from="approach" to="bottleneck" fromLane="1" toLane="0" via=":merge_0_0" dir="s" state="M"/>
+    <connection from="bottleneck" to="departure" fromLane="0" toLane="0" via=":expand_0_0" dir="s" state="M"/>
+    <connection from="bottleneck" to="departure" fromLane="0" toLane="1" via=":expand_0_1" dir="s" state="M"/>
 
-    <connection from=":A0_0" to="A0B0" fromLane="0" toLane="1" dir="t" state="M"/>
-    <connection from=":B0_0" to="B0A0" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from=":B0_0" to="B0A0" fromLane="1" toLane="1" dir="s" state="M"/>
-    <connection from=":B0_2" to="B0C0" fromLane="0" toLane="0" dir="s" state="M"/>
-    <connection from=":B0_2" to="B0C0" fromLane="1" toLane="1" dir="s" state="M"/>
-    <connection from=":C0_0" to="C0B0" fromLane="0" toLane="1" dir="t" state="M"/>
+    <connection from=":expand_0" to="departure" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":expand_0" to="departure" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":merge_0" to="bottleneck" fromLane="0" toLane="0" dir="s" state="M"/>
 
 </net>

@@ -33,60 +33,98 @@ def main():
     print(f"  ✓ Created {processed_dir}")
     print()
     
-    # Generate network
-    print("[2/5] Generating SUMO network...")
+    # Generate network with bottleneck
+    print("[2/5] Generating SUMO network with bottleneck...")
     network_file = sumo_dir / "example.net.xml"
     
-    netgenerate_cmd = [
-        "netgenerate",
-        "--grid",
-        "--grid.x-number=3",
-        "--grid.y-number=1",
-        "--grid.length=200",
-        "--default.lanenumber=2",
-        "--default.speed=16.67",  # ~60 km/h
-        f"--output-file={network_file}",
-        "--seed=12345"
+    # Use netgenerate to create a simple corridor then manually add lane drop
+    # Create nodes file
+    nodes_file = sumo_dir / "example.nod.xml"
+    nodes_xml = '''<?xml version="1.0" encoding="UTF-8"?>
+<nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+    <node id="start" x="0" y="0" type="priority"/>
+    <node id="merge" x="300" y="0" type="priority"/>
+    <node id="expand" x="500" y="0" type="priority"/>
+    <node id="end" x="800" y="0" type="priority"/>
+</nodes>
+'''
+    with open(nodes_file, 'w', encoding='utf-8') as f:
+        f.write(nodes_xml)
+    
+    # Create edges file
+    edges_file = sumo_dir / "example.edg.xml"
+    edges_xml = '''<?xml version="1.0" encoding="UTF-8"?>
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <edge id="approach" from="start" to="merge" numLanes="2" speed="16.67"/>
+    <edge id="bottleneck" from="merge" to="expand" numLanes="1" speed="16.67"/>
+    <edge id="departure" from="expand" to="end" numLanes="2" speed="16.67"/>
+</edges>
+'''
+    with open(edges_file, 'w', encoding='utf-8') as f:
+        f.write(edges_xml)
+    
+    # Run netconvert
+    netconvert_cmd = [
+        "netconvert",
+        f"--node-files={nodes_file.absolute()}",
+        f"--edge-files={edges_file.absolute()}",
+        f"--output-file={network_file.absolute()}",
+        "--no-turnarounds",
+        "--junctions.corner-detail=0"
     ]
     
     try:
         result = subprocess.run(
-            netgenerate_cmd,
+            netconvert_cmd,
             capture_output=True,
             text=True,
             timeout=30
         )
         if result.returncode != 0:
-            print(f"  ✗ netgenerate failed: {result.stderr}")
+            print(f"  ✗ netconvert failed: {result.stderr}")
             return 1
-        print(f"  ✓ Generated network: {network_file}")
+        print(f"  ✓ Generated network with bottleneck: {network_file}")
+        print("  Network: 2 lanes → 1 lane (bottleneck) → 2 lanes")
+        print("  Total length: ~800m")
     except FileNotFoundError:
-        print("  ✗ netgenerate not found. Is SUMO installed and in PATH?")
+        print("  ✗ netconvert not found. Is SUMO installed and in PATH?")
         return 1
     except subprocess.TimeoutExpired:
-        print("  ✗ netgenerate timed out")
+        print("  ✗ netconvert timed out")
         return 1
+    
     print()
     
-    # Generate routes
-    print("[3/5] Generating routes...")
+    # Generate routes with stochastic behavior
+    print("[3/5] Generating routes with stochastic behavior...")
     routes_file = sumo_dir / "example.rou.xml"
+    
+    # Bottleneck capacity: 1 lane at 16.67 m/s with 2.5m gaps and 5m vehicles
+    # Safe headway: tau=1.0 → 16.67m + 5m + 2.5m ≈ 24m per vehicle
+    # Capacity ≈ 16.67 m/s / 24 m = 0.695 veh/s = 2500 veh/hour
+    # Set demand to 85% of capacity for congestion with flow: 2125 veh/hour
     
     routes_xml = '''<?xml version="1.0" encoding="UTF-8"?>
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
-    <!-- Vehicle type: passenger car with deterministic parameters -->
-    <vType id="car" accel="2.6" decel="4.5" sigma="0.0" length="5.0" minGap="2.5" maxSpeed="16.67" guiShape="passenger" speedDev="0.0">
-        <carFollowing-Krauss accel="2.6" decel="4.5" emergencyDecel="9.0" apparentDecel="4.5" sigma="0.0" tau="1.0" />
-    </vType>
+    <!-- Vehicle type: passenger car with STOCHASTIC parameters -->
+    <!-- sigma=0.5: introduces driver imperfection -->
+    <!-- speedDev=0.1: 10% speed variation -->
+    <vType id="car" accel="2.6" decel="4.5" emergencyDecel="9.0" sigma="0.5" length="5.0" minGap="2.5" maxSpeed="16.67" guiShape="passenger" speedDev="0.1" tau="1.0" />
     
-    <!-- Flow: 600 veh/hour for 1 hour -->
-    <flow id="flow_example" type="car" begin="0" end="3600" number="600" from="A0toA1" to="C0toC1" departLane="best" departSpeed="max" />
+    <!-- Flow: 2125 veh/hour (85% of bottleneck capacity) -->
+    <!-- period=1.694 seconds between vehicles (= 3600s / 2125veh) -->
+    <!-- Random departSpeed and departLane for variation -->
+    <flow id="flow_congested" type="car" begin="0" end="3600" vehsPerHour="2125" from="approach" to="departure" 
+          departLane="random" departSpeed="random" departPos="random_free" />
 </routes>
 '''
     
     with open(routes_file, 'w', encoding='utf-8') as f:
         f.write(routes_xml)
     print(f"  ✓ Generated routes: {routes_file}")
+    print("  Demand: 2125 veh/hour (85% of bottleneck capacity)")
+    print("  Driver behavior: sigma=0.5 (stochastic), speedDev=0.1")
+    print("  Departures: random lane, speed, position")
     print()
     
     # Generate additional file (detectors)
@@ -95,16 +133,19 @@ def main():
     
     additional_xml = '''<?xml version="1.0" encoding="UTF-8"?>
 <additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
-    <!-- Induction loop detectors for flow/speed measurements -->
-    <inductionLoop id="det_0" lane="A0toA1_0" pos="100.0" freq="300" file="NUL" />
-    <inductionLoop id="det_1" lane="A1toA2_0" pos="100.0" freq="300" file="NUL" />
-    <inductionLoop id="det_2" lane="A2toB2_0" pos="100.0" freq="300" file="NUL" />
+    <!-- Induction loop detectors for flow/speed/headway measurements -->
+    <inductionLoop id="det_approach_0" lane="approach_0" pos="250.0" freq="60" file="NUL" />
+    <inductionLoop id="det_approach_1" lane="approach_1" pos="250.0" freq="60" file="NUL" />
+    <inductionLoop id="det_bottleneck" lane="bottleneck_0" pos="100.0" freq="60" file="NUL" />
+    <inductionLoop id="det_departure_0" lane="departure_0" pos="250.0" freq="60" file="NUL" />
+    <inductionLoop id="det_departure_1" lane="departure_1" pos="250.0" freq="60" file="NUL" />
 </additional>
 '''
     
     with open(additional_file, 'w', encoding='utf-8') as f:
         f.write(additional_xml)
     print(f"  ✓ Generated detectors: {additional_file}")
+    print("  Detectors: approach (2), bottleneck (1), departure (2)")
     print()
     
     # Generate SUMO config
@@ -151,29 +192,41 @@ def main():
         "generated_by": "scripts/make_sumo_example.py",
         "generation_seed": 12345,
         "network": {
-            "type": "grid",
-            "dimensions": "3x1",
-            "edge_length_m": 200,
-            "total_length_m": 600,
-            "lanes": 2,
-            "speed_limit_m_s": 16.67
+            "type": "bottleneck",
+            "description": "2-lane approach → 1-lane bottleneck (200m) → 2-lane departure",
+            "total_length_m": 800,
+            "approach_lanes": 2,
+            "bottleneck_lanes": 1,
+            "bottleneck_length_m": 200,
+            "speed_limit_m_s": 16.67,
+            "theoretical_bottleneck_capacity_veh_hour": 2500
         },
         "demand": {
-            "flow_rate_veh_hour": 600,
+            "flow_rate_veh_hour": 2125,
+            "capacity_utilization": 0.85,
             "duration_seconds": 3600,
-            "total_vehicles": 600
+            "expected_total_vehicles": 2125
+        },
+        "driver_behavior": {
+            "car_following_model": "Krauss",
+            "sigma": 0.5,
+            "tau": 1.0,
+            "speedDev": 0.1,
+            "stochasticity": "ENABLED - seed-dependent behavior"
         },
         "warning": "This is SYNTHETIC data. Do not use for empirical validation or scientific claims.",
         "valid_use_cases": [
             "smoke_testing",
             "pipeline_demonstration",
-            "unit_testing"
+            "unit_testing",
+            "parameter_sensitivity_testing"
         ],
         "invalid_use_cases": [
             "empirical_calibration",
             "real_world_validation",
             "scientific_publication"
-        ]
+        ],
+        "design_rationale": "Congestion-capable scenario with bottleneck and stochastic behavior to demonstrate car-following effects and seed-to-seed variability"
     }
     
     with open(metadata_file, 'w', encoding='utf-8') as f:
@@ -191,6 +244,7 @@ This is a **SYNTHETIC** dataset generated deterministically for:
 - Smoke testing SUMO integration
 - Demonstrating pipeline workflows  
 - Unit and integration testing
+- Parameter sensitivity testing
 
 ## ⚠️ WARNING
 
@@ -211,27 +265,61 @@ Any results from this dataset **MUST** be clearly labeled as **SYNTHETIC**.
 
 Generated by: `scripts/make_sumo_example.py`
 
-Network: 3x1 grid, 200m edges, 2 lanes, 16.67 m/s speed limit
-Demand: 600 veh/hour for 1 hour
-Seed: 12345 (deterministic)
+**Network Design (Congestion-Capable):**
+- 2-lane approach (300m) → 1-lane bottleneck (200m) → 2-lane departure (300m)
+- Total length: 800m
+- Speed limit: 16.67 m/s (~60 km/h)
+- Theoretical bottleneck capacity: ~2500 veh/hour
+
+**Demand:**
+- 2125 veh/hour (85% of capacity)
+- Creates congestion with queuing at bottleneck
+- Random departure timing (seed-dependent)
+
+**Driver Behavior (STOCHASTIC):**
+- Car-following model: Krauss
+- sigma = 0.5 (driver imperfection - SEED DEPENDENT)
+- tau = 1.0 (desired time headway)
+- speedDev = 0.1 (10% speed variation - SEED DEPENDENT)
+
+**Seeds:**
+- Network generation: 12345 (fixed)
+- Traffic demand: SUMO RNG seed (varies per run)
+
+## Design Rationale
+
+The previous design (grid network, 600 veh/hr, sigma=0.0) was **degenerate**:
+- Capacity >> demand → no congestion
+- sigma=0.0 → deterministic behavior
+- Result: identical outcomes for all seeds
+
+This redesign creates a **congestion-capable** scenario:
+- Bottleneck capacity ≈ demand → queuing and congestion
+- sigma > 0 → stochastic car-following
+- Random departures → seed-dependent variation
+- Result: **non-zero seed-to-seed variability**
 
 ## Verification
 
 ```powershell
-# Validate network
-netconvert --sumo-net-file datasets/sumo_example/sumo/example.net.xml --plain-output-prefix test --output-file NUL
+# Regenerate scenario
+python scripts/make_sumo_example.py
 
-# Check routes
-sumo -c datasets/sumo_example/sumo/example.sumocfg --no-step-log --duration-log.statistics --end 10
-
-# Run validation
+# Validate dataset
 python -m src.cli.main datasets validate --dataset sumo_example
+
+# Run smoke test
+python -m src.cli.main simulation smoke-test --dataset sumo_example
+
+# Check variability (should show non-zero std dev)
+python -m src.cli.main evaluation baseline-variability --dataset sumo_example --n-seeds 10
 ```
 
 ## Version
 
-Version: 1.0
+Version: 2.0 (CONGESTION-CAPABLE)
 Generated: 2026-10-25
+Previous version (1.0) was degenerate and has been replaced.
 '''
     
     with open(readme_file, 'w', encoding='utf-8') as f:
@@ -241,7 +329,7 @@ Generated: 2026-10-25
     
     # Summary
     print("=" * 70)
-    print("✓ SUMO Example Dataset Generated Successfully")
+    print("✓ SUMO Example Dataset Generated Successfully (v2.0 CONGESTION-CAPABLE)")
     print("=" * 70)
     print()
     print(f"Dataset location: {base_dir}")
@@ -254,9 +342,16 @@ Generated: 2026-10-25
     print(f"  - {metadata_file}")
     print(f"  - {readme_file}")
     print()
+    print("Scenario characteristics:")
+    print("  - Network: 2 lanes → 1 lane (bottleneck) → 2 lanes")
+    print("  - Demand: 2125 veh/hr (85% of capacity)")
+    print("  - Driver behavior: STOCHASTIC (sigma=0.5, speedDev=0.1)")
+    print("  - Expected behavior: Congestion with seed-to-seed variability")
+    print()
     print("Next steps:")
     print("  1. Validate: python -m src.cli.main datasets validate --dataset sumo_example")
-    print("  2. Run tests: pytest tests/unit tests/integration -q")
+    print("  2. Smoke test: python -m src.cli.main simulation smoke-test --dataset sumo_example")
+    print("  3. Check variability: python -m src.cli.main evaluation baseline-variability --dataset sumo_example --n-seeds 3")
     print()
     
     return 0
