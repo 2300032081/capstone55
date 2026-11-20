@@ -540,7 +540,212 @@ def cmd_simulation_validate_assets(args):
 
 def cmd_calibration_run(args):
     """Run calibration optimization"""
-    not_implemented(7)
+    from src.calibration.engine import CalibrationEngine, CalibrationConfig, print_convergence_report
+    from src.calibration.cost_estimator import estimate_calibration_cost, require_confirmation
+    from src.common.errors import ConfigError, DatasetNotReadyError, SimulationError
+    from pathlib import Path
+    import json
+    
+    try:
+        # Create calibration config
+        config = CalibrationConfig(
+            dataset_id=args.dataset,
+            objective_id=args.objective,
+            bounds_file=args.bounds,
+            seed=args.seed,
+            budget=args.budget,
+            max_wall_time_seconds=args.timeout
+        )
+        
+        print()
+        print("CALIBRATION RUN")
+        print("=" * 70)
+        print()
+        print(f"Dataset: {config.dataset_id}")
+        print(f"Objective: {config.objective_id}")
+        print(f"Bounds file: {config.bounds_file}")
+        print(f"Seed: {config.seed}")
+        print(f"Budget: {config.budget} trials")
+        print()
+        
+        # Estimate cost
+        if not args.skip_cost_check:
+            print("Estimating calibration cost...")
+            estimate = estimate_calibration_cost(
+                dataset_id=config.dataset_id,
+                n_trials=config.budget,
+                measure_sample=True
+            )
+            
+            # Require confirmation
+            confirmed = require_confirmation(
+                estimate,
+                force_confirm=args.confirm,
+                auto_confirm=False
+            )
+            
+            if not confirmed:
+                print()
+                print("[CANCELLED] Calibration not started")
+                return 1
+        
+        print()
+        print("Starting calibration...")
+        print()
+        
+        # Create engine
+        storage_dir = Path("results/calibration")
+        engine = CalibrationEngine(config, storage_dir)
+        
+        # Run optimization
+        report = engine.optimize()
+        
+        # Print convergence report
+        print_convergence_report(report)
+        
+        # Save report to file
+        report_file = storage_dir / f"{engine.calibration_id}_report.json"
+        with open(report_file, 'w') as f:
+            json.dump(report, f, indent=2)
+        
+        print()
+        print(f"Report saved: {report_file}")
+        print()
+        
+        # Exit code: 0 if best fit score ≥ 80, 1 otherwise
+        if report['best_fit_score'] and report['best_fit_score'] >= 80:
+            print("[OK] Calibration PASSED (fit score ≥ 80)")
+            return 0
+        else:
+            print("[!] Calibration did not achieve acceptable fit (< 80)")
+            return 1
+    
+    except (ConfigError, DatasetNotReadyError, SimulationError) as e:
+        print()
+        print(f"[!] Error: {e}")
+        print()
+        return 1
+    except Exception as e:
+        print()
+        print(f"[!] Unexpected error: {e}")
+        import traceback
+        traceback.print_exc()
+        print()
+        return 1
+
+
+def cmd_calibration_list(args):
+    """List calibration runs"""
+    from pathlib import Path
+    import json
+    
+    storage_dir = Path("results/calibration")
+    
+    if not storage_dir.exists():
+        print()
+        print("No calibration runs found.")
+        print()
+        return 0
+    
+    # Find all database files
+    db_files = list(storage_dir.glob("cal_*.db"))
+    
+    if not db_files:
+        print()
+        print("No calibration runs found.")
+        print()
+        return 0
+    
+    print()
+    print("CALIBRATION RUNS")
+    print("=" * 70)
+    print()
+    
+    for db_file in sorted(db_files):
+        cal_id = db_file.stem
+        report_file = storage_dir / f"{cal_id}_report.json"
+        
+        print(f"ID: {cal_id}")
+        
+        if report_file.exists():
+            with open(report_file, 'r') as f:
+                report = json.load(f)
+            
+            print(f"  Dataset: {report['dataset_id']}")
+            print(f"  Objective: {report['objective_id']}")
+            print(f"  Trials: {report['n_trials_completed']}/{report['budget']}")
+            
+            if report['best_fit_score']:
+                print(f"  Best fit score: {report['best_fit_score']:.1f}/100")
+            else:
+                print(f"  Best fit score: N/A")
+            
+            print(f"  Status: {report['stop_reason']}")
+        else:
+            print("  (No report available)")
+        
+        print()
+    
+    return 0
+
+
+def cmd_calibration_show(args):
+    """Show calibration details"""
+    from pathlib import Path
+    import json
+    
+    storage_dir = Path("results/calibration")
+    report_file = storage_dir / f"{args.id}_report.json"
+    
+    if not report_file.exists():
+        print()
+        print(f"[!] Calibration not found: {args.id}")
+        print()
+        return 1
+    
+    with open(report_file, 'r') as f:
+        report = json.load(f)
+    
+    from src.calibration.engine import print_convergence_report
+    print_convergence_report(report)
+    
+    # Show convergence curve
+    if report['best_so_far_curve']:
+        print()
+        print("CONVERGENCE CURVE (best-so-far):")
+        print()
+        curve = report['best_so_far_curve']
+        
+        # Print first 10 and last 10 points
+        n_points = len(curve)
+        if n_points <= 20:
+            for i, value in enumerate(curve):
+                if value is not None:
+                    print(f"  Trial {i}: {value:.4f}")
+                else:
+                    print(f"  Trial {i}: FAILED")
+        else:
+            # First 10
+            for i in range(10):
+                value = curve[i]
+                if value is not None:
+                    print(f"  Trial {i}: {value:.4f}")
+                else:
+                    print(f"  Trial {i}: FAILED")
+            
+            print("  ...")
+            
+            # Last 10
+            for i in range(n_points - 10, n_points):
+                value = curve[i]
+                if value is not None:
+                    print(f"  Trial {i}: {value:.4f}")
+                else:
+                    print(f"  Trial {i}: FAILED")
+        
+        print()
+    
+    return 0
 
 
 def cmd_calibration_evaluate(args):
@@ -1004,9 +1209,22 @@ def create_parser():
     calibration_sub = calibration_parser.add_subparsers(dest="calibration_command")
     
     calibration_run = calibration_sub.add_parser("run", help="Run calibration")
-    calibration_run.add_argument("--config", required=True, help="Calibration config")
     calibration_run.add_argument("--dataset", required=True, help="Dataset ID")
+    calibration_run.add_argument("--objective", required=True, choices=['flow_only', 'multi_metric'], help="Objective function")
+    calibration_run.add_argument("--bounds", required=True, help="Parameter bounds file (YAML)")
+    calibration_run.add_argument("--seed", type=int, required=True, help="Calibration seed")
+    calibration_run.add_argument("--budget", type=int, required=True, help="Number of trials")
+    calibration_run.add_argument("--timeout", type=int, default=None, help="Max wall time (seconds)")
+    calibration_run.add_argument("--confirm", action="store_true", help="Require explicit confirmation")
+    calibration_run.add_argument("--skip-cost-check", action="store_true", help="Skip cost estimation")
     calibration_run.set_defaults(func=cmd_calibration_run)
+    
+    calibration_list = calibration_sub.add_parser("list", help="List calibration runs")
+    calibration_list.set_defaults(func=cmd_calibration_list)
+    
+    calibration_show = calibration_sub.add_parser("show", help="Show calibration details")
+    calibration_show.add_argument("--id", required=True, help="Calibration ID")
+    calibration_show.set_defaults(func=cmd_calibration_show)
     
     calibration_evaluate = calibration_sub.add_parser("evaluate", help="Evaluate fit quality")
     calibration_evaluate.add_argument("calibration_id", help="Calibration ID")
