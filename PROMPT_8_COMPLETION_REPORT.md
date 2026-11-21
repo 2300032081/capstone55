@@ -1,4 +1,7 @@
 # PROMPT 8 COMPLETION REPORT
+
+See the [current Prompt 8 verification](docs/00_requirements/PROMPT_8_VERIFICATION.md)
+for the sensitivity gate and the real SUMO calibration evidence.
 ## Calibration Engine Implementation
 
 **Date:** November 10, 2026  

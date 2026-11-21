@@ -50,7 +50,7 @@ class TestCLIStubs:
             text=True
         )
         assert result.returncode == 2
-        assert "--objective, --bounds, --seed, --budget" in result.stderr
+        assert "--objective, --seed, --budget" in result.stderr
     
     def test_experiments_run_stub(self):
         """experiments run exits with code 2"""

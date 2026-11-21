@@ -83,7 +83,8 @@ def measure_trial_runtime(dataset_id: str, timeout_s: int = 120) -> Tuple[float,
 def estimate_calibration_cost(
     dataset_id: str,
     n_trials: int,
-    measure_sample: bool = True
+    measure_sample: bool = True,
+    sensitivity_report: dict | None = None,
 ) -> CostEstimate:
     """
     Estimate computational cost for calibration.
@@ -99,7 +100,11 @@ def estimate_calibration_cost(
     warnings = []
     
     # Measure or estimate time per trial
-    if measure_sample:
+    if sensitivity_report is not None:
+        runs = [run for parameter in sensitivity_report["parameters"].values() for run in parameter["runs"]]
+        measured_time = max(run["runtime_seconds"] for run in runs)
+        confidence = "Measured sensitivity samples"
+    elif measure_sample:
         measured_time, success = measure_trial_runtime(dataset_id)
         
         if not success:
@@ -138,7 +143,10 @@ def estimate_calibration_cost(
     
     # Storage estimate
     # Per trial: tripinfo XML (~20 KB), metrics JSON (~5 KB), db entry (~1 KB)
-    storage_per_trial_mb = 0.03  # 30 KB per trial
+    storage_per_trial_mb = (
+        max(run["output_bytes"] for run in runs) * 1.05 / 1_000_000
+        if sensitivity_report is not None else 50.0
+    )
     total_storage_mb = storage_per_trial_mb * n_trials
     
     # Check for large budgets

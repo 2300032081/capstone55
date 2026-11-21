@@ -356,58 +356,86 @@ def test_trial_result_structure():
     assert failed.error_message == "Simulation timeout"
 
 
-# Integration test markers
-@pytest.mark.integration
-def test_resume_capability_integration(temp_storage, mock_bounds_file):
-    """Integration test: Resume from interrupted calibration
-    
-    This test requires SUMO and dataset to be available.
-    Marked as integration test.
-    """
-    pytest.skip("Integration test - requires SUMO and dataset")
-    
-    config = CalibrationConfig(
-        dataset_id='sumo_example',
-        objective_id='flow_only',
-        bounds_file=mock_bounds_file,
-        seed=42,
-        budget=5
+class FixtureEngine(CalibrationEngine):
+    """Exercise the optimizer and database with a deterministic evaluation fixture."""
+
+    def require_gate(self):
+        return {}
+
+    def _load_reference(self, study, timeout):
+        pass
+
+    def _measure_trial(self, params, sim_seed, timeout):
+        from types import SimpleNamespace
+        return SimpleNamespace(success=True, run_id=f"fixture-{sim_seed}", params=params)
+
+    def _score_trial(self, manifest):
+        loss = (manifest.params["tau"] - 1.5) ** 2 + (manifest.params["accel"] - 2) ** 2
+        return loss, 90.0, {"fit_components": {"fixture": 90.0}}
+
+
+def signature(engine):
+    study = optuna.load_study(study_name=engine.calibration_id, storage=engine.storage_url)
+    return [(t.number, t.params, t.value, t.user_attrs.get("sim_seed")) for t in study.trials]
+
+
+def test_resume_after_process_exit_matches_uninterrupted(tmp_path, mock_bounds_file):
+    import json
+    import subprocess
+    import sys
+
+    config = CalibrationConfig("sumo_example", "flow_only", mock_bounds_file, 42, 8)
+    fresh = FixtureEngine(config, tmp_path / "fresh")
+    fresh.optimize()
+    source = """
+import json, os, sys
+from pathlib import Path
+from tests.unit.calibration.test_engine import FixtureEngine, CalibrationConfig
+class Interrupted(FixtureEngine):
+    def _measure_trial(self, params, sim_seed, timeout):
+        if sim_seed == self._derive_simulation_seed(2):
+            os._exit(17)
+        return super()._measure_trial(params, sim_seed, timeout)
+Interrupted(CalibrationConfig(**json.loads(sys.argv[1])), Path(sys.argv[2])).optimize()
+"""
+    interrupted = tmp_path / "interrupted"
+    run = subprocess.run(
+        [sys.executable, "-c", source, json.dumps(config.to_dict()), str(interrupted)],
+        capture_output=True, text=True, timeout=30,
     )
-    
-    # Run 3 trials
-    engine1 = CalibrationEngine(config, temp_storage)
-    # ... would run optimize with n_trials=3
-    
-    # Resume with same config
-    engine2 = CalibrationEngine(config, temp_storage)
-    # ... would run optimize with n_trials=5 (continues from 3)
-    
-    # Should have 5 trials total, not 8
+    assert run.returncode == 17, run.stderr
+    resumed = FixtureEngine(config, interrupted)
+    before = signature(resumed)
+    assert len(before) == 3 and before[2][2] is None
+    assert resumed.optimize()["n_trials_completed"] == 8
+    assert signature(resumed)[:2] == before[:2]
+    assert signature(resumed) == signature(fresh)
 
 
-@pytest.mark.integration
-def test_failure_injection_integration(temp_storage, mock_bounds_file):
-    """Integration test: Failed trials recorded as FAILED
-    
-    This test requires ability to inject simulation failures.
-    Marked as integration test.
-    """
-    pytest.skip("Integration test - requires failure injection mechanism")
-    
-    # Would test that failed simulations are recorded with status='FAILED'
-    # and NOT scored as zero
+def test_failed_trial_retries_once_without_scoring(tmp_path, mock_bounds_file):
+    from src.calibration.engine import CalibrationError
+
+    class Failing(FixtureEngine):
+        def _measure_trial(self, params, sim_seed, timeout):
+            if sim_seed == self._derive_simulation_seed(0):
+                raise CalibrationError("injected SUMO failure")
+            return super()._measure_trial(params, sim_seed, timeout)
+
+    config = CalibrationConfig("sumo_example", "flow_only", mock_bounds_file, 42, 2)
+    engine = Failing(config, tmp_path)
+    report = engine.optimize()
+    assert report["n_trials_failed"] == report["n_trials_completed"] == 1
+    state = optuna.load_study(study_name=engine.calibration_id, storage=engine.storage_url).trials[0]
+    assert state.state == optuna.trial.TrialState.FAIL
+    assert state.value is None
+    assert len(state.user_attrs["attempts"]) == 2
+    assert all("injected SUMO failure" in attempt["error"] for attempt in state.user_attrs["attempts"])
 
 
-@pytest.mark.integration  
-def test_reproducibility_integration(temp_storage, mock_bounds_file):
-    """Integration test: Same seed → same trial sequence
-    
-    This test requires SUMO and dataset to be available.
-    Marked as integration test.
-    """
-    pytest.skip("Integration test - requires SUMO and dataset")
-    
-    # Would run two calibrations with same seed and verify:
-    # - Same parameters suggested in same order
-    # - Same simulation seeds
-    # - Same objective values
+def test_same_seed_reproduces_trial_sequence(tmp_path, mock_bounds_file):
+    config = CalibrationConfig("sumo_example", "flow_only", mock_bounds_file, 42, 7)
+    first = FixtureEngine(config, tmp_path / "first")
+    second = FixtureEngine(config, tmp_path / "second")
+    first.optimize()
+    second.optimize()
+    assert signature(first) == signature(second)

@@ -539,99 +539,55 @@ def cmd_simulation_validate_assets(args):
 
 # ==================== CALIBRATION COMMANDS ====================
 
+def cmd_calibration_sensitivity(args):
+    """Run the low, midpoint and high sensitivity gate for each free parameter."""
+    from src.calibration.sensitivity_check import run_sensitivity, sensitivity_path
+    from src.data.registry import load_dataset_config
+    try:
+        report = run_sensitivity(args.dataset, args.bounds, args.seed)
+        status = "PASS" if report["passed"] else "FAIL"
+        print(f"SYNTHETIC sensitivity gate: {status}")
+        print(f"Evidence: {sensitivity_path(load_dataset_config(args.dataset))}")
+        return 0 if report["passed"] else 1
+    except Exception as error:
+        print(f"[!] {type(error).__name__}: {error}")
+        return 1
+
+
 def cmd_calibration_run(args):
-    """Run calibration optimization"""
-    from src.calibration.engine import CalibrationEngine, CalibrationConfig, print_convergence_report
-    from src.calibration.cost_estimator import estimate_calibration_cost, require_confirmation
-    from src.common.errors import ConfigError, DatasetNotReadyError, SimulationError
+    """Run or resume a sensitivity-gated Optuna calibration."""
     from pathlib import Path
     import json
-    
+
+    from src.calibration.engine import CalibrationEngine, CalibrationConfig, print_convergence_report
+    from src.calibration.cost_estimator import estimate_calibration_cost, check_cost_limits, print_cost_estimate
+    from src.calibration.sensitivity_check import require_supported_dataset
+
     try:
-        # Create calibration config
+        require_supported_dataset(args.dataset)
         config = CalibrationConfig(
-            dataset_id=args.dataset,
-            objective_id=args.objective,
-            bounds_file=args.bounds,
-            seed=args.seed,
-            budget=args.budget,
-            max_wall_time_seconds=args.timeout
+            dataset_id=args.dataset, objective_id=args.objective, bounds_file=args.bounds,
+            seed=args.seed, budget=args.budget, max_wall_time_seconds=args.timeout,
         )
-        
-        print()
-        print("CALIBRATION RUN")
-        print("=" * 70)
-        print()
-        print(f"Dataset: {config.dataset_id}")
-        print(f"Objective: {config.objective_id}")
-        print(f"Bounds file: {config.bounds_file}")
-        print(f"Seed: {config.seed}")
-        print(f"Budget: {config.budget} trials")
-        print()
-        
-        # Estimate cost
-        if not args.skip_cost_check:
-            print("Estimating calibration cost...")
-            estimate = estimate_calibration_cost(
-                dataset_id=config.dataset_id,
-                n_trials=config.budget,
-                measure_sample=True
-            )
-            
-            # Require confirmation
-            confirmed = require_confirmation(
-                estimate,
-                force_confirm=args.confirm,
-                auto_confirm=False
-            )
-            
-            if not confirmed:
-                print()
-                print("[CANCELLED] Calibration not started")
-                return 1
-        
-        print()
-        print("Starting calibration...")
-        print()
-        
-        # Create engine
-        storage_dir = Path("results/calibration")
-        engine = CalibrationEngine(config, storage_dir)
-        
-        # Run optimization
-        report = engine.optimize()
-        
-        # Print convergence report
-        print_convergence_report(report)
-        
-        # Save report to file
-        report_file = storage_dir / f"{engine.calibration_id}_report.json"
-        with open(report_file, 'w') as f:
-            json.dump(report, f, indent=2)
-        
-        print()
-        print(f"Report saved: {report_file}")
-        print()
-        
-        # Exit code: 0 if best fit score ≥ 80, 1 otherwise
-        if report['best_fit_score'] and report['best_fit_score'] >= 80:
-            print("[OK] Calibration PASSED (fit score ≥ 80)")
-            return 0
-        else:
-            print("[!] Calibration did not achieve acceptable fit (< 80)")
+        storage = Path("results/calibration")
+        engine = CalibrationEngine(config, storage)
+        gate = engine.require_gate()
+        estimate = estimate_calibration_cost(
+            args.dataset, args.budget, sensitivity_report=gate, measure_sample=False,
+        )
+        print_cost_estimate(estimate)
+        within_limits, exceeded = check_cost_limits(estimate)
+        if not within_limits and not args.confirm:
+            print("[!] Pass --confirm to authorize this estimate: " + "; ".join(exceeded))
             return 1
-    
-    except (ConfigError, DatasetNotReadyError, SimulationError) as e:
-        print()
-        print(f"[!] Error: {e}")
-        print()
-        return 1
-    except Exception as e:
-        print()
-        print(f"[!] Unexpected error: {e}")
-        import traceback
-        traceback.print_exc()
-        print()
+        report = engine.optimize()
+        print_convergence_report(report)
+        report_path = storage / f"{engine.calibration_id}_report.json"
+        report_path.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        print(f"Evidence: {report_path}")
+        return 0 if report["n_trials_completed"] and report["stop_reason"] == "Budget exhausted" else 1
+    except Exception as error:
+        print(f"[!] {type(error).__name__}: {error}")
         return 1
 
 
@@ -676,7 +632,9 @@ def cmd_calibration_list(args):
             print(f"  Objective: {report['objective_id']}")
             print(f"  Trials: {report['n_trials_completed']}/{report['budget']}")
             
-            if report['best_fit_score']:
+            if "reference_manifest" not in report:
+                print("  Fit: legacy proxy score, predates mapped-observation calibration")
+            elif report['best_fit_score'] is not None:
                 print(f"  Best fit score: {report['best_fit_score']:.1f}/100")
             else:
                 print(f"  Best fit score: N/A")
@@ -706,6 +664,12 @@ def cmd_calibration_show(args):
     
     with open(report_file, 'r') as f:
         report = json.load(f)
+
+    if "reference_manifest" not in report:
+        print(f"Calibration ID: {args.id}")
+        print("Legacy calibration report. Its proxy score predates mapped-observation calibration.")
+        print(f"Report: {report_file}")
+        return 0
     
     from src.calibration.engine import print_convergence_report
     print_convergence_report(report)
@@ -1077,13 +1041,21 @@ def create_parser():
     calibration_run = calibration_sub.add_parser("run", help="Run calibration")
     calibration_run.add_argument("--dataset", required=True, help="Dataset ID")
     calibration_run.add_argument("--objective", required=True, choices=['flow_only', 'multi_metric'], help="Objective function")
-    calibration_run.add_argument("--bounds", required=True, help="Parameter bounds file (YAML)")
+    calibration_run.add_argument("--bounds", default="configs/calibration/parameter_bounds.yaml",
+                                 help="Parameter bounds file (YAML)")
     calibration_run.add_argument("--seed", type=int, required=True, help="Calibration seed")
     calibration_run.add_argument("--budget", type=int, required=True, help="Number of trials")
     calibration_run.add_argument("--timeout", type=int, default=None, help="Max wall time (seconds)")
-    calibration_run.add_argument("--confirm", action="store_true", help="Require explicit confirmation")
-    calibration_run.add_argument("--skip-cost-check", action="store_true", help="Skip cost estimation")
+    calibration_run.add_argument("--confirm", action="store_true", help="Authorize an estimate above a configured limit")
+    calibration_run.add_argument("--skip-cost-check", action="store_true", help="Deprecated; cost estimates are always printed")
     calibration_run.set_defaults(func=cmd_calibration_run)
+
+    calibration_sensitivity = calibration_sub.add_parser("sensitivity", help="Check parameter effects against seed noise")
+    calibration_sensitivity.add_argument("--dataset", required=True)
+    calibration_sensitivity.add_argument("--bounds", default="configs/calibration/parameter_bounds.yaml")
+    calibration_sensitivity.add_argument("--seed", type=int, default=42)
+    calibration_sensitivity.set_defaults(func=cmd_calibration_sensitivity)
+
     
     calibration_list = calibration_sub.add_parser("list", help="List calibration runs")
     calibration_list.set_defaults(func=cmd_calibration_list)

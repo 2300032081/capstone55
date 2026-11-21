@@ -126,6 +126,7 @@ def run_dataset_scenario(
     timeout_s: Optional[int] = None,
     *,
     tau: Optional[float] = None,
+    vehicle_parameters: Optional[Dict[str, float]] = None,
     detector_interval_seconds: Optional[int] = None,
 ) -> SimulationManifest:
     """
@@ -188,8 +189,11 @@ def run_dataset_scenario(
         config_dict = config.dict()  # Pydantic v1
     else:
         config_dict = config.__dict__
+    overrides = dict(vehicle_parameters or {})
     if tau is not None:
-        config_dict["tau_override"] = tau
+        overrides["tau"] = tau
+    if overrides:
+        config_dict["vehicle_parameters"] = overrides
     if detector_interval_seconds is not None:
         config_dict["detector_interval_seconds"] = detector_interval_seconds
     config_hash = compute_config_hash(config_dict)
@@ -241,13 +245,14 @@ def run_dataset_scenario(
             detector_tree.write(detector_config, encoding="utf-8", xml_declaration=True)
 
         routes_file = None
-        if tau is not None:
+        if overrides:
             routes = ET.parse(config.get_sumo_routes_path())
             passenger_car = routes.find("./vType[@id='car']")
             if passenger_car is None:
-                raise SimulationError("Tau override requires a vehicle type with id 'car'")
-            passenger_car.set("tau", str(tau))
-            routes_file = output_dir / "tau_override.rou.xml"
+                raise SimulationError("Parameter overrides require a vehicle type with id 'car'")
+            for name, value in overrides.items():
+                passenger_car.set(name, str(value))
+            routes_file = output_dir / "vehicle_override.rou.xml"
             routes.write(routes_file, encoding="utf-8", xml_declaration=True)
 
         print(f"Running simulation: {run_id}")
