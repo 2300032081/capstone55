@@ -2,7 +2,7 @@
 """
 Verify Frozen Definition Integrity
 
-Checks that frozen KPI, rubric, and held-out split definitions have not been modified
+Checks that frozen KPI, rubric, held-out split, and baseline files have not been modified
 by comparing current SHA-256 hashes against stored expected hashes.
 
 Exit codes:
@@ -47,7 +47,12 @@ def main():
     repo_root = Path(__file__).parent.parent
     docs_dir = repo_root / "docs" / "00_requirements"
     frozen_hashes_path = docs_dir / "FROZEN_HASHES.json"
-    required_files = ("kpi_definitions.md", "rubrics.md", "split_definition.md")
+    required_files = (
+        "kpi_definitions.md",
+        "rubrics.md",
+        "split_definition.md",
+        "baseline_variability.json",
+    )
 
     for path in (frozen_hashes_path, *(docs_dir / name for name in required_files)):
         if not path.is_file():

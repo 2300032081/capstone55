@@ -1,0 +1,325 @@
+{
+  "dataset_id": "sumo_example",
+  "scenario": "baseline",
+  "n_seeds_requested": 10,
+  "n_seeds_successful": 10,
+  "n_seeds_failed": 0,
+  "start_seed": 1,
+  "end_seed": 10,
+  "simulation_duration_seconds": 3600.0,
+  "warmup_seconds": 300.0,
+  "timestamp": "2026-11-21 22:25:58",
+  "elapsed_time_seconds": 72.68659782409668,
+  "estimated_runtime_per_run_seconds": 5.036923885345459,
+  "actual_mean_runtime_per_run_seconds": 5.45729808807373,
+  "is_synthetic": true,
+  "successful_runs": [
+    {
+      "seed": 1,
+      "run_id": "sumo_example_baseline_seed1_20261121_222445_717965",
+      "attempt": 1,
+      "runtime_seconds": 5.982731819152832
+    },
+    {
+      "seed": 2,
+      "run_id": "sumo_example_baseline_seed2_20261121_222453_687902",
+      "attempt": 1,
+      "runtime_seconds": 5.643318176269531
+    },
+    {
+      "seed": 3,
+      "run_id": "sumo_example_baseline_seed3_20261121_222501_201997",
+      "attempt": 1,
+      "runtime_seconds": 6.054581165313721
+    },
+    {
+      "seed": 4,
+      "run_id": "sumo_example_baseline_seed4_20261121_222508_704618",
+      "attempt": 1,
+      "runtime_seconds": 5.406297206878662
+    },
+    {
+      "seed": 5,
+      "run_id": "sumo_example_baseline_seed5_20261121_222515_898931",
+      "attempt": 1,
+      "runtime_seconds": 4.861575365066528
+    },
+    {
+      "seed": 6,
+      "run_id": "sumo_example_baseline_seed6_20261121_222522_430182",
+      "attempt": 1,
+      "runtime_seconds": 5.444868564605713
+    },
+    {
+      "seed": 7,
+      "run_id": "sumo_example_baseline_seed7_20261121_222529_662028",
+      "attempt": 1,
+      "runtime_seconds": 5.092625856399536
+    },
+    {
+      "seed": 8,
+      "run_id": "sumo_example_baseline_seed8_20261121_222536_691260",
+      "attempt": 1,
+      "runtime_seconds": 4.739081621170044
+    },
+    {
+      "seed": 9,
+      "run_id": "sumo_example_baseline_seed9_20261121_222543_193927",
+      "attempt": 1,
+      "runtime_seconds": 4.693308591842651
+    },
+    {
+      "seed": 10,
+      "run_id": "sumo_example_baseline_seed10_20261121_222549_746620",
+      "attempt": 1,
+      "runtime_seconds": 6.654592514038086
+    }
+  ],
+  "failed_runs": [],
+  "passed": true,
+  "variability": {
+    "throughput_veh_per_hour": {
+      "metric_name": "Throughput",
+      "unit": "veh/hour",
+      "n_seeds": 10,
+      "mean": 1281.0545454545456,
+      "std_dev": 17.333290951420967,
+      "flip_threshold_2sigma": 34.66658190284193,
+      "min": 1251.2727272727273,
+      "max": 1306.909090909091,
+      "confidence_interval_95": {
+        "lower": 1270.0920097039702,
+        "upper": 1292.017081205121
+      },
+      "coefficient_of_variation": 0.01353048628016908,
+      "values": [
+        1279.6363636363637,
+        1251.2727272727273,
+        1306.909090909091,
+        1270.909090909091,
+        1296.0,
+        1277.4545454545455,
+        1261.090909090909,
+        1278.5454545454545,
+        1289.4545454545453,
+        1299.2727272727273
+      ]
+    },
+    "mean_travel_time": {
+      "metric_name": "Mean Travel Time",
+      "unit": "seconds",
+      "n_seeds": 10,
+      "mean": 138.99616227750874,
+      "std_dev": 8.728276655513207,
+      "flip_threshold_2sigma": 17.456553311026415,
+      "min": 120.82220367278798,
+      "max": 150.59570815450644,
+      "confidence_interval_95": {
+        "lower": 133.47591542160902,
+        "upper": 144.51640913340847
+      },
+      "coefficient_of_variation": 0.06279509097587184,
+      "values": [
+        141.89769820971867,
+        141.743679163034,
+        120.82220367278798,
+        150.59570815450644,
+        139.86784511784512,
+        137.7788215200683,
+        144.51297577854672,
+        147.77047781569965,
+        134.7673434856176,
+        130.2048698572628
+      ]
+    },
+    "mean_speed": {
+      "metric_name": "Mean Speed",
+      "unit": "m/s",
+      "n_seeds": 10,
+      "mean": 2.309901026035925,
+      "std_dev": 0.06497692071665476,
+      "flip_threshold_2sigma": 0.1299538414333095,
+      "min": 2.178587534069848,
+      "max": 2.384261761107493,
+      "confidence_interval_95": {
+        "lower": 2.268806013074163,
+        "upper": 2.3509960389976867
+      },
+      "coefficient_of_variation": 0.028129742350114093,
+      "values": [
+        2.2741199479777654,
+        2.178587534069848,
+        2.3797001860588245,
+        2.305786132761288,
+        2.384261761107493,
+        2.2901327357189287,
+        2.2470073513706232,
+        2.3548163271132547,
+        2.3250792470201747,
+        2.359519037161052
+      ]
+    },
+    "speed_std_dev": {
+      "metric_name": "Speed Std Dev",
+      "unit": "m/s",
+      "n_seeds": 10,
+      "mean": 5.179710153142726,
+      "std_dev": 0.053248319150890525,
+      "flip_threshold_2sigma": 0.10649663830178105,
+      "min": 5.067617131027898,
+      "max": 5.244011945536384,
+      "confidence_interval_95": {
+        "lower": 5.146032959124251,
+        "upper": 5.213387347161201
+      },
+      "coefficient_of_variation": 0.010280173518702152,
+      "values": [
+        5.153709611734965,
+        5.067617131027898,
+        5.244011945536384,
+        5.17607507352748,
+        5.235691101229869,
+        5.159911713844444,
+        5.138995090449535,
+        5.213737163981209,
+        5.18579496824847,
+        5.221557731847003
+      ]
+    },
+    "speed_variance": {
+      "metric_name": "Speed Variance",
+      "unit": "(m/s)^2",
+      "n_seeds": 10,
+      "mean": 26.831949115712995,
+      "std_dev": 0.5496547776460384,
+      "flip_threshold_2sigma": 1.0993095552920769,
+      "min": 25.68074338668742,
+      "max": 27.49966128492829,
+      "confidence_interval_95": {
+        "lower": 26.48431691088202,
+        "upper": 27.17958132054397
+      },
+      "coefficient_of_variation": 0.020485085719104783,
+      "values": [
+        26.560722762089362,
+        25.68074338668742,
+        27.49966128492829,
+        26.79175316679251,
+        27.412461307497637,
+        26.624688894669113,
+        26.409270539664426,
+        27.18305521507882,
+        26.892469452711158,
+        27.26466514701122
+      ]
+    },
+    "mean_density": {
+      "metric_name": "Mean Density",
+      "unit": "veh/lane-km",
+      "n_seeds": 10,
+      "mean": 59.1674374559549,
+      "std_dev": 0.5372717003314987,
+      "flip_threshold_2sigma": 1.0745434006629975,
+      "min": 58.48000352360818,
+      "max": 60.24709302325582,
+      "confidence_interval_95": {
+        "lower": 58.8276369968751,
+        "upper": 59.50723791503469
+      },
+      "coefficient_of_variation": 0.009080530160385122,
+      "values": [
+        59.71150458069063,
+        60.24709302325582,
+        58.884778012685,
+        58.76497533474278,
+        58.583729739253,
+        59.358483086680764,
+        59.323907681465826,
+        58.48000352360818,
+        59.260042283298105,
+        59.05985729386892
+      ]
+    },
+    "mean_headway": {
+      "metric_name": "Mean Headway",
+      "unit": "seconds",
+      "n_seeds": 10,
+      "mean": 6.7121800759361765,
+      "std_dev": 0.12242790293800972,
+      "flip_threshold_2sigma": 0.24485580587601943,
+      "min": 6.55968798068888,
+      "max": 6.965162190271925,
+      "confidence_interval_95": {
+        "lower": 6.634749871447751,
+        "upper": 6.789610280424602
+      },
+      "coefficient_of_variation": 0.01823966305327918,
+      "values": [
+        6.635584700021948,
+        6.965162190271925,
+        6.648455090534856,
+        6.78597104144879,
+        6.55968798068888,
+        6.772367038737197,
+        6.803813555123566,
+        6.704238230964018,
+        6.670031554434366,
+        6.57648937713622
+      ]
+    },
+    "collision_count": {
+      "metric_name": "Collision Count",
+      "unit": "events",
+      "n_seeds": 10,
+      "mean": 0.0,
+      "std_dev": 0.0,
+      "flip_threshold_2sigma": 0.0,
+      "min": 0,
+      "max": 0,
+      "confidence_interval_95": {
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "coefficient_of_variation": null,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "emergency_brake_count": {
+      "metric_name": "Emergency Brake Count",
+      "unit": "events",
+      "n_seeds": 10,
+      "mean": 0.0,
+      "std_dev": 0.0,
+      "flip_threshold_2sigma": 0.0,
+      "min": 0,
+      "max": 0,
+      "confidence_interval_95": {
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "coefficient_of_variation": null,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

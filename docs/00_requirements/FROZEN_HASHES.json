@@ -5,7 +5,8 @@
   "hashes": {
     "kpi_definitions.md": "abf7e3a07681da0317e61bc2b1d393a2d2de3353ef1531005ec12bf19a092e5d",
     "rubrics.md": "fcc9f62c9d1a7cd6acbee1c7f3f858df9859901b8841369b65f21785e4ebfb33",
-    "split_definition.md": "69587ea139d0b8cd029afd4c1edcd09fe411acebec98661495d16d80281455cf"
+    "split_definition.md": "69587ea139d0b8cd029afd4c1edcd09fe411acebec98661495d16d80281455cf",
+    "baseline_variability.json": "b5820485c98281bab61eb3bc503d2b3e4cc992376b0fd218c60fa6d8057895d2"
   },
   "note": "Stage 1 freeze: KPI targets, measurement definitions, rubric structures, component weights, conclusion-flip rule form (2\u03c3 multiplier)"
 }

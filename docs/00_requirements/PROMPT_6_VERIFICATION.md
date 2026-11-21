@@ -63,7 +63,7 @@ across all four metrics. These are synthetic sensitivity checks.
 
 Both `venv` and `.venv` exist and are Git-ignored. The checks used `venv`.
 
-## Ten-seed study and proposed freeze
+## Ten-seed study and approved freeze
 
 All ten seeds completed on their first attempt. The full-duration smoke run estimated 5.04 s per simulation. The measured mean was 5.46 s.
 The machine-readable study is in `results/sumo_example/baseline_variability.json`.
@@ -82,11 +82,11 @@ The machine-readable study is in `results/sumo_example/baseline_variability.json
 | 10 | 1299.273 | 130.205 | 2.360 | 27.265 |
 
 The frozen rubric requires a sign change and a change greater than two
-times the sample standard deviation across baseline seeds. The proposed
+times the sample standard deviation across baseline seeds. The approved
 thresholds below use the measured standard deviations without rounding
 the machine-readable values.
 
-| Metric | Unit | Sample SD | Proposed 2σ threshold |
+| Metric | Unit | Sample SD | Approved 2σ threshold |
 | --- | --- | ---: | ---: |
 | Throughput | veh/hour | 17.333291 | 34.666582 |
 | Mean Travel Time | seconds | 8.728277 | 17.456553 |
@@ -104,5 +104,6 @@ assertion expected SUMO travel time above 3× the oracle. The observed
 comparison was 136.65 s against 47.99 s. The added per-step metric unit
 test also passed in a separate run.
 
-The baseline freeze awaits approval of the measured values and their use
-with the 2σ rule. No baseline hash or tag has been created.
+The user approved the measured values for the 2σ rule on 2026-11-21. The
+[frozen study](baseline_variability.json) is checked by the SHA-256 verifier
+and identified by Git tag `baseline-variability-frozen-v1`.
