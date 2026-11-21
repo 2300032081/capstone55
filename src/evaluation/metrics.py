@@ -92,6 +92,7 @@ def parse_tripinfo(
         trip = {
             'id': trip_elem.get('id'),
             'depart': float(trip_elem.get('depart', 0)),
+            'departDelay': float(trip_elem.get('departDelay', 0)),
             'arrival': float(trip_elem.get('arrival', 0)),
             'duration': float(trip_elem.get('duration', 0)),
             'routeLength': float(trip_elem.get('routeLength', 0)),

@@ -89,12 +89,12 @@ def mean_absolute_percentage_error(observed: np.ndarray, simulated: np.ndarray) 
         MAPE value
     """
     # Filter out zeros to avoid division by zero
-    mask = observed != 0
+    mask = np.isfinite(observed) & np.isfinite(simulated) & (observed != 0)
     if not np.any(mask):
         return np.nan
     
     errors = np.abs((observed[mask] - simulated[mask]) / observed[mask])
-    return np.mean(errors)
+    return float(np.mean(errors))
 
 
 def root_mean_squared_error(observed: np.ndarray, simulated: np.ndarray) -> float:
@@ -132,6 +132,10 @@ def normalized_rmse(observed: np.ndarray, simulated: np.ndarray) -> float:
     Returns:
         NRMSE value (dimensionless)
     """
+    paired = np.isfinite(observed) & np.isfinite(simulated)
+    if not paired.any():
+        return np.nan
+    observed, simulated = observed[paired], simulated[paired]
     rmse = root_mean_squared_error(observed, simulated)
     obs_range = np.max(observed) - np.min(observed)
     
@@ -160,12 +164,14 @@ def kolmogorov_smirnov_statistic(
     Returns:
         KS statistic (0 = perfect, 1 = maximally different)
     """
+    observed_distribution = observed_distribution[np.isfinite(observed_distribution)]
+    simulated_distribution = simulated_distribution[np.isfinite(simulated_distribution)]
     if len(observed_distribution) == 0 or len(simulated_distribution) == 0:
         return np.nan
     
     # Two-sample KS test
     ks_stat, _ = stats.ks_2samp(observed_distribution, simulated_distribution)
-    return ks_stat
+    return float(ks_stat)
 
 
 def wasserstein_distance(
@@ -188,6 +194,8 @@ def wasserstein_distance(
     Returns:
         Wasserstein distance in same units as input
     """
+    observed_distribution = observed_distribution[np.isfinite(observed_distribution)]
+    simulated_distribution = simulated_distribution[np.isfinite(simulated_distribution)]
     if len(observed_distribution) == 0 or len(simulated_distribution) == 0:
         return np.nan
     
@@ -261,9 +269,6 @@ def multi_metric_objective(
     if len(available_metrics) == 0:
         return np.nan, {}
     
-    # Get active weights
-    active_weights = weights.get_active_weights(available_metrics)
-    
     # Compute component scores
     components = {}
     
@@ -319,20 +324,19 @@ def multi_metric_objective(
             )
         components['headway'] = headway_dist
     
-    # Compute weighted objective
-    total_objective = 0.0
-    for metric, score in components.items():
-        if not math.isnan(score):
-            total_objective += active_weights[metric] * score
-    
-    return total_objective, components
+    active_weights = weights.get_active_weights([
+        name for name, value in components.items() if math.isfinite(value)
+    ])
+    if not active_weights:
+        return np.nan, components
+    return sum(active_weights[name] * components[name] for name in active_weights), components
 
 
 def objective_to_fit_score(objective_value: float, objective_range: Tuple[float, float] = (0.0, 1.0)) -> float:
     """
-    Convert objective function value to 0-100 calibration fit score.
-    
-    Per rubrics.md, fit score measures how well calibrated model reproduces observations.
+    Return the legacy objective diagnostic on a 0-100 scale.
+
+    Use calibration_fit_score for the frozen five-component rubric.
     
     Mapping (for MAPE-like objectives where lower is better):
     - objective = 0.0 → score = 100 (perfect fit)
@@ -380,3 +384,45 @@ def is_acceptable_fit(fit_score: float) -> bool:
         True if score >= 80 (acceptable), False otherwise
     """
     return fit_score >= ACCEPTABLE_FIT_THRESHOLD
+
+
+def calibration_fit_score(observed, simulated):
+    """Return KPI1 and its components, with an unavailable score if evidence is missing."""
+    lane_scores = [
+        100 * (1 - kolmogorov_smirnov_statistic(samples, simulated["lane_speeds"][lane]))
+        for lane, samples in observed["lane_speeds"].items()
+        if lane in simulated["lane_speeds"]
+    ]
+    speed = math.nan
+    if lane_scores and observed["lane_speeds"].keys() == simulated["lane_speeds"].keys():
+        speed = float(np.mean(lane_scores))
+    flow_error = mean_absolute_percentage_error(observed["flow"], simulated["flow"])
+    headway_error = kolmogorov_smirnov_statistic(
+        observed["headway"][observed["headway"] < 5],
+        simulated["headway"][simulated["headway"] < 5],
+    )
+    observed_rate = observed["lane_change_rate"]
+    lane_change = math.nan if observed_rate <= 0 else max(
+        0.0, 100 * (1 - abs(observed_rate - simulated["lane_change_rate"]) / observed_rate)
+    )
+
+    correlations = []
+    obs_flow, sim_flow = observed["flow_series"], simulated["flow_series"]
+    for lag in range(-2, 3):
+        obs_window = obs_flow[max(-lag, 0):len(obs_flow) - max(lag, 0)]
+        sim_window = sim_flow[max(lag, 0):len(sim_flow) - max(-lag, 0)]
+        paired = np.isfinite(obs_window) & np.isfinite(sim_window)
+        x, y = obs_window[paired], sim_window[paired]
+        if len(x) >= 2 and np.ptp(x) and np.ptp(y):
+            correlations.append(float(np.corrcoef(x, y)[0, 1]))
+
+    components = {
+        "speed_distribution": speed,
+        "flow_accuracy": max(0.0, 100 * (1 - flow_error)) if math.isfinite(flow_error) else math.nan,
+        "headway_distribution": 100 * (1 - headway_error),
+        "lane_change_frequency": lane_change,
+        "temporal_correlation": 100 * min(1.0, max(0.0, max(correlations))) if correlations else math.nan,
+    }
+    weights = dict(zip(components, (0.30, 0.25, 0.20, 0.15, 0.10)))
+    score = sum(components[name] * weight for name, weight in weights.items())
+    return float(score), {name: float(value) for name, value in components.items()}

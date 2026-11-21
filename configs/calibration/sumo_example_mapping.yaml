@@ -131,10 +131,40 @@ observations:
     detector_id: "det_bottleneck"
     interval_seconds: 300
     aggregation: "variance"
-    simulated_counterpart: "detector_speed_variance"
+    simulated_counterpart: "fcd_vehicle_step_speed_variance"
     measurement_type: "DERIVED"
-    description: "Speed variance at bottleneck per 5-minute interval (variance of per-vehicle speeds)"
+    description: "Variance of SUMO vehicle-step speeds in the bottleneck lane per 5-minute interval"
     notes: "DERIVED from individual vehicle speed measurements, not directly observed"
+
+  - name: "external_lane_speed_distributions"
+    observed_quantity: "speed_distribution"
+    units: "m/s"
+    location: "external lanes with mapped detectors"
+    interval_seconds: 300
+    aggregation: "samples grouped by lane"
+    simulated_counterpart: "fcd_vehicle_step_speed_by_lane"
+    measurement_type: "DERIVED"
+    description: "Per-lane vehicle-step speed distributions during the measurement window"
+
+  - name: "external_lane_headways"
+    observed_quantity: "time_headway"
+    units: "seconds"
+    location: "external lane midpoints"
+    interval_seconds: 300
+    aggregation: "samples"
+    simulated_counterpart: "fcd_lane_midpoint_passage_intervals"
+    measurement_type: "DERIVED"
+    description: "Time between successive passages at the same external-lane midpoint"
+
+  - name: "lane_change_rate"
+    observed_quantity: "lane_change_rate"
+    units: "events/s"
+    location: "entire network"
+    interval_seconds: 300
+    aggregation: "events per measurement second"
+    simulated_counterpart: "sumo_lane_change_events_per_second"
+    measurement_type: "DERIVED"
+    description: "Completed lane changes during the measurement window divided by its duration"
 
 # Detector configuration validation
 # These detector IDs must exist in the SUMO network's additional file
@@ -166,7 +196,8 @@ calibration_data_source: "baseline_simulation"
 calibration_data_generation:
   method: "Run baseline (0% AV) simulation with reference parameters"
   reference_seed: 42
-  output_format: "SUMO detector output XML"
+  check_seed: 1
+  output_format: "SUMO induction loop, vehicle-step, and lane-change XML"
   note: "SYNTHETIC observations - not real-world data"
 
 # Units consistency check

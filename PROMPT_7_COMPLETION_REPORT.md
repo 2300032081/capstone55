@@ -1,5 +1,8 @@
 # PROMPT 7 COMPLETION REPORT
 
+The [current verification report](docs/00_requirements/PROMPT_7_VERIFICATION.md)
+records the real SUMO objective check and the deterministic capacity fixture.
+
 ## Executive Summary
 
 **OBSERVATION MAPPING AND CALIBRATION OBJECTIVES IMPLEMENTED**

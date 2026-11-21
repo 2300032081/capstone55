@@ -45,6 +45,7 @@ class MappingConfig:
     expected_detectors: Optional[List[Dict]] = None
     units_registry: Optional[Dict] = None
     data_quality: Optional[Dict] = None
+    calibration_data_generation: Optional[Dict] = None
 
 
 def load_mapping_config(mapping_file: Path) -> MappingConfig:
@@ -101,7 +102,8 @@ def load_mapping_config(mapping_file: Path) -> MappingConfig:
         observations=observations,
         expected_detectors=data.get('expected_detectors'),
         units_registry=data.get('units_registry'),
-        data_quality=data.get('data_quality')
+        data_quality=data.get('data_quality'),
+        calibration_data_generation=data.get('calibration_data_generation'),
     )
 
 
@@ -229,7 +231,17 @@ def validate_units_consistency(mapping_config: MappingConfig) -> List[str]:
         # Occupancy
         'percent', '%',
         # Dimensionless
-        'event', 'count', 'id', 'class'
+        'event', 'count', 'id', 'class', 'events/s'
+    }
+    quantity_units = {
+        "traffic_flow": {"veh/5min", "veh/hour", "vehicles/5min"},
+        "speed": {"m/s", "mph", "km/h", "feet/s", "feet/second"},
+        "speed_distribution": {"m/s", "mph", "km/h", "feet/s", "feet/second"},
+        "speed_variance": {"m²/s²", "m^2/s^2", "(m/s)^2"},
+        "time_headway": {"seconds", "s", "minutes", "min", "hours", "h"},
+        "space_headway": {"meters", "m", "feet", "kilometers", "km"},
+        "lane_occupancy": {"percent", "%"},
+        "lane_change_rate": {"events/s"},
     }
     
     for obs in mapping_config.observations:
@@ -238,6 +250,8 @@ def validate_units_consistency(mapping_config: MappingConfig) -> List[str]:
                 f"Observation '{obs.name}' has unrecognized units '{obs.units}'. "
                 f"Add to KNOWN_UNITS if valid."
             )
+        elif obs.observed_quantity in quantity_units and obs.units not in quantity_units[obs.observed_quantity]:
+            errors.append(f"Observation '{obs.name}' units '{obs.units}' do not match '{obs.observed_quantity}'.")
     
     return errors
 

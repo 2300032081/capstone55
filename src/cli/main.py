@@ -760,121 +760,89 @@ def cmd_calibration_compare(args):
 
 
 def cmd_calibration_objective_check(args):
-    """Check objective functions on baseline simulation"""
+    """Evaluate two real SUMO runs against the configured synthetic reference."""
+    import json
+    import math
+    from pathlib import Path
+
+    import yaml
+
+    from src.calibration.mapping import MappingError, validate_mapping
     from src.calibration.objectives import (
+        ACCEPTABLE_FIT_THRESHOLD,
+        ObjectiveWeights,
+        calibration_fit_score,
         flow_only_objective,
         multi_metric_objective,
-        objective_to_fit_score,
-        ObjectiveWeights
     )
+    from src.calibration.observations import load_calibration_observations, read_synthetic_run
+    from src.data.readiness import check_readiness
+    from src.data.registry import get_dataset_adapter, load_dataset_config
     from src.simulation.dataset_runner import run_dataset_scenario
-    from src.evaluation.metrics import compute_metrics
-    from src.data.registry import load_dataset_config
-    import numpy as np
-    
-    print("=" * 70)
-    print("CALIBRATION OBJECTIVE FUNCTION CHECK")
-    print("=" * 70)
-    print()
-    print(f"Dataset: {args.dataset}")
-    print()
-    
+
     try:
-        # Run baseline simulation
-        print("Running baseline simulation...")
-        manifest = run_dataset_scenario(
-            dataset_id=args.dataset,
-            scenario='baseline',
-            seed=42,
-            use_gui=False,
-            timeout_s=120
-        )
-        
-        if not manifest.success:
-            print(f"[!] Simulation failed: {manifest.error_message}")
-            return 1
-        
-        # Compute metrics
         config = load_dataset_config(args.dataset)
-        from pathlib import Path
-        tripinfo_file = Path(manifest.tripinfo_file)
-        metrics = compute_metrics(
-            tripinfo_file=tripinfo_file,
-            warmup_seconds=config.simulation.warmup_seconds,
-            simulation_duration=config.simulation.duration_seconds,
-            network_file=config.get_sumo_network_path(),
+        readiness = check_readiness(args.dataset)
+        if not readiness.is_ready():
+            reasons = [finding[2:] for finding in readiness.findings if finding.startswith("✗ ")]
+            raise MappingError(f"{readiness.status}: {'; '.join(reasons)}")
+        if not config.is_synthetic:
+            load_calibration_observations(get_dataset_adapter(args.dataset))
+            raise MappingError("Empirical objective check requires corresponding simulated observations")
+
+        config_dir = Path("configs/calibration")
+        mapping_result = validate_mapping(
+            config_dir / f"{config.id}_mapping.yaml",
+            config.get_dataset_root() / config.sumo.additional_file,
         )
-        
-        print(f"[OK] Simulation completed: {manifest.run_id}")
-        print()
-        
-        # Demonstrate objective functions
-        # For demo, use simulated as "observed" and add small noise as "simulated"
-        observed_flow = np.array([metrics.throughput_veh_per_hour.value] * 12)  # 12 5-min intervals
-        simulated_flow = observed_flow * (1 + np.random.normal(0, 0.05, 12))  # 5% noise
-        
-        observed_speed = np.array([metrics.mean_speed.value] * 12)
-        simulated_speed = observed_speed * (1 + np.random.normal(0, 0.03, 12))  # 3% noise
-        
-        # Flow-only objective
-        flow_obj = flow_only_objective(observed_flow, simulated_flow)
-        print("FLOW-ONLY OBJECTIVE:")
-        print(f"  Value: {flow_obj:.4f} (MAPE)")
-        print(f"  Units: dimensionless (percentage error)")
-        print(f"  Lower is better (0 = perfect match)")
-        print()
-        
-        # Multi-metric objective
-        observed_metrics = {
-            'flow': observed_flow,
-            'speed': observed_speed
-        }
-        simulated_metrics = {
-            'flow': simulated_flow,
-            'speed': simulated_speed
-        }
-        
-        multi_obj, components = multi_metric_objective(
-            observed_metrics,
-            simulated_metrics
+        if not mapping_result["valid"]:
+            raise MappingError("; ".join(mapping_result["errors"]))
+        mapping = mapping_result["config"]
+        if mapping.dataset_id != config.id:
+            raise MappingError(f"Mapping belongs to {mapping.dataset_id}, not {config.id}")
+        weights = ObjectiveWeights(**yaml.safe_load(
+            (config_dir / "objective_weights.yaml").read_text(encoding="utf-8")
+        ))
+        generation = mapping.calibration_data_generation
+        if not generation:
+            raise MappingError("Synthetic reference and check seeds are missing from the mapping")
+        reference, comparison = [
+            run_dataset_scenario(config.id, seed=generation[key], timeout_s=120, detector_interval_seconds=300)
+            for key in ("reference_seed", "check_seed")
+        ]
+        for manifest in (reference, comparison):
+            if not manifest.success:
+                raise MappingError(manifest.error_message)
+        observed = read_synthetic_run(reference, mapping, config.get_sumo_network_path())
+        simulated = read_synthetic_run(comparison, mapping, config.get_sumo_network_path())
+        flow = flow_only_objective(observed["flow"], simulated["flow"])
+        multi, objective_components = multi_metric_objective(
+            observed, simulated, weights=weights, distribution_metric="ks"
         )
-        
-        print("MULTI-METRIC OBJECTIVE:")
-        print(f"  Total value: {multi_obj:.4f}")
-        print(f"  Components:")
-        for name, value in components.items():
-            print(f"    {name}: {value:.4f}")
-        print()
-        
-        # Convert to fit score
-        fit_score = objective_to_fit_score(multi_obj, objective_range=(0.0, 0.5))
-        
-        print("FIT SCORE:")
-        print(f"  Score: {fit_score:.1f} / 100")
-        print(f"  Threshold: 80 (acceptable fit)")
-        print(f"  Status: {'PASS' if fit_score >= 80 else 'FAIL'}")
-        print()
-        
-        # Show weights
-        weights = ObjectiveWeights()
-        print("OBJECTIVE WEIGHTS (from objectives.py):")
-        print(f"  Flow: {weights.flow_weight:.2f}")
-        print(f"  Speed: {weights.speed_weight:.2f}")
-        print(f"  Speed variance: {weights.speed_variance_weight:.2f}")
-        print(f"  Headway: {weights.headway_weight:.2f}")
-        print()
-        print("NOTE: Weights FROZEN before seeing calibration results")
-        print()
-        
-        print("=" * 70)
-        print("[OK] Objective function check COMPLETE")
-        print("=" * 70)
+        fit, rubric_components = calibration_fit_score(observed, simulated)
+        if not all(math.isfinite(value) for value in (flow, multi, fit, *objective_components.values())):
+            raise MappingError("Required objective or rubric measurements are missing or undefined")
+        evidence = {
+            "dataset_id": config.id,
+            "is_synthetic": True,
+            "reference_run_id": reference.run_id,
+            "comparison_run_id": comparison.run_id,
+            "flow_only_mape": flow,
+            "multi_metric_loss": multi,
+            "objective_components": objective_components,
+            "rubric_fit_score": fit,
+            "rubric_components": rubric_components,
+            "rubric_threshold": ACCEPTABLE_FIT_THRESHOLD,
+            "fit_acceptable": bool(fit >= ACCEPTABLE_FIT_THRESHOLD),
+        }
+        path = Path(comparison.output_dir) / "objective_check.json"
+        path.write_text(json.dumps(evidence, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        print("SYNTHETIC objective check")
+        print(json.dumps(evidence, indent=2, allow_nan=False))
+        print(f"Evidence: {path}")
         return 0
-        
-    except Exception as e:
-        print(f"[!] Error: {e}")
-        import traceback
-        traceback.print_exc()
+    except Exception as error:
+        print(f"[!] {type(error).__name__}: {error}")
         return 1
 
 
@@ -895,13 +863,11 @@ def cmd_calibration_validate_mapping(args):
             print(f"[!] Mapping file not found: {mapping_file}")
             return 1
         
-        # Get SUMO additional file for detector validation
-        sumo_additional = None
-        try:
-            sumo_additional = config.get_sumo_additional_path()
-        except:
-            pass
-        
+        sumo_additional = (
+            config.get_dataset_root() / config.sumo.additional_file
+            if config.sumo.additional_file else None
+        )
+
         # Validate
         result = validate_mapping(mapping_file, sumo_additional)
         
@@ -918,132 +884,29 @@ def cmd_calibration_validate_mapping(args):
 
 
 def cmd_calibration_oracle_test(args):
-    """Test analytical oracle against SUMO simulation"""
-    from src.evaluation.oracle import (
-        CarFollowingParams,
-        NetworkGeometry,
-        steady_state_capacity_per_lane,
-        free_flow_travel_time,
-        compare_with_sumo
-    )
-    from src.simulation.dataset_runner import run_dataset_scenario
-    from src.evaluation.metrics import compute_metrics
-    from src.data.registry import load_dataset_config
+    """Check the analytical oracle under the assumptions of its capacity formula."""
+    from datetime import datetime
+    import json
     from pathlib import Path
-    
-    print("=" * 70)
-    print("ANALYTICAL ORACLE VS SUMO TEST")
-    print("=" * 70)
-    print()
-    print(f"Dataset: {args.dataset}")
-    print()
-    
-    try:
-        # Define oracle parameters
-        params = CarFollowingParams(
-            tau=1.0,
-            v_max=16.67,
-            accel=2.6,
-            decel=4.5,
-            min_gap=2.5,
-            vehicle_length=5.0,
-            sigma=0.0
-        )
-        
-        # Get network geometry from dataset
-        config = load_dataset_config(args.dataset)
-        network = NetworkGeometry(
-            length=800.0,  # For sumo_example
-            num_lanes=1,
-            speed_limit=16.67
-        )
-        
-        # Oracle predictions
-        print("ORACLE PREDICTIONS:")
-        print()
-        
-        capacity_result = steady_state_capacity_per_lane(params)
-        print(f"Steady-state capacity: {capacity_result.value:.1f} {capacity_result.units}")
-        print(f"  Formula: {capacity_result.formula}")
-        print(f"  Confidence: {capacity_result.confidence}")
-        print()
-        
-        travel_time_result = free_flow_travel_time(network, params)
-        print(f"Free-flow travel time: {travel_time_result.value:.1f} {travel_time_result.units}")
-        print(f"  Formula: {travel_time_result.formula}")
-        print(f"  Confidence: {travel_time_result.confidence}")
-        print()
-        
-        # Run SUMO simulation
-        print("Running SUMO simulation for comparison...")
-        manifest = run_dataset_scenario(
-            dataset_id=args.dataset,
-            scenario='baseline',
-            seed=42,
-            use_gui=False,
-            timeout_s=120
-        )
-        
-        if not manifest.success:
-            print(f"[!] Simulation failed: {manifest.error_message}")
-            return 1
-        
-        # Compute metrics
-        tripinfo_file = Path(manifest.tripinfo_file)
-        metrics = compute_metrics(
-            tripinfo_file=tripinfo_file,
-            warmup_seconds=config.simulation.warmup_seconds,
-            simulation_duration=config.simulation.duration_seconds,
-            network_file=config.get_sumo_network_path(),
-        )
-        
-        print(f"[OK] SUMO simulation completed")
-        print()
-        
-        # Compare
-        print("ORACLE VS SUMO COMPARISON:")
-        print()
-        
-        sumo_travel_time = metrics.mean_travel_time.value
-        matches, diff, interp = compare_with_sumo(
-            travel_time_result.value,
-            sumo_travel_time,
-            tolerance_percent=15.0
-        )
-        
-        print(f"Travel Time:")
-        print(f"  Oracle: {travel_time_result.value:.1f} s")
-        print(f"  SUMO:   {sumo_travel_time:.1f} s")
-        print(f"  Diff:   {diff:.1f}%")
-        print(f"  Result: {interp}")
-        print()
-        
-        print("INTERPRETATION:")
-        print(f"  Oracle assumptions: {travel_time_result.assumptions}")
-        print()
-        
-        if args.dataset == 'sumo_example':
-            print("  EXPECTED DISCREPANCY for sumo_example:")
-            print("    - Oracle assumes FREE-FLOW (no congestion)")
-            print("    - sumo_example has BOTTLENECK causing congestion")
-            print("    - SUMO travel time >> Oracle free-flow prediction")
-            print("    - This is DOCUMENTED and ACCEPTABLE")
-            print()
-        
-        print("=" * 70)
-        print("[OK] Oracle test COMPLETE")
-        print("=" * 70)
-        
-        return 0
-        
-    except Exception as e:
-        print(f"[!] Error: {e}")
-        import traceback
-        traceback.print_exc()
+
+    from src.evaluation.oracle_fixture import check_capacity_fixture
+
+    if args.dataset != "sumo_example":
+        print("[!] The analytical capacity fixture is SYNTHETIC and uses sumo_example")
         return 1
 
+    output = Path("results/sumo_example") / datetime.now().strftime("oracle_fixture_%Y%m%d_%H%M%S_%f")
+    try:
+        result = check_capacity_fixture(output)
+    except Exception as error:
+        print(f"[!] {type(error).__name__}: {error}")
+        return 1
+    evidence = output / "oracle_check.json"
+    evidence.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(result, indent=2))
+    print(f"SYNTHETIC oracle evidence: {evidence}")
+    return 0 if result["matched"] else 1
 
-# ==================== EXPERIMENTS COMMANDS ====================
 
 def cmd_experiments_run(args):
     """Run AV experiment matrix"""

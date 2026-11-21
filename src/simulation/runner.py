@@ -41,7 +41,8 @@ def run_sumo(
     *,
     end_time: Optional[float] = None,
     collect_fcd: bool = False,
-    routes_file: Optional[Path] = None
+    routes_file: Optional[Path] = None,
+    detector_config: Optional[Path] = None,
 ) -> SimulationResult:
     """
     Run SUMO simulation via TraCI.
@@ -108,6 +109,9 @@ def run_sumo(
         sumo_cmd.extend(["--end", str(end_time)])
     if routes_file is not None:
         sumo_cmd.extend(["--route-files", str(routes_file.resolve())])
+    if detector_config is not None:
+        sumo_cmd.extend(["--additional-files", str(detector_config.resolve()),
+                         "--lanechange-output", str(output_dir / "lanechanges.xml")])
     if use_gui:
         sumo_cmd.append("--start")
     if collect_fcd:

@@ -125,7 +125,8 @@ def run_dataset_scenario(
     use_gui: bool = False,
     timeout_s: Optional[int] = None,
     *,
-    tau: Optional[float] = None
+    tau: Optional[float] = None,
+    detector_interval_seconds: Optional[int] = None,
 ) -> SimulationManifest:
     """
     Run a simulation scenario for a dataset.
@@ -189,6 +190,8 @@ def run_dataset_scenario(
         config_dict = config.__dict__
     if tau is not None:
         config_dict["tau_override"] = tau
+    if detector_interval_seconds is not None:
+        config_dict["detector_interval_seconds"] = detector_interval_seconds
     config_hash = compute_config_hash(config_dict)
     
     # Get software versions
@@ -224,6 +227,19 @@ def run_dataset_scenario(
     
     # Run simulation
     try:
+        detector_config = None
+        if detector_interval_seconds is not None:
+            if not config.sumo.additional_file:
+                raise SimulationError("Detector collection requires a SUMO additional file")
+            additional = config.get_dataset_root() / config.sumo.additional_file
+            detector_tree = ET.parse(additional)
+            for loop in detector_tree.getroot().iter("inductionLoop"):
+                loop.attrib.pop("freq", None)
+                loop.set("period", str(detector_interval_seconds))
+                loop.set("file", str((output_dir / "detectors.xml").resolve()))
+            detector_config = output_dir / "detector_config.add.xml"
+            detector_tree.write(detector_config, encoding="utf-8", xml_declaration=True)
+
         routes_file = None
         if tau is not None:
             routes = ET.parse(config.get_sumo_routes_path())
@@ -250,7 +266,8 @@ def run_dataset_scenario(
             timeout_s=timeout_s,
             output_dir=output_dir,
             collect_fcd=True,
-            routes_file=routes_file
+            routes_file=routes_file,
+            detector_config=detector_config,
         )
         
         # Fill in result details
