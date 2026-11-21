@@ -35,42 +35,21 @@ datasets/<dataset_id>/sumo/
 
 **Source:** Hand-created for testing and demonstration purposes
 
-**Derivation:**
-- Generated using SUMO `netgenerate` tool
-- Grid topology: 3 nodes (A0, B0, C0) in a line
-- Parameters:
-  - Seed: `12345` (for reproducibility)
-  - Grid size: 3x1
-  - Edge length: 200m
-  - Speed limit: 60 km/h (16.67 m/s)
-  - Lanes: 1 per direction
+**Derivation:** `scripts/make_sumo_example.py` creates node and edge definitions
+and invokes SUMO `netconvert`. The straight corridor has a 300 m two-lane
+approach, a 200 m one-lane bottleneck, and a 300 m two-lane departure.
+All edges have a speed limit of 16.67 m/s. The generator disables turnarounds.
 
-**Command:**
-```bash
-netgenerate --grid \
-  --grid.x-number=3 \
-  --grid.y-number=1 \
-  --grid.x-length=200 \
-  --default.speed=16.67 \
-  --default.lanenumber=1 \
-  --output-file=example.net.xml \
-  --seed=12345
+```powershell
+python scripts/make_sumo_example.py
 ```
 
-**Assumptions:**
-- Idealized geometry (straight roads, uniform spacing)
-- Uniform speed limits and lane counts
-- No traffic signals or complex intersections
-- Intended for smoke tests and basic validation only
-
-**Limitations:**
-- NOT representative of real-world road networks
-- Lacks variability in geometry, speed limits, and infrastructure
-- Cannot be used for empirical validation of calibration quality
+The geometry is idealized and has no traffic signals. The dataset supports
+synthetic pipeline testing and cannot establish empirical calibration quality.
 
 ### ngsim_i80 (Empirical Trajectory Data)
 
-**Source:** NGSIM I-80 dataset (US-101 freeway section)
+**Source:** NGSIM I-80 dataset
 
 **Derivation:** TO BE IMPLEMENTED IN PROMPT 6
 - Network geometry will be extracted from NGSIM trajectory data
@@ -103,21 +82,15 @@ netgenerate --grid \
 - Acceleration: 2.6 m/s²
 - Deceleration: 4.5 m/s²
 - Car-following model: Krauss
-- Driver imperfection (sigma): 0.0 (deterministic for testing)
-- Time headway (tau): 1.0s
+- Driver imperfection (sigma): 0.5
+- Time headway (tau): 1.0 s
+- Speed deviation: 0.1
 
 **Traffic Flow:**
-- Flow ID: `flow_example`
-- Rate: 600 vehicles/hour
-- Duration: 3600 seconds (1 hour)
-- Route: A0B0 → B0C0 (full network traversal)
-- Departure: `departLane="best"`, `departSpeed="max"`
-
-**Assumptions:**
-- Uniform vehicle type (homogeneous fleet)
-- Constant flow rate (no temporal variation)
-- Deterministic driver behavior (sigma=0.0)
-- Simplified for smoke tests
+- Flow ID: `flow_congested`
+- Rate: 2,125 vehicles/hour for 3,600 seconds
+- Route: approach → bottleneck → departure
+- Departure lane, speed, and position vary with the SUMO seed.
 
 ### ngsim_i80 and pems
 
@@ -131,17 +104,10 @@ Routes and vehicle types will be derived from:
 
 ### sumo_example
 
-**Detectors:**
-- `det_0`: Lane A0B0_0, position 100m
-- `det_1`: Lane B0C0_0, position 100m
-- Type: Induction loop (e1Detector)
-- Sampling frequency: 300 seconds (5 minutes)
-- Output: `file="NUL"` (suppressed during validation)
-
-**Assumptions:**
-- Detectors placed mid-segment for flow/speed measurement
-- No traffic signals or dynamic infrastructure
-- Minimal set for demonstration purposes
+**Detectors:** Five induction loops sample at 60-second intervals. The approach
+and departure each have one loop per lane at 250 m. The bottleneck has one
+loop at 100 m. The static additional file suppresses detector output through
+`file="NUL"` on Windows.
 
 ### ngsim_i80 and pems
 
@@ -156,7 +122,7 @@ Additional infrastructure will include:
 
 ### Common Settings
 
-All `.sumocfg` files include:
+The synthetic `.sumocfg` specifies these settings:
 
 ```xml
 <time>
@@ -164,10 +130,6 @@ All `.sumocfg` files include:
     <end value="3600"/>           <!-- 1 hour simulation -->
     <step-length value="1.0"/>     <!-- 1-second time step -->
 </time>
-
-<random>
-    <seed value="..."/>            <!-- Dataset-specific seed -->
-</random>
 
 <processing>
     <time-to-teleport value="-1"/> <!-- Disable teleporting -->
@@ -190,7 +152,7 @@ Output paths (tripinfo, summary, detector files) are **NOT** specified in `.sumo
 
 | Dataset       | Seed  | Rationale                          |
 |---------------|-------|------------------------------------|
-| sumo_example  | 12345 | Fixed seed for reproducible tests |
+| sumo_example  | 12345 | Example CLI seed for reproducible runs |
 | ngsim_i80     | TBD   | To be set during network creation  |
 | pems          | TBD   | To be set during network creation  |
 

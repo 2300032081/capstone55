@@ -170,6 +170,7 @@ def main():
         <time-to-teleport value="-1"/>
     </processing>
     
+    <!-- The ROBO-28 runner supplies output paths at runtime. -->
     <report>
         <verbose value="false"/>
         <no-step-log value="true"/>
