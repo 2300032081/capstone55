@@ -78,9 +78,12 @@ def main():
 
     print("\nVerifying integrity...")
     all_match = True
-    for name in required_files:
-        current_hash = compute_sha256(docs_dir / name)
-        expected_hash = frozen_hashes[name]
+    for name, expected_hash in frozen_hashes.items():
+        path = docs_dir / name
+        if not path.is_file():
+            print(f"  [ERROR] {path} not found")
+            return 2
+        current_hash = compute_sha256(path)
         if current_hash == expected_hash:
             print(f"  [PASS] {name}: MATCH")
         else:
