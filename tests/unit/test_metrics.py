@@ -7,6 +7,7 @@ Tests metric calculations on deterministic hand-made inputs.
 import pytest
 import tempfile
 from pathlib import Path
+
 import xml.etree.ElementTree as ET
 
 from src.evaluation.metrics import (
@@ -16,6 +17,35 @@ from src.evaluation.metrics import (
     SimulationMetrics
 )
 
+
+def test_vehicle_step_metrics_exclude_warmup_and_use_elapsed_seconds(tmp_path):
+    tripinfo = tmp_path / "tripinfo.xml"
+    tripinfo.write_text("<tripinfos/>", encoding="utf-8")
+    network = tmp_path / "network.xml"
+    network.write_text('<net><edge><lane id="a" length="100"/></edge></net>', encoding="utf-8")
+    (tmp_path / "fcd.xml").write_text(
+        """<fcd-export>
+        <timestep time="0"><vehicle id="a" speed="10" lane="a" pos="43"/></timestep>
+        <timestep time="0.5"><vehicle id="a" speed="6" lane="a" pos="46"/></timestep>
+        <timestep time="1"><vehicle id="a" speed="8" lane="a" pos="50"/>
+          <vehicle id="b" speed="8" lane="a" pos="46"/></timestep>
+        <timestep time="1.5"><vehicle id="b" speed="8" lane="a" pos="50"/></timestep>
+        </fcd-export>""",
+        encoding="utf-8",
+    )
+    (tmp_path / "collisions.xml").write_text(
+        '<collisions><collision time="0"/><collision time="1"/></collisions>',
+        encoding="utf-8",
+    )
+    metrics = compute_metrics(
+        tripinfo, warmup_seconds=0.5, simulation_duration=2, network_file=network
+    )
+    assert metrics.mean_speed.value == 7.5
+    assert metrics.speed_variance.value == 0.75
+    assert metrics.collision_count.value == 1
+    assert metrics.emergency_brake_count.value == 1
+    assert metrics.mean_headway.value == 0.5
+    assert metrics.mean_density.value == pytest.approx(40 / 3)
 
 class TestMetricValue:
     """Test MetricValue dataclass"""

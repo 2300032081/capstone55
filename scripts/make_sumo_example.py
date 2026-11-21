@@ -10,6 +10,8 @@ import sys
 from pathlib import Path
 import json
 
+import yaml
+
 
 def main():
     """Generate complete sumo_example dataset."""
@@ -18,6 +20,13 @@ def main():
     print("=" * 70)
     print()
     
+    config_file = Path(__file__).resolve().parents[1] / "configs/datasets/sumo_example.yaml"
+    config = yaml.safe_load(config_file.read_text(encoding="utf-8"))
+    scenario = config["synthetic_scenario"]
+    simulation = config["simulation"]
+    merge_position = scenario["approach_length_m"]
+    expand_position = merge_position + scenario["bottleneck_length_m"]
+    end_position = expand_position + scenario["departure_length_m"]
     base_dir = Path("datasets/sumo_example")
     sumo_dir = base_dir / "sumo"
     data_dir = base_dir / "data"
@@ -40,12 +49,12 @@ def main():
     # Use netgenerate to create a simple corridor then manually add lane drop
     # Create nodes file
     nodes_file = sumo_dir / "example.nod.xml"
-    nodes_xml = '''<?xml version="1.0" encoding="UTF-8"?>
+    nodes_xml = f'''<?xml version="1.0" encoding="UTF-8"?>
 <nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
     <node id="start" x="0" y="0" type="priority"/>
-    <node id="merge" x="300" y="0" type="priority"/>
-    <node id="expand" x="500" y="0" type="priority"/>
-    <node id="end" x="800" y="0" type="priority"/>
+    <node id="merge" x="{merge_position}" y="0" type="priority"/>
+    <node id="expand" x="{expand_position}" y="0" type="priority"/>
+    <node id="end" x="{end_position}" y="0" type="priority"/>
 </nodes>
 '''
     with open(nodes_file, 'w', encoding='utf-8') as f:
@@ -53,11 +62,11 @@ def main():
     
     # Create edges file
     edges_file = sumo_dir / "example.edg.xml"
-    edges_xml = '''<?xml version="1.0" encoding="UTF-8"?>
+    edges_xml = f'''<?xml version="1.0" encoding="UTF-8"?>
 <edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
-    <edge id="approach" from="start" to="merge" numLanes="2" speed="16.67"/>
-    <edge id="bottleneck" from="merge" to="expand" numLanes="1" speed="16.67"/>
-    <edge id="departure" from="expand" to="end" numLanes="2" speed="16.67"/>
+    <edge id="approach" from="start" to="merge" numLanes="{scenario['outer_lane_count']}" speed="{scenario['speed_limit_m_s']}"/>
+    <edge id="bottleneck" from="merge" to="expand" numLanes="{scenario['bottleneck_lane_count']}" speed="{scenario['speed_limit_m_s']}"/>
+    <edge id="departure" from="expand" to="end" numLanes="{scenario['outer_lane_count']}" speed="{scenario['speed_limit_m_s']}"/>
 </edges>
 '''
     with open(edges_file, 'w', encoding='utf-8') as f:
@@ -104,18 +113,18 @@ def main():
     # Capacity ≈ 16.67 m/s / 24 m = 0.695 veh/s = 2500 veh/hour
     # Set demand to 85% of capacity for congestion with flow: 2125 veh/hour
     
-    routes_xml = '''<?xml version="1.0" encoding="UTF-8"?>
+    routes_xml = f'''<?xml version="1.0" encoding="UTF-8"?>
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
     <!-- Vehicle type: passenger car with STOCHASTIC parameters -->
     <!-- sigma=0.5: introduces driver imperfection -->
     <!-- speedDev=0.1: 10% speed variation -->
-    <vType id="car" accel="2.6" decel="4.5" emergencyDecel="9.0" sigma="0.5" length="5.0" minGap="2.5" maxSpeed="16.67" guiShape="passenger" speedDev="0.1" tau="1.0" />
+    <vType id="car" accel="2.6" decel="4.5" emergencyDecel="9.0" sigma="{scenario['driver_sigma']}" length="5.0" minGap="2.5" maxSpeed="{scenario['speed_limit_m_s']}" guiShape="passenger" speedDev="{scenario['speed_deviation']}" tau="{scenario['default_tau_seconds']}" />
     
     <!-- Flow: 2125 veh/hour (85% of bottleneck capacity) -->
     <!-- period=1.694 seconds between vehicles (= 3600s / 2125veh) -->
     <!-- Random departSpeed and departLane for variation -->
-    <flow id="flow_congested" type="car" begin="0" end="3600" vehsPerHour="2125" from="approach" to="departure" 
-          departLane="random" departSpeed="random" departPos="random_free" />
+    <flow id="flow_congested" type="car" begin="0" end="{simulation['duration_seconds']}" vehsPerHour="{scenario['demand_vehicles_per_hour']}" from="approach" to="departure"
+          departLane="{scenario['depart_lane']}" departSpeed="{scenario['depart_speed']}" departPos="{scenario['depart_position']}" />
 </routes>
 '''
     
@@ -162,8 +171,8 @@ def main():
     
     <time>
         <begin value="0"/>
-        <end value="3600"/>
-        <step-length value="1.0"/>
+        <end value="{simulation['duration_seconds']}"/>
+        <step-length value="{simulation['step_length']}"/>
     </time>
     
     <processing>

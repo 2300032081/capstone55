@@ -102,11 +102,11 @@ def estimate_runtime_and_storage(
         Dictionary with estimates
     """
     # Run a smoke test to measure actual runtime
+    storage_per_run_mb = None
     print("Running smoke test to measure runtime...")
     from src.simulation.dataset_runner import run_dataset_scenario
     import time
     
-    smoke_start = time.time()
     try:
         manifest = run_dataset_scenario(
             dataset_id=dataset_id,
@@ -116,12 +116,11 @@ def estimate_runtime_and_storage(
             use_gui=False,
             timeout_s=60
         )
-        smoke_elapsed = time.time() - smoke_start
-        
         if manifest.success:
-            # Scale to full duration
-            # Smoke test uses full duration, so we use it directly
-            sim_time_per_run = smoke_elapsed
+            sim_time_per_run = manifest.duration_seconds
+            storage_per_run_mb = sum(
+                path.stat().st_size for path in Path(manifest.output_dir).iterdir() if path.is_file()
+            ) / 1_000_000
             print(f"  Measured runtime: {sim_time_per_run:.1f}s for {simulation_duration}s simulation")
         else:
             # Fallback: conservative estimate
@@ -134,8 +133,8 @@ def estimate_runtime_and_storage(
     
     total_sim_time = sim_time_per_run * n_seeds
     
-    # Estimate storage: ~5MB per run (tripinfo, summary, metrics)
-    storage_per_run_mb = 5.0
+    if storage_per_run_mb is None:
+        storage_per_run_mb = 20.0
     total_storage_mb = storage_per_run_mb * n_seeds
     
     return {
@@ -144,7 +143,7 @@ def estimate_runtime_and_storage(
         'simulation_duration_seconds': simulation_duration,
         'estimated_time_per_run_seconds': sim_time_per_run,
         'estimated_total_time_seconds': total_sim_time,
-        'estimated_time_human': f"{total_sim_time // 60:.0f} minutes",
+        'estimated_time_human': f"{total_sim_time:.1f} seconds",
         'estimated_storage_per_run_mb': storage_per_run_mb,
         'estimated_total_storage_mb': total_storage_mb
     }
@@ -227,7 +226,8 @@ def run_baseline_variability_study(
                 metrics = compute_metrics(
                     tripinfo_file=tripinfo_file,
                     warmup_seconds=warmup_seconds,
-                    simulation_duration=simulation_duration
+                    simulation_duration=simulation_duration,
+                    network_file=config.get_sumo_network_path(),
                 )
                 
                 # Save metrics
@@ -254,7 +254,8 @@ def run_baseline_variability_study(
                 successful_runs.append({
                     'seed': seed,
                     'run_id': manifest.run_id,
-                    'attempt': attempt
+                    'attempt': attempt,
+                    'runtime_seconds': manifest.duration_seconds,
                 })
                 
                 all_metrics.append(metrics_dict)
@@ -286,60 +287,35 @@ def run_baseline_variability_study(
     print("=" * 70)
     print()
     
-    # Extract metric values across seeds
-    throughput_values = []
-    travel_time_values = []
-    mean_speed_values = []
-    speed_std_values = []
-    
-    for m in all_metrics:
-        # Throughput
-        tp_val = m['throughput']['veh_per_hour']['value']
-        if tp_val is not None:
-            throughput_values.append(tp_val)
-        
-        # Travel time
-        tt_val = m['travel_time']['mean']['value']
-        if tt_val is not None:
-            travel_time_values.append(tt_val)
-        
-        # Mean speed
-        spd_val = m['speed']['mean']['value']
-        if spd_val is not None:
-            mean_speed_values.append(spd_val)
-        
-        # Speed std dev
-        spd_std_val = m['speed']['std_dev']['value']
-        if spd_std_val is not None:
-            speed_std_values.append(spd_std_val)
-    
-    # Compute statistics
+    study_metrics = {
+        "throughput_veh_per_hour": ("throughput", "veh_per_hour", "Throughput"),
+        "mean_travel_time": ("travel_time", "mean", "Mean Travel Time"),
+        "mean_speed": ("speed", "mean", "Mean Speed"),
+        "speed_std_dev": ("speed", "std_dev", "Speed Std Dev"),
+        "speed_variance": ("speed", "variance", "Speed Variance"),
+        "mean_density": ("density", "mean", "Mean Density"),
+        "mean_headway": ("headway", "mean", "Mean Headway"),
+        "collision_count": ("safety", "collision_count", "Collision Count"),
+        "emergency_brake_count": ("safety", "emergency_brake_count", "Emergency Brake Count"),
+    }
     variability_results = {}
-    
-    if throughput_values:
-        variability_results['throughput_veh_per_hour'] = compute_variability_stats(
-            throughput_values, "Throughput", "veh/hour"
-        )
-    
-    if travel_time_values:
-        variability_results['mean_travel_time'] = compute_variability_stats(
-            travel_time_values, "Mean Travel Time", "seconds"
-        )
-    
-    if mean_speed_values:
-        variability_results['mean_speed'] = compute_variability_stats(
-            mean_speed_values, "Mean Speed", "m/s"
-        )
-    
-    if speed_std_values:
-        variability_results['speed_std_dev'] = compute_variability_stats(
-            speed_std_values, "Speed Std Dev", "m/s"
-        )
-    
+    for key, (category, name, label) in study_metrics.items():
+        measurements = [metrics[category][name] for metrics in all_metrics]
+        values = [item["value"] for item in measurements if item["value"] is not None]
+        if values:
+            variability_results[key] = compute_variability_stats(
+                values, label, measurements[0]["unit"]
+            )
+
     # Print summary
     print(f"Successful runs: {len(successful_runs)}/{n_seeds}")
     print(f"Failed runs: {len(failed_runs)}/{n_seeds}")
     print(f"Elapsed time: {elapsed:.1f}s ({elapsed/60:.1f} min)")
+    actual_per_run = None
+    if successful_runs:
+        actual_per_run = sum(run["runtime_seconds"] for run in successful_runs) / len(successful_runs)
+        print(f"Runtime per run: estimate {estimates['estimated_time_per_run_seconds']:.2f}s, "
+              f"actual mean {actual_per_run:.2f}s")
     print()
     
     for metric_name, stats in variability_results.items():
@@ -365,8 +341,16 @@ def run_baseline_variability_study(
         'warmup_seconds': warmup_seconds,
         'timestamp': time.strftime('%Y-%m-%d %H:%M:%S'),
         'elapsed_time_seconds': elapsed,
+        'estimated_runtime_per_run_seconds': estimates['estimated_time_per_run_seconds'],
+        'actual_mean_runtime_per_run_seconds': actual_per_run,
+        'is_synthetic': config.is_synthetic,
         'successful_runs': successful_runs,
         'failed_runs': failed_runs,
+        'passed': (len(successful_runs) == n_seeds and n_seeds >= 2 and any(
+            variability_results[key] is not None and variability_results[key].std_dev > 0
+            for key in ("throughput_veh_per_hour", "mean_travel_time", "mean_speed", "speed_variance")
+            if key in variability_results
+        )),
         'variability': {}
     }
     
@@ -379,13 +363,14 @@ def run_baseline_variability_study(
                 'n_seeds': stats.n_seeds,
                 'mean': stats.mean,
                 'std_dev': stats.std_dev,
+                'flip_threshold_2sigma': 2 * stats.std_dev,
                 'min': stats.min,
                 'max': stats.max,
                 'confidence_interval_95': {
                     'lower': stats.confidence_interval_95[0],
                     'upper': stats.confidence_interval_95[1]
                 },
-                'coefficient_of_variation': stats.coefficient_of_variation,
+                'coefficient_of_variation': stats.coefficient_of_variation if math.isfinite(stats.coefficient_of_variation) else None,
                 'values': stats.values  # All seed values
             }
     
@@ -394,10 +379,10 @@ def run_baseline_variability_study(
     output_file.parent.mkdir(parents=True, exist_ok=True)
     
     with open(output_file, 'w') as f:
-        json.dump(result, f, indent=2)
+        json.dump(result, f, indent=2, allow_nan=False)
     
     print("=" * 70)
-    print(f"[OK] Baseline variability analysis complete")
+    print("Baseline variability gate: " + ("PASS" if result["passed"] else "FAIL"))
     print(f"Results saved to: {output_file}")
     print("=" * 70)
     print()

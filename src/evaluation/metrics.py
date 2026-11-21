@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Dict, Optional, List
 from dataclasses import dataclass
 import math
+from statistics import mean, pvariance
 
 
 @dataclass
@@ -77,7 +78,8 @@ def parse_tripinfo(
         return {
             'trips': [],
             'total_trips': 0,
-            'measurement_trips': 0
+            'measurement_trips': 0,
+            'measurement_data': []
         }
     
     tree = ET.parse(tripinfo_file)
@@ -117,11 +119,79 @@ def parse_tripinfo(
     }
 
 
+def read_vehicle_steps(fcd_file, network_file, start, end):
+    """Read per-step SUMO FCD and interpolate passage times at external lane midpoints."""
+    if not fcd_file.is_file():
+        return [], [], [], None, None
+
+    lane_lengths = {}
+    if network_file is not None:
+        network = ET.parse(network_file).getroot()
+        lane_lengths = {
+            lane.attrib["id"]: float(lane.attrib["length"])
+            for edge in network.findall("edge")
+            if edge.get("function", "normal") == "normal"
+            for lane in edge.findall("lane")
+        }
+
+    lane_km = sum(lane_lengths.values()) / 1000
+    speeds, densities, headways = [], [], []
+    braking_events = 0
+    peak_vehicle_count = 0
+    previous = {}
+    previous_time = None
+    last_crossing = {}
+    parser = ET.iterparse(fcd_file, events=("start", "end"))
+    _, root = next(parser)
+    for event, frame in parser:
+        if event != "end" or frame.tag != "timestep":
+            continue
+        time = float(frame.attrib["time"])
+        if time >= end:
+            break
+        current = {
+            vehicle.attrib["id"]: (
+                float(vehicle.attrib["speed"]), vehicle.attrib["lane"],
+                float(vehicle.attrib["pos"]),
+            )
+            for vehicle in frame.findall("vehicle")
+        }
+        if time >= start:
+            peak_vehicle_count = max(peak_vehicle_count, len(current))
+            if lane_km:
+                densities.append(sum(lane in lane_lengths for _, lane, _ in current.values()) / lane_km)
+            crossings = []
+            for vehicle, (speed, lane, position) in current.items():
+                speeds.append(speed)
+                if vehicle not in previous:
+                    continue
+                old_speed, old_lane, old_position = previous[vehicle]
+                dt = time - previous_time
+                if (old_speed - speed) / dt > 6:
+                    braking_events += 1
+                if lane != old_lane or lane not in lane_lengths:
+                    continue
+                midpoint = lane_lengths[lane] / 2
+                if old_position < midpoint <= position:
+                    crossing = previous_time + dt * (midpoint - old_position) / (position - old_position)
+                    if crossing >= start:
+                        crossings.append((crossing, lane))
+            for crossing, lane in sorted(crossings):
+                if lane in last_crossing:
+                    headways.append(crossing - last_crossing[lane])
+                last_crossing[lane] = crossing
+        previous, previous_time = current, time
+        root.remove(frame)
+    return speeds, densities, headways, braking_events, peak_vehicle_count
+
+
 def compute_metrics(
     tripinfo_file: Path,
     summary_file: Optional[Path] = None,
     warmup_seconds: float = 0.0,
-    simulation_duration: float = 3600.0
+    simulation_duration: float = 3600.0,
+    *,
+    network_file: Optional[Path] = None,
 ) -> SimulationMetrics:
     """
     Compute all traffic metrics from SUMO outputs.
@@ -137,7 +207,9 @@ def compute_metrics(
     """
     # Parse tripinfo
     trip_data = parse_tripinfo(tripinfo_file, warmup_seconds)
-    measurement_trips = trip_data['measurement_data']
+    measurement_trips = [
+        trip for trip in trip_data['measurement_data'] if trip['arrival'] <= simulation_duration
+    ]
     
     # Measurement window
     measurement_start = warmup_seconds
@@ -214,108 +286,63 @@ def compute_metrics(
             missing_reason="No trips to measure"
         )
     
-    # --- Speed Metrics ---
-    
-    if len(measurement_trips) > 0:
-        speeds = [t['avgSpeed'] for t in measurement_trips]
-        mean_spd = sum(speeds) / len(speeds)
-        
-        # Variance and std dev
-        if len(speeds) > 1:
-            variance = sum((s - mean_spd) ** 2 for s in speeds) / (len(speeds) - 1)
-            std_dev = math.sqrt(variance)
-        else:
-            variance = 0.0
-            std_dev = 0.0
-        
-        mean_speed = MetricValue(
-            value=mean_spd,
-            unit="m/s",
-            definition="Mean speed: average of trip-average speeds during measurement window",
-            missing_reason=None
+    prefix = tripinfo_file.name.removesuffix("tripinfo.xml")
+    fcd_file = tripinfo_file.with_name(f"{prefix}fcd.xml")
+    collision_file = tripinfo_file.with_name(f"{prefix}collisions.xml")
+    speeds, densities, headways, braking_events, _ = read_vehicle_steps(
+        fcd_file, network_file, measurement_start, measurement_end
+    )
+
+    def metric(value, unit, definition, reason):
+        return MetricValue(
+            float("nan") if value is None else value,
+            unit,
+            definition,
+            reason if value is None else None,
         )
-        
-        speed_variance = MetricValue(
-            value=variance,
-            unit="(m/s)^2",
-            definition="Variance of trip-average speeds during measurement window",
-            missing_reason=None
-        )
-        
-        speed_std_dev = MetricValue(
-            value=std_dev,
-            unit="m/s",
-            definition="Standard deviation of trip-average speeds during measurement window",
-            missing_reason=None
-        )
+
+    if speeds:
+        mean_speed = metric(mean(speeds), "m/s", "Mean vehicle-step speed", None)
     else:
-        mean_speed = MetricValue(
-            value=float('nan'),
-            unit="m/s",
-            definition="Mean speed: average of trip-average speeds during measurement window",
-            missing_reason="No trips to measure"
+        trip_speeds = [trip["avgSpeed"] for trip in measurement_trips]
+        mean_speed = metric(
+            mean(trip_speeds) if trip_speeds else None,
+            "m/s", "Mean trip-average speed", "No trips to measure",
         )
-        
-        speed_variance = MetricValue(
-            value=float('nan'),
-            unit="(m/s)^2",
-            definition="Variance of trip-average speeds during measurement window",
-            missing_reason="No trips to measure"
-        )
-        
-        speed_std_dev = MetricValue(
-            value=float('nan'),
-            unit="m/s",
-            definition="Standard deviation of trip-average speeds during measurement window",
-            missing_reason="No trips to measure"
-        )
-    
-    # --- Density Metrics ---
-    # Requires network length and time-series vehicle counts
-    # Not available from tripinfo alone
-    
-    mean_density = MetricValue(
-        value=float('nan'),
-        unit="veh/km",
-        definition="Mean traffic density during measurement window",
-        missing_reason="Density computation requires detector data or network length (not implemented)"
+    variance = pvariance(speeds) if speeds else None
+    no_steps = "No vehicle-step speed samples in the measurement window"
+    speed_variance = metric(variance, "(m/s)^2", "Population variance of vehicle-step speeds", no_steps)
+    speed_std_dev = metric(
+        math.sqrt(variance) if variance is not None else None,
+        "m/s", "Population standard deviation of vehicle-step speeds", no_steps,
     )
-    
-    # --- Safety Metrics ---
-    # Collision and emergency brake detection requires additional instrumentation
-    # or collision output files (not in tripinfo)
-    
-    collision_count = MetricValue(
-        value=float('nan'),
-        unit="events",
-        definition="Number of collision events during measurement window",
-        missing_reason="Collision detection requires collision output file (not implemented)"
+    mean_density = metric(
+        mean(densities) if densities else None, "veh/lane-km",
+        "Mean per-step vehicle count on external lanes per lane-kilometer",
+        "Requires vehicle-step samples and a SUMO network",
     )
-    
-    emergency_brake_count = MetricValue(
-        value=float('nan'),
-        unit="events",
-        definition="Number of emergency braking events (decel > 6 m/s^2) during measurement window",
-        missing_reason="Emergency brake detection requires per-step acceleration data (not implemented)"
+    collision_count = metric(
+        sum(
+            measurement_start <= float(event.attrib["time"]) < measurement_end
+            for event in ET.parse(collision_file).getroot().iter("collision")
+        ) if collision_file.is_file() else None,
+        "events", "SUMO collision events during measurement window", "No SUMO collision output",
     )
-    
-    # --- Headway Metrics ---
-    # Requires detector data or per-step vehicle pair tracking
-    
-    mean_headway = MetricValue(
-        value=float('nan'),
-        unit="seconds",
-        definition="Mean time headway between consecutive vehicles",
-        missing_reason="Headway computation requires detector data (not implemented)"
+    emergency_brake_count = metric(
+        braking_events, "events",
+        "Vehicle-step decelerations above 6 m/s^2, from consecutive SUMO speed samples",
+        "No SUMO vehicle-step output",
     )
-    
-    headway_variance = MetricValue(
-        value=float('nan'),
-        unit="seconds^2",
-        definition="Variance of time headways",
-        missing_reason="Headway computation requires detector data (not implemented)"
+    no_headways = "No successive vehicle crossings at a lane midpoint in the measurement window"
+    mean_headway = metric(
+        mean(headways) if headways else None, "seconds",
+        "Mean time between successive vehicle crossings at external lane midpoints", no_headways,
     )
-    
+    headway_variance = metric(
+        pvariance(headways) if headways else None, "seconds^2",
+        "Population variance of lane-midpoint crossing headways", no_headways,
+    )
+
     # Create metrics object
     metrics = SimulationMetrics(
         throughput_completed_trips=throughput_completed_trips,

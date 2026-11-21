@@ -51,6 +51,22 @@ simulation:
   warmup_seconds: 300     # 5 minutes
   step_length: 1.0
 
+# Inputs for scripts/make_sumo_example.py.
+synthetic_scenario:
+  approach_length_m: 300
+  bottleneck_length_m: 200
+  departure_length_m: 300
+  outer_lane_count: 2
+  bottleneck_lane_count: 1
+  speed_limit_m_s: 16.67
+  demand_vehicles_per_hour: 2125
+  driver_sigma: 0.5
+  default_tau_seconds: 1.0
+  speed_deviation: 0.1
+  depart_lane: random
+  depart_speed: random
+  depart_position: random_free
+
 # Calibration settings (not applicable for synthetic)
 calibration: null
 

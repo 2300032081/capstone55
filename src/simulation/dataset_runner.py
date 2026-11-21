@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Optional, Dict, Any
 from datetime import datetime
 from dataclasses import dataclass, asdict
+import xml.etree.ElementTree as ET
 
 from src.simulation.runner import run_sumo, SimulationResult
 from src.simulation.output_validation import validate_simulation_outputs
@@ -122,7 +123,9 @@ def run_dataset_scenario(
     seed: int = 1,
     calibration_id: Optional[str] = None,
     use_gui: bool = False,
-    timeout_s: Optional[int] = None
+    timeout_s: Optional[int] = None,
+    *,
+    tau: Optional[float] = None
 ) -> SimulationManifest:
     """
     Run a simulation scenario for a dataset.
@@ -163,7 +166,7 @@ def run_dataset_scenario(
         )
     
     # Create output directory
-    run_id = f"{dataset_id}_{scenario}_seed{seed}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+    run_id = f"{dataset_id}_{scenario}_seed{seed}_{datetime.now().strftime('%Y%m%d_%H%M%S_%f')}"
     output_dir = Path(config.output_base_dir) / run_id
     output_dir.mkdir(parents=True, exist_ok=True)
     
@@ -184,6 +187,8 @@ def run_dataset_scenario(
         config_dict = config.dict()  # Pydantic v1
     else:
         config_dict = config.__dict__
+    if tau is not None:
+        config_dict["tau_override"] = tau
     config_hash = compute_config_hash(config_dict)
     
     # Get software versions
@@ -219,6 +224,16 @@ def run_dataset_scenario(
     
     # Run simulation
     try:
+        routes_file = None
+        if tau is not None:
+            routes = ET.parse(config.get_sumo_routes_path())
+            passenger_car = routes.find("./vType[@id='car']")
+            if passenger_car is None:
+                raise SimulationError("Tau override requires a vehicle type with id 'car'")
+            passenger_car.set("tau", str(tau))
+            routes_file = output_dir / "tau_override.rou.xml"
+            routes.write(routes_file, encoding="utf-8", xml_declaration=True)
+
         print(f"Running simulation: {run_id}")
         print(f"  Dataset: {dataset_id}")
         print(f"  Scenario: {scenario}")
@@ -230,10 +245,12 @@ def run_dataset_scenario(
         result = run_sumo(
             sumocfg=sumocfg_file,
             seed=seed,
-            duration=None,  # Let SUMO config define duration
+            end_time=duration_seconds,
             use_gui=use_gui,
             timeout_s=timeout_s,
-            output_dir=output_dir
+            output_dir=output_dir,
+            collect_fcd=True,
+            routes_file=routes_file
         )
         
         # Fill in result details

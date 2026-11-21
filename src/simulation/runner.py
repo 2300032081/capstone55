@@ -7,7 +7,6 @@ Executes SUMO simulations via TraCI with timeout, logging, and error handling.
 import os
 import sys
 import time
-import socket
 import subprocess
 from pathlib import Path
 from typing import Optional, List
@@ -32,41 +31,17 @@ class SimulationResult:
     error_message: Optional[str] = None
 
 
-def find_free_port(start_port: int = 8813, max_attempts: int = 100) -> int:
-    """
-    Find a free port for TraCI connection.
-    
-    Args:
-        start_port: Starting port to check
-        max_attempts: Maximum number of ports to try
-    
-    Returns:
-        Available port number
-    
-    Raises:
-        SimulationError: If no free port found
-    """
-    for port in range(start_port, start_port + max_attempts):
-        try:
-            sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-            sock.bind(('localhost', port))
-            sock.close()
-            return port
-        except OSError:
-            continue
-    
-    raise SimulationError(
-        f"No free port found in range {start_port}-{start_port + max_attempts}"
-    )
-
-
 def run_sumo(
     sumocfg: Path,
     seed: Optional[int] = None,
     duration: Optional[int] = None,
     use_gui: bool = False,
     timeout_s: Optional[int] = 300,
-    output_dir: Optional[Path] = None
+    output_dir: Optional[Path] = None,
+    *,
+    end_time: Optional[float] = None,
+    collect_fcd: bool = False,
+    routes_file: Optional[Path] = None
 ) -> SimulationResult:
     """
     Run SUMO simulation via TraCI.
@@ -78,6 +53,9 @@ def run_sumo(
         use_gui: Whether to use sumo-gui instead of sumo
         timeout_s: Timeout in seconds (None = no timeout)
         output_dir: Directory for output files (default: same as sumocfg)
+        end_time: Configured simulation end time in seconds
+        collect_fcd: Write per-vehicle-step measurements
+        routes_file: Override the configuration's route file for this run
     
     Returns:
         SimulationResult with execution details
@@ -117,9 +95,6 @@ def run_sumo(
     run_id = f"run_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
     log_file = output_dir / f"{run_id}.log"
     
-    # Find free port
-    port = find_free_port()
-    
     # Build SUMO command
     sumo_binary = "sumo-gui" if use_gui else "sumo"
     sumo_cmd = [
@@ -129,6 +104,15 @@ def run_sumo(
     
     if seed is not None:
         sumo_cmd.extend(["--seed", str(seed)])
+    if end_time is not None:
+        sumo_cmd.extend(["--end", str(end_time)])
+    if routes_file is not None:
+        sumo_cmd.extend(["--route-files", str(routes_file.resolve())])
+    if use_gui:
+        sumo_cmd.append("--start")
+    if collect_fcd:
+        sumo_cmd.extend(["--fcd-output", str(output_dir / f"{run_id}_fcd.xml"),
+                         "--precision", "6"])
     
     # Override output file locations to write to output_dir
     tripinfo_file = output_dir / f"{run_id}_tripinfo.xml"
@@ -156,7 +140,6 @@ def run_sumo(
         log_fh.write(f"Start time: {datetime.now().isoformat()}\n")
         log_fh.write(f"Command: {' '.join(sumo_cmd)}\n")
         log_fh.write(f"Config: {sumocfg}\n")
-        log_fh.write(f"Port: {port}\n")
         log_fh.write(f"Seed: {seed}\n")
         log_fh.write(f"Duration: {duration}\n")
         log_fh.write(f"Timeout: {timeout_s}s\n")
@@ -164,7 +147,7 @@ def run_sumo(
         log_fh.flush()
         
         # Start TraCI connection
-        traci.start(sumo_cmd, port=port)
+        traci.start(sumo_cmd, stdout=log_fh)
         
         # Run simulation
         max_steps = duration if duration is not None else float('inf')
@@ -181,7 +164,9 @@ def run_sumo(
                 )
             
             # Check if simulation ended
-            if traci.simulation.getMinExpectedNumber() == 0:
+            if traci.simulation.getMinExpectedNumber() == 0 or (
+                end_time is not None and traci.simulation.getTime() >= end_time
+            ):
                 break
             
             # Step simulation
@@ -223,8 +208,7 @@ def run_sumo(
             log_fh.write(f"\nWarning: Error closing TraCI: {e}\n")
         
         # Record end time
-        end_time = time.time()
-        duration_seconds = end_time - start_time
+        duration_seconds = time.time() - start_time
         
         log_fh.write(f"End time: {datetime.now().isoformat()}\n")
         log_fh.write(f"Duration: {duration_seconds:.2f}s\n")

@@ -10,6 +10,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from src.data.registry import load_dataset_config
 from src.simulation.dataset_runner import run_dataset_scenario
 from src.evaluation.metrics import compute_metrics
 
@@ -186,13 +187,13 @@ class TestDeterminism:
             simulation_duration=config.simulation.duration_seconds
         )
         
-        # For deterministic sumo_example (sigma=0), metrics should be identical
+        # Repeating the seed must reproduce the baseline metrics.
         assert metrics1.throughput_completed_trips.value == metrics2.throughput_completed_trips.value
         assert metrics1.mean_travel_time.value == metrics2.mean_travel_time.value
         assert abs(metrics1.mean_speed.value - metrics2.mean_speed.value) < 0.01
     
-    def test_different_seed_may_differ(self):
-        """Different seeds may produce different results (if stochastic)"""
+    def test_stochastic_baseline_differs_across_seeds(self):
+        """Seed changes must affect at least one baseline metric."""
         # Run with seed 1
         manifest1 = run_dataset_scenario(
             dataset_id='sumo_example',
@@ -214,9 +215,26 @@ class TestDeterminism:
         assert manifest1.success is True
         assert manifest2.success is True
         
-        # For sumo_example (deterministic with sigma=0), even different seeds
-        # produce identical results because there's no stochasticity
-        # This documents the deterministic nature of sumo_example
+        config = load_dataset_config("sumo_example")
+        signatures = []
+        for manifest in (manifest1, manifest2):
+            metrics = compute_metrics(
+                Path(manifest.tripinfo_file),
+                warmup_seconds=manifest.warmup_sim_seconds,
+                simulation_duration=manifest.duration_sim_seconds,
+                network_file=config.get_sumo_network_path(),
+            )
+            assert metrics.speed_variance.value > 0
+            assert metrics.mean_density.is_valid()
+            assert metrics.mean_headway.value > 0
+            assert metrics.collision_count.is_valid()
+            assert metrics.emergency_brake_count.is_valid()
+            signatures.append((
+                metrics.throughput_veh_per_hour.value, metrics.mean_travel_time.value,
+                metrics.mean_speed.value, metrics.speed_variance.value,
+            ))
+        assert signatures[0] != signatures[1]
+
 
 
 @requires_sumo

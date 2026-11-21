@@ -41,8 +41,8 @@ class TestCLIStubs:
         assert result.returncode == 2
         assert "required" in result.stderr.lower() or "error" in result.stderr.lower()
     
-    def test_calibration_run_stub(self):
-        """calibration run exits with code 2"""
+    def test_calibration_run_requires_trial_arguments(self):
+        """Calibration rejects a run with missing trial arguments."""
         result = subprocess.run(
             ["python", "-m", "src.cli.main", "calibration", "run", "--config", "test.yaml", "--dataset", "ngsim_i80"],
             cwd="d:/ROBO-28-v2",
@@ -50,7 +50,7 @@ class TestCLIStubs:
             text=True
         )
         assert result.returncode == 2
-        assert "NOT IMPLEMENTED" in result.stdout
+        assert "--objective, --bounds, --seed, --budget" in result.stderr
     
     def test_experiments_run_stub(self):
         """experiments run exits with code 2"""

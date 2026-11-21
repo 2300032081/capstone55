@@ -395,7 +395,8 @@ def cmd_simulation_run(args):
         metrics = compute_metrics(
             tripinfo_file=tripinfo_file,
             warmup_seconds=config.simulation.warmup_seconds,
-            simulation_duration=config.simulation.duration_seconds
+            simulation_duration=config.simulation.duration_seconds,
+            network_file=config.get_sumo_network_path(),
         )
         
         # Save metrics
@@ -800,7 +801,8 @@ def cmd_calibration_objective_check(args):
         metrics = compute_metrics(
             tripinfo_file=tripinfo_file,
             warmup_seconds=config.simulation.warmup_seconds,
-            simulation_duration=config.simulation.duration_seconds
+            simulation_duration=config.simulation.duration_seconds,
+            network_file=config.get_sumo_network_path(),
         )
         
         print(f"[OK] Simulation completed: {manifest.run_id}")
@@ -991,7 +993,8 @@ def cmd_calibration_oracle_test(args):
         metrics = compute_metrics(
             tripinfo_file=tripinfo_file,
             warmup_seconds=config.simulation.warmup_seconds,
-            simulation_duration=config.simulation.duration_seconds
+            simulation_duration=config.simulation.duration_seconds,
+            network_file=config.get_sumo_network_path(),
         )
         
         print(f"[OK] SUMO simulation completed")
@@ -1068,7 +1071,7 @@ def cmd_evaluation_baseline_variability(args):
             retry_failures=True
         )
         
-        if result['n_seeds_successful'] > 0:
+        if result['passed']:
             print("[OK] Baseline variability study COMPLETE")
             print()
             print("NEXT STEP:")
@@ -1079,7 +1082,7 @@ def cmd_evaluation_baseline_variability(args):
             print()
             return 0
         else:
-            print("[!] Baseline variability study FAILED - no successful runs")
+            print("[!] Baseline variability study FAILED - requires all requested runs and measurable seed variation")
             return 1
     
     except (ConfigError, DatasetNotReadyError, SimulationError) as e:
