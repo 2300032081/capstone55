@@ -191,23 +191,27 @@ def create_temporal_split(
     Returns:
         (calibration_ids, validation_ids, metadata)
     """
-    # Sort by time
-    df_sorted = df.sort_values(time_column).reset_index(drop=True)
-    
-    # Find split point
-    n_total = len(df_sorted)
-    n_calib = int(n_total * (1 - split_ratio))
-    
-    calibration_indices = df_sorted.index[:n_calib].tolist()
-    validation_indices = df_sorted.index[n_calib:].tolist()
-    
-    time_cutoff = df_sorted.iloc[n_calib][time_column]
+    times = df[time_column]
+    if times.isna().any() or times.nunique() < 2:
+        raise ValueError("Temporal split requires at least two distinct, non-missing timestamps")
+
+    n_total = len(times)
+    ordered_times = times.sort_values()
+    target = int(n_total * (1 - split_ratio))
+    time_cutoff = ordered_times.iloc[min(max(target, 1), n_total - 1)]
+    if time_cutoff == ordered_times.iloc[0]:
+        time_cutoff = ordered_times[ordered_times > time_cutoff].iloc[0]
+
+    calibration_mask = times < time_cutoff
+    calibration_indices = df.index[calibration_mask].tolist()
+    validation_indices = df.index[~calibration_mask].tolist()
+    n_calib = len(calibration_indices)
     
     metadata = {
         "time_column": time_column,
         "time_cutoff": str(time_cutoff),
-        "time_min": str(df_sorted[time_column].min()),
-        "time_max": str(df_sorted[time_column].max()),
+        "time_min": str(ordered_times.iloc[0]),
+        "time_max": str(ordered_times.iloc[-1]),
         "n_total": n_total,
         "n_calibration": n_calib,
         "n_validation": n_total - n_calib
@@ -239,13 +243,15 @@ def create_spatial_split(
         (calibration_ids, validation_ids, metadata)
     """
     # Get unique locations
-    locations = df[location_column].unique().tolist()
+    station_ids = df[location_column]
+    locations = station_ids.unique().tolist()
     n_locations = len(locations)
-    n_validation_locs = max(1, int(n_locations * split_ratio))
+    if station_ids.isna().any() or n_locations < 2:
+        raise ValueError("Spatial split requires at least two distinct, non-missing locations")
+    n_validation_locs = min(max(1, int(n_locations * split_ratio)), n_locations - 1)
     
     # Randomly select validation locations
-    random.seed(seed)
-    validation_locations = random.sample(locations, n_validation_locs)
+    validation_locations = random.Random(seed).sample(locations, n_validation_locs)
     calibration_locations = [loc for loc in locations if loc not in validation_locations]
     
     # Get row indices for each split

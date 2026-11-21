@@ -2,7 +2,7 @@
 """
 Verify Frozen Definition Integrity
 
-Checks that frozen KPI definitions and rubrics have not been modified
+Checks that frozen KPI, rubric, and held-out split definitions have not been modified
 by comparing current SHA-256 hashes against stored expected hashes.
 
 Exit codes:
@@ -47,25 +47,14 @@ def main():
     repo_root = Path(__file__).parent.parent
     docs_dir = repo_root / "docs" / "00_requirements"
     frozen_hashes_path = docs_dir / "FROZEN_HASHES.json"
-    kpi_defs_path = docs_dir / "kpi_definitions.md"
-    rubrics_path = docs_dir / "rubrics.md"
-    
-    # Check files exist
-    if not frozen_hashes_path.exists():
-        print(f"\n[ERROR] {frozen_hashes_path} not found")
-        print("=" * 60)
-        return 2
-    
-    if not kpi_defs_path.exists():
-        print(f"\n[ERROR] {kpi_defs_path} not found")
-        print("=" * 60)
-        return 2
-    
-    if not rubrics_path.exists():
-        print(f"\n[ERROR] {rubrics_path} not found")
-        print("=" * 60)
-        return 2
-    
+    required_files = ("kpi_definitions.md", "rubrics.md", "split_definition.md")
+
+    for path in (frozen_hashes_path, *(docs_dir / name for name in required_files)):
+        if not path.is_file():
+            print(f"\n[ERROR] {path} not found")
+            print("=" * 60)
+            return 2
+
     # Load frozen hashes
     try:
         with open(frozen_hashes_path, 'r', encoding='utf-8') as f:
@@ -77,43 +66,24 @@ def main():
     
     frozen_hashes = frozen_data.get('hashes', {})
     
-    # Compute current hashes
-    print("\nComputing current file hashes...")
-    current_kpi_hash = compute_sha256(kpi_defs_path)
-    current_rubrics_hash = compute_sha256(rubrics_path)
-    
-    print(f"  kpi_definitions.md:  {current_kpi_hash}")
-    print(f"  rubrics.md:          {current_rubrics_hash}")
-    
-    # Get expected hashes
-    expected_kpi_hash = frozen_hashes.get('kpi_definitions.md')
-    expected_rubrics_hash = frozen_hashes.get('rubrics.md')
-    
-    if not expected_kpi_hash or not expected_rubrics_hash:
+    if any(not frozen_hashes.get(name) for name in required_files):
         print("\n[ERROR] Missing expected hashes in FROZEN_HASHES.json")
         print("=" * 60)
         return 2
-    
-    print("\nExpected frozen hashes:")
-    print(f"  kpi_definitions.md:  {expected_kpi_hash}")
-    print(f"  rubrics.md:          {expected_rubrics_hash}")
-    
-    # Verify
+
     print("\nVerifying integrity...")
     all_match = True
-    
-    if current_kpi_hash == expected_kpi_hash:
-        print("  [PASS] kpi_definitions.md: MATCH")
-    else:
-        print("  [FAIL] kpi_definitions.md: MISMATCH")
-        all_match = False
-    
-    if current_rubrics_hash == expected_rubrics_hash:
-        print("  [PASS] rubrics.md: MATCH")
-    else:
-        print("  [FAIL] rubrics.md: MISMATCH")
-        all_match = False
-    
+    for name in required_files:
+        current_hash = compute_sha256(docs_dir / name)
+        expected_hash = frozen_hashes[name]
+        if current_hash == expected_hash:
+            print(f"  [PASS] {name}: MATCH")
+        else:
+            print(f"  [FAIL] {name}: MISMATCH")
+            print(f"    Expected: {expected_hash}")
+            print(f"    Actual:   {current_hash}")
+            all_match = False
+
     print("\n" + "=" * 60)
     if all_match:
         print("[PASS] VERIFICATION PASSED: All frozen files intact")

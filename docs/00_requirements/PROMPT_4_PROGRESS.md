@@ -1,8 +1,16 @@
 # PROMPT 4 Progress Tracker
 
-## Status: PARTIALLY COMPLETE
+## Current Status
 
-Due to token limits (128k/200k used), the main implementation is complete but the **split freezing addendum** remains to be implemented.
+The held-out split definition is recorded in [split_definition.md](split_definition.md)
+and verified by `scripts/verify_frozen.py`. The `split-frozen-v1` tag identifies
+the freeze commit. Fixture integration tests verify that NGSIM separates whole
+timestamps and PeMS holds out whole stations reproducibly.
+
+Real-data checks are **NOT RUN**. The checkout has no NGSIM or PeMS source
+observations, so the empirical cutoff and held-out station IDs are unknown.
+
+The sections below preserve the original Prompt 4 progress record.
 
 ## Completed ✅
 
