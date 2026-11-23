@@ -100,3 +100,22 @@ All four frozen hashes verified.
 .\venv\Scripts\python.exe -m src.cli.main calibration list
 .\venv\Scripts\python.exe -m pytest tests -q -rs
 ```
+
+## Follow-up against the frozen acceptance threshold
+
+A separate local search started from the documented defaults and used the same
+seed-42 synthetic reference and five-component rubric as the 20-trial study.
+The default control scored 94.30 on seed 101. Setting only the desired headway
+to 0.95 seconds scored 42.82 and produced 416 SUMO collision events at the
+one-second simulation step.
+
+Setting the headway to **1.05 seconds** scored **92.88** on the same screening
+seed. With those identical parameters, seeds 102, 103 and 104 scored **93.10,
+92.94 and 92.52**. All four runs cleared 80 and recorded zero collision events.
+All six run-local vehicle definitions and manifest seeds matched the recorded
+inputs. These four passing runs count as one non-default calibration. Prompt
+9 still requires evidence of distinct alternatives under its diversity rule.
+
+Reproduce with `python -m scripts.confirm_synthetic_fit` from the repository
+root using the project environment. The [local search evidence](../../results/calibration/synthetic_local_fit_confirmation.json)
+records the reference, each parameter set, seeds, component scores and manifests.

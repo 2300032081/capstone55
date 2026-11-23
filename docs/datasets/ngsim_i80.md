@@ -3,7 +3,8 @@
 ## Overview
 
 **Type:** Empirical (Trajectory)  
-**Status:** BLOCKED_MISSING_DATA (until procured)  
+**Calibration readiness:** Requires the official trajectories and matched SUMO assets.
+
 **Purpose:** Primary dataset for trajectory-based calibration and validation
 
 ## Description
@@ -45,10 +46,38 @@ The NGSIM I-80 dataset contains high-resolution vehicle trajectory data from a s
 
 ## Procurement Instructions
 
-1. Visit FHWA NGSIM website: https://ops.fhwa.dot.gov/trafficanalysistools/ngsim.htm
-2. Download I-80 dataset (vehicle trajectory files)
-3. Extract to: `datasets/ngsim_i80/raw/`
-4. Run processing script: `python scripts/process_ngsim.py --dataset i80`
+Download the I-80 rows from the [USDOT NGSIM portal](https://data.transportation.gov/Automobiles/Next-Generation-Simulation-NGSIM-Vehicle-Trajector/8ect-6jqj)
+and process them using the project environment.
+
+```powershell
+.\venv\Scripts\python.exe scripts/download_ngsim_i80.py
+.\venv\Scripts\python.exe -m src.cli.main data prepare --dataset ngsim_i80
+.\venv\Scripts\python.exe -m src.cli.main datasets validate --dataset ngsim_i80
+```
+
+The downloader filters on `location='i-80'`, checks the row count against
+the portal, and records the source URL and SHA-256 under the raw directory.
+NGSIM `Local_X` is lateral and `Local_Y` is longitudinal. The archived
+Capstone network is a 305 m single-edge approximation. The [FHWA study
+description](https://www.fhwa.dot.gov/publications/research/operations/06137/)
+documents a roughly 500 m site with the Powell Street ramp.
+
+## Verified local intake
+
+The official I-80 extract contains **4,566,387** trajectory observations
+at a measured cadence of **10 Hz**. The frozen chronological split
+assigns **3,424,685** rows to calibration and **1,141,702** rows to held-out
+validation. The last calibration timestamp precedes the first held-out
+timestamp by 100 ms. The audit found repeated vehicle/frame identifiers in
+the export and found zero duplicate vehicle/absolute-timestamp pairs.
+
+The verified intake supports a schematic SUMO pilot. Dataset readiness is
+`READY_FOR_SMOKE_TEST`; the model's best pilot fit was below the frozen
+acceptance cutoff. See the [measured pilot results](../calibration/ngsim_i80_pilot.md).
+
+- [Intake audit](../../results/ngsim_i80/intake_report.json)
+- [Local source record](../../datasets/ngsim_i80/raw/ngsim_i80_source.json)
+- [Preprocessing provenance](../../datasets/ngsim_i80/processed/provenance.json)
 
 ## Role in Project
 

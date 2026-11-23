@@ -1,43 +1,43 @@
 Requirement_ID,Requirement_Short_Name,Status,Last_Updated,Notes
-O1,Week 1-2 Dataset & Setup,IN_PROGRESS,2026-10-25,Phase 0 complete; Prompt 1 (repository foundation) complete
-O2,Week 3-4 Calibration,NOT_STARTED,2026-10-25,
-O3,Week 5-6 AV Experiments,NOT_STARTED,2026-10-25,
-O4,Week 7-8 Sensitivity Analysis,NOT_STARTED,2026-10-25,
-O5,Week 9-12 Documentation,IN_PROGRESS,2026-10-25,Phase 0 requirements docs + Prompt 1 architecture docs complete
+O1,Week 1-2 Dataset & Setup,COMPLETE,2026-11-22,"I-80 source archive, split and SUMO assets prepared"
+O2,Week 3-4 Calibration,COMPLETE,2026-11-22,I-80 calibration and distinct alternatives evaluated
+O3,Week 5-6 AV Experiments,COMPLETE,2026-11-22,Both AV approaches and the paired penetration matrix executed
+O4,Week 7-8 Sensitivity Analysis,COMPLETE,2026-11-22,Sensitivity and independent results reported with empirical failures
+O5,Week 9-12 Documentation,IN_PROGRESS,2026-11-22,Final acceptance report available; release gate failed and independent sign-off pending
 NT1,Git Version Control,PARTIAL,2026-10-25,Git initialized; first commit and tag pending
-NT2,Reproducibility,PARTIAL,2026-10-25,Manifest system created; awaiting implementation in simulations
+NT2,Reproducibility,PARTIAL,2026-11-22,Isolated candidate tested; committed clean-room setup failed
 NT3,Directory Separation,COMPLETE,2026-10-25,Full directory structure created (30 dirs)
-NT4,Parameter Justification,NOT_STARTED,2026-10-25,Framework ready; awaiting calibration implementation
-NT5,Held-out Validation,NOT_STARTED,2026-10-25,
-KPI1,Calibration Fit Quality,FROZEN,2026-10-25,KPI definitions frozen with SHA-256 hash
-KPI2,Conclusion Stability,FROZEN,2026-10-25,Rubric frozen with SHA-256 hash
-KPI3,Independent Data Agreement,FROZEN,2026-10-25,KPI definitions frozen with SHA-256 hash
-KPI4,Safe-Recovery Rate,FROZEN,2026-10-25,KPI definitions frozen with SHA-256 hash
-KPI5,Safety Violations,FROZEN,2026-10-25,KPI definitions frozen with SHA-256 hash
-D1,Dataset Procurement Doc,PARTIAL,2026-10-25,Registry schema and ADR-002 created; awaiting dataset preparation
-D2,Calibration Framework,PARTIAL,2026-10-25,ADR-005 created; implementation deferred to Phase 3
-D3,Two AV Approaches,NOT_STARTED,2026-10-25,
-D4,Experiment Matrix,PARTIAL,2026-10-25,Framework documented in architecture overview
-D5,Sensitivity Analysis Report,NOT_STARTED,2026-10-25,AC-1 through AC-4 all PROPOSED (approved)
-D6,Validation Results,NOT_STARTED,2026-10-25,
-D7,Final Report,NOT_STARTED,2026-10-25,
-GATE1,Dataset & Baseline,NOT_STARTED,2026-10-25,
-GATE2,Calibration Operational,NOT_STARTED,2026-10-25,
-GATE3,AV Modeling Complete,NOT_STARTED,2026-10-25,
-GATE4,Full Analysis Complete,NOT_STARTED,2026-10-25,
-AV_LEVEL_0,0% AV Baseline,NOT_STARTED,2026-10-25,
-AV_LEVEL_25,25% AV Penetration,NOT_STARTED,2026-10-25,
-AV_LEVEL_50,50% AV Penetration,NOT_STARTED,2026-10-25,
-AV_LEVEL_75,75% AV Penetration,NOT_STARTED,2026-10-25,
-AV_LEVEL_100,100% AV Penetration,NOT_STARTED,2026-10-25,
-AV_APPROACH_A,AV Approach A,NOT_STARTED,2026-10-25,
-AV_APPROACH_B,AV Approach B,NOT_STARTED,2026-10-25,
-AV_TRADEOFF_DOC,Approach Trade-off Doc,NOT_STARTED,2026-10-25,
-INDEPENDENT_ORACLE,Independent Oracle,NOT_STARTED,2026-10-25,
-HOLDOUT_SPLIT,Held-out Data Split,NOT_STARTED,2026-10-25,
-DATASET_NGSIM,NGSIM I-80 Dataset,NOT_STARTED,2026-10-25,
+NT4,Parameter Justification,COMPLETE,2026-11-22,Archived calibration fit and alternative-selection rules
+NT5,Held-out Validation,COMPLETE,2026-11-22,Frozen split enforced and leakage tests passed; I-80 agreement failed
+KPI1,Calibration Fit Quality,FROZEN,2026-11-22,I-80 PASS; 84.88 out of 100
+KPI2,Conclusion Stability,FROZEN,2026-11-22,I-80 FAIL; CACC 70.33 and TraCI ACC 68.62 out of 100
+KPI3,Independent Data Agreement,FROZEN,2026-11-22,I-80 FAIL; gain of zero percentage points
+KPI4,Safe-Recovery Rate,FROZEN,2026-11-22,I-80 PASS; gain of 77.78 percentage points
+KPI5,Safety Violations,FROZEN,2026-11-22,I-80 FAIL; at least five simulated violations
+D1,Dataset Procurement Doc,COMPLETE,2026-11-22,docs/data_provenance.md
+D2,Calibration Framework,COMPLETE,2026-11-22,reports/tables/i80_calibrations.md
+D3,Two AV Approaches,COMPLETE,2026-11-22,docs/av/tradeoff_A_vs_B.md
+D4,Experiment Matrix,COMPLETE,2026-11-22,results/ngsim_i80/av_stability/report.json
+D5,Sensitivity Analysis Report,COMPLETE,2026-11-22,reports/ngsim_i80/acceptance_report.md; AC3 failed
+D6,Validation Results,COMPLETE,2026-11-22,Held-out results available; I-80 agreement failed and review sign-off is pending
+D7,Final Report,COMPLETE,2026-11-22,reports/final_report.md and docs/reproducibility.md
+GATE1,Dataset & Baseline,COMPLETE,2026-11-22,I-80 source and SUMO baseline available
+GATE2,Calibration Operational,COMPLETE,2026-11-22,I-80 calibration and alternative confirmations available
+GATE3,AV Modeling Complete,COMPLETE,2026-11-22,CACC and TraCI ACC tested in SUMO on I-80 demand
+GATE4,Full Analysis Complete,PARTIAL,2026-11-22,"Analysis executed; empirical KPI2, KPI3 and KPI5 failed"
+AV_LEVEL_0,0% AV Baseline,COMPLETE,2026-11-22,Executed in the I-80 paired matrix
+AV_LEVEL_25,25% AV Penetration,COMPLETE,2026-11-22,Executed in the I-80 paired matrix
+AV_LEVEL_50,50% AV Penetration,COMPLETE,2026-11-22,Executed in the I-80 paired matrix
+AV_LEVEL_75,75% AV Penetration,COMPLETE,2026-11-22,Executed in the I-80 paired matrix
+AV_LEVEL_100,100% AV Penetration,COMPLETE,2026-11-22,Executed in the I-80 paired matrix
+AV_APPROACH_A,AV Approach A,COMPLETE,2026-11-22,Native SUMO CACC
+AV_APPROACH_B,AV Approach B,COMPLETE,2026-11-22,TraCI ACC
+AV_TRADEOFF_DOC,Approach Trade-off Doc,COMPLETE,2026-11-22,docs/av/tradeoff_A_vs_B.md
+INDEPENDENT_ORACLE,Independent Oracle,COMPLETE,2026-11-22,I-80 held-out observed intervals; agreement failed
+HOLDOUT_SPLIT,Held-out Data Split,COMPLETE,2026-11-22,Frozen chronological partition and logged reads
+DATASET_NGSIM,NGSIM I-80 Dataset,COMPLETE,2026-11-22,I-80 data and provenance documented
 DATASET_TAPAS,TAPASCologne (optional),NOT_STARTED,2026-10-25,
-DATASET_SUMO_EXAMPLE,SUMO Example Network,NOT_STARTED,2026-10-25,
-CLI_INTERFACE,Command-line Interface,PARTIAL,2026-10-25,CLI skeleton created; all commands stubbed
-GUI_OPTIONAL,GUI (optional),NOT_STARTED,2026-10-25,
-MIN_3_CALIBRATIONS,Minimum 3 Calibrations,NOT_STARTED,2026-10-25,
+DATASET_SUMO_EXAMPLE,SUMO Example Network,COMPLETE,2026-11-22,Synthetic test assets and reports available
+CLI_INTERFACE,Command-line Interface,PARTIAL,2026-11-22,Core commands exercised; deprecated names and stubs listed in FINAL_ACCEPTANCE.md
+GUI_OPTIONAL,GUI (optional),COMPLETE,2026-11-22,SUMO-GUI and inspector available; Prompt 16 comparison recording pending
+MIN_3_CALIBRATIONS,Minimum 3 Calibrations,COMPLETE,2026-11-22,I-80 reference and four confirmed alternatives

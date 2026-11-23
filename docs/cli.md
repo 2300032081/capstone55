@@ -14,20 +14,20 @@ python -m src.cli.main [command] [subcommand] [options]
 
 | Command Group | Subcommand | Status | Implementation Phase | Description |
 |---------------|------------|--------|---------------------|-------------|
-| `datasets` | `list` | NOT IMPLEMENTED | Phase 2 | List registered datasets and their status |
+| `datasets` | `list` | IMPLEMENTED | Phase 2 | List registered datasets and their status |
 | `datasets` | `register` | NOT IMPLEMENTED | Phase 2 | Register a new dataset in the registry |
-| `datasets` | `validate` | NOT IMPLEMENTED | Phase 2 | Validate dataset structure and contents |
-| `datasets` | `prepare` | NOT IMPLEMENTED | Phase 2 | Prepare dataset for SUMO (conversion, network build) |
-| `simulation` | `run` | NOT IMPLEMENTED | Phase 3 | Execute a single SUMO simulation |
+| `datasets` | `validate` | IMPLEMENTED | Phase 2 | Validate dataset structure and contents |
+| `data` | `prepare` | IMPLEMENTED | Phase 2 | Prepare dataset inputs |
+| `simulation` | `run` | IMPLEMENTED | Phase 3 | Execute a single SUMO simulation |
 | `simulation` | `batch` | NOT IMPLEMENTED | Phase 4 | Execute multiple simulations in batch |
-| `calibration` | `run` | NOT IMPLEMENTED | Phase 3 | Run calibration procedure (O1, O2) |
-| `calibration` | `status` | NOT IMPLEMENTED | Phase 3 | Show calibration progress and results |
+| `calibration` | `run` | IMPLEMENTED | Phase 3 | Execute a calibration run |
+| `calibration` | `list`, `show` | IMPLEMENTED | Phase 3 | Read calibration results |
 | `experiments` | `generate` | NOT IMPLEMENTED | Phase 4 | Generate experiment configuration matrix |
-| `experiments` | `run` | NOT IMPLEMENTED | Phase 4 | Execute experiment matrix |
-| `evaluation` | `compute-kpis` | NOT IMPLEMENTED | Phase 5 | Compute KPIs from simulation outputs |
-| `evaluation` | `report` | NOT IMPLEMENTED | Phase 5 | Generate evaluation report |
+| `experiments` | `run` | IMPLEMENTED | Phase 4 | Execute the synthetic experiment matrix |
+| `evaluation` | `acceptance` | IMPLEMENTED | Prompt 15 | Evaluate recorded evidence and write acceptance reports |
 | `pipeline` | `full` | NOT IMPLEMENTED | Phase 5 | Run end-to-end pipeline for a scenario |
-| `pipeline` | `status` | NOT IMPLEMENTED | Phase 5 | Show pipeline execution status |
+| `pipeline` | `run` | IMPLEMENTED | Prompt 14 | Execute or resume a dataset pipeline |
+| `pipeline` | `status` | IMPLEMENTED | Prompt 14 | Read the saved stage checkpoint |
 
 ## Command Group Details
 
@@ -38,7 +38,7 @@ Manage dataset registration, validation, and preparation for SUMO.
 - **list**: Display all registered datasets with status (REGISTERED, PREPARED, VALIDATED)
 - **register**: Add a new dataset to `configs/datasets/registry.yaml`
 - **validate**: Check dataset integrity (file existence, format, required columns)
-- **prepare**: Convert raw data to SUMO format, build network, generate demand
+- **data prepare**: Prepare the configured dataset's inputs
 
 ### simulation
 
@@ -52,7 +52,7 @@ Execute SUMO simulations with TraCI control.
 Run calibration procedures O1 (network/demand) and O2 (AV behavior).
 
 - **run**: Execute calibration with Optuna, record best parameters
-- **status**: Display calibration progress, objective values, trial history
+- **list**, **show**: Display saved calibration progress, objective values and trial history
 
 ### experiments
 
@@ -65,8 +65,7 @@ Generate and execute experimental design (AV levels × datasets).
 
 Compute KPIs and generate reports from simulation outputs.
 
-- **compute-kpis**: Parse SUMO outputs, compute 5 KPIs, apply rubrics
-- **report**: Generate markdown/HTML report with pass/fail status
+- **acceptance**: Compute the available KPIs and write the Markdown and JSON acceptance reports
 
 ### pipeline
 
@@ -94,3 +93,16 @@ End-to-end execution and monitoring.
 - All simulation and calibration commands write RunManifest to results/manifests/
 - All commands use structured logging to logs/robo28.log
 - Configuration hashes are computed and stored with every run for reproducibility
+
+## Prompt 15 acceptance
+
+```powershell
+.\venv\Scripts\python.exe -m src.cli.main evaluation acceptance --dataset ngsim_i80
+```
+
+The command checks the frozen definitions, executes the leakage and
+negative tests, then writes Markdown, JSON, and evidence files to
+`reports/<dataset>/`. Exit code 2 means an acceptance finding failed,
+was blocked, or was never run. `sumo_example` is a synthetic harness
+check. The separate US‑101 transfer study is included as supporting
+evidence in the I‑80 report.

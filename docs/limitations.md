@@ -1,0 +1,7 @@
+# Limitations
+
+- The I-80 validation covers two windows on one corridor. Observational gaps leave several intervals unavailable. The remaining measurements establish that the original profile missed the frozen agreement target. Available unused archive coverage is shorter than the validation protocol requires. [Original holdout evaluation](calibration/ngsim_i80_heldout_validation.md) · [Independent coverage audit](calibration/ngsim_i80_transfer_revision.md#independent-validation-coverage-check)
+- The network is schematic. Observed initial lane serves as the proxy for HOV eligibility, and boundary conditions influence arrival and merge behavior. Calibration attempts kept the raw trajectory export intact. [Boundary-fit methods](calibration/ngsim_i80_boundary_fit.md)
+- The stability study uses paired simulation runs and approximates uncertainty with a small seed ensemble. The AV and safety findings apply to the tested controllers and modeled conditions. The original safety audit supplies a lower bound on violations. [Stability, fault recovery and safety evidence](av/ngsim_i80_stability_recovery.md)
+- The US-101 transfer covers one episode and bounded segment. The objective ablation uses the synthetic example. [Transfer scope](datasets/ngsim_us101.md) · [Ablation scope](av/prompt_12_verification.md)
+- The independent review form awaits sign-off. [Review packet and residual risks](../reports/review_packet/README.md)

@@ -107,6 +107,8 @@ All commands should show version **1.27.1**.
 cd D:\ROBO-28-v2
 ```
 
+For a clean-room check, clone the repository into a temporary directory and run the remaining commands there. Use Python 3.11 for the pinned Windows requirements. PyArrow is required for NGSIM Parquet files.
+
 ### Create virtual environment
 
 ```powershell
@@ -148,7 +150,7 @@ This installs:
 - pytest-cov 7.1.0
 - plus dependencies
 
-**Note:** `traci` and `sumolib` come with SUMO and are **not** pip-installable. They are available when SUMO_HOME is set correctly.
+Use the `traci` and `sumolib` modules bundled with the SUMO installation. The project locates them through `SUMO_HOME`.
 
 ## Step 5: Verify Environment
 
@@ -348,6 +350,17 @@ This setup was verified with:
 - **seaborn:** 0.13.2
 - **optuna:** 5.0.0
 - **pytest:** 9.1.1
+
+## Clean-room pipeline verification
+
+Run the synthetic verification pipeline from the repository root after the environment check. On a fresh setup it generates the sensitivity report before calibration. A resume validates the saved artifact hashes and reuses eligible outputs.
+
+```powershell
+python -m src.cli.main pipeline run --dataset sumo_example --config configs/experiments/pipeline_sumo_example.yaml
+python -m src.cli.main pipeline run --dataset sumo_example --config configs/experiments/pipeline_sumo_example.yaml --resume
+```
+
+For empirical verification, supply the original dataset files described in the provenance guide. Archived acceptance additionally needs the preserved split manifest, calibration closure, trajectory and telemetry evidence. [Data provenance](../data_provenance.md) · [Final acceptance](../../reports/FINAL_ACCEPTANCE.md)
 
 ## Next Steps
 
