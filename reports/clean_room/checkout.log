@@ -1,0 +1,109 @@
+Committed revision
+6eb41fe3e40eb424be12d4b14e4c76fd04d3118f
+src/evaluation/__init__.py
+src/evaluation/baseline_variability.py
+src/evaluation/metrics.py
+src/evaluation/oracle.py
+src/evaluation/oracle_fixture.py
+Working-tree changes
+ M configs/datasets/ngsim_i80.yaml
+ M datasets/sumo_example/sumo/gui-settings.xml
+ M docs/00_requirements/PROMPT_8_VERIFICATION.md
+ M docs/00_requirements/status_register.csv
+ M docs/cli.md
+ M docs/datasets/ngsim_i80.md
+ M requirements.txt
+ M src/calibration/engine.py
+ M src/calibration/sensitivity_check.py
+ M src/cli/main.py
+ M src/data/ngsim.py
+ M src/data/readiness.py
+ M src/simulation/dataset_runner.py
+ M src/simulation/runner.py
+ M tests/integration/test_baseline_simulation.py
+ M tests/integration/test_sumo_assets.py
+ M tests/unit/test_cli.py
+ M tests/unit/test_dataset_readiness.py
+ M tests/unit/test_validate_assets.py
+?? configs/av_scenarios/
+?? configs/calibration/ablation.yaml
+?? configs/calibration/alternatives.yaml
+?? configs/experiments/
+?? datasets/ngsim_i80/sumo/
+?? docs/av/
+?? docs/calibration/ngsim_i80_boundary_fit.md
+?? docs/calibration/ngsim_i80_heldout_validation.md
+?? docs/calibration/ngsim_i80_pilot.md
+?? docs/calibration/ngsim_i80_transfer_revision.md
+?? docs/calibration/prompt_9_verification.md
+?? docs/data_provenance.md
+?? docs/datasets/ngsim_us101.md
+?? docs/deliverables_map.md
+?? docs/demo.md
+?? docs/inspector.md
+?? docs/interfaces.md
+?? docs/limitations.md
+?? docs/methods.md
+?? docs/reproducibility.md
+?? reports/contribution_log.md
+?? reports/figures/
+?? reports/final_report.md
+?? reports/final_report.tex
+?? reports/ngsim_i80/
+?? reports/number_trace.tsv
+?? reports/poster_outline.md
+?? reports/review_packet/
+?? reports/sumo_example/
+?? reports/tables/
+?? run_experiment.py
+?? scripts/build_evidence_manifest.py
+?? scripts/check_report_numbers.py
+?? scripts/confirm_synthetic_fit.py
+?? scripts/download_ngsim_i80.py
+?? scripts/make_figures.py
+?? scripts/make_report.py
+?? scripts/make_tables.py
+?? scripts/research_evidence.py
+?? src/calibration/alternative_engine.py
+?? src/calibration/alternatives.py
+?? src/calibration/analysis.py
+?? src/calibration/ngsim_boundary.py
+?? src/calibration/ngsim_pilot.py
+?? src/evaluation/ablation.py
+?? src/evaluation/acceptance.py
+?? src/evaluation/av_benefit.py
+?? src/evaluation/explorer.py
+?? src/evaluation/flip_detector.py
+?? src/evaluation/kpis.py
+?? src/evaluation/ngsim_av_stability.py
+?? src/evaluation/ngsim_braking_revision.py
+?? src/evaluation/ngsim_i80_alternatives.py
+?? src/evaluation/ngsim_recovery.py
+?? src/evaluation/ngsim_safety.py
+?? src/evaluation/ngsim_transfer.py
+?? src/evaluation/ngsim_us101.py
+?? src/evaluation/ngsim_validation.py
+?? src/evaluation/validation.py
+?? src/experiments/matrix.py
+?? src/experiments/pipeline.py
+?? src/experiments/pipeline_stages.py
+?? src/simulation/av/
+?? src/visualization/inspector.py
+?? src/visualization/inspector_panel.py
+?? tests/integration/test_av_smoke.py
+?? tests/integration/test_experiment_pipeline.py
+?? tests/integration/test_lead_vehicle_inspector.py
+?? tests/negative/test_acceptance_negatives.py
+?? tests/negative/test_leakage.py
+?? tests/unit/calibration/test_alternative_engine.py
+?? tests/unit/calibration/test_alternatives.py
+?? tests/unit/test_acceptance_kpis.py
+?? tests/unit/test_av_models.py
+?? tests/unit/test_conclusion_flip.py
+?? tests/unit/test_experiment_matrix.py
+?? tests/unit/test_inspector_selection.py
+?? tests/unit/test_ngsim_boundary.py
+?? tests/unit/test_ngsim_pilot.py
+?? tests/unit/test_ngsim_transfer.py
+?? tests/unit/test_ngsim_validation.py
+?? tests/unit/test_pipeline_checkpoint.py

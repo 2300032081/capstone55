@@ -1,0 +1,20 @@
+{
+  "dataset": "ngsim_i80",
+  "title": "Conclusion stability",
+  "status": "FAIL",
+  "value": {
+    "a": 70.32979022940093,
+    "b": 68.62449397721912
+  },
+  "detail": "Full stability rubric out of 100 for each evaluated AV approach.",
+  "evidence": [
+    "results\\ngsim_i80\\av_stability\\report.json",
+    "results\\ngsim_i80\\av_stability\\empirical_baseline.json",
+    "results\\ngsim_i80\\av_stability\\protocol.json"
+  ],
+  "source_hashes": {
+    "results\\ngsim_i80\\av_stability\\report.json": "16f79af6f4bc7004491d70db80477b654a2c7bc11b12fe7d5ff39784638dabee",
+    "results\\ngsim_i80\\av_stability\\empirical_baseline.json": "d6dacf3c096c2e30e8b9683da0a2ea769a1c849dfec27d0ec44cdd9e3b97170b",
+    "results\\ngsim_i80\\av_stability\\protocol.json": "f694dbea5c058507ed6cb711b3f4634919e5ff801d7d418c89e7716ff27f7c71"
+  }
+}

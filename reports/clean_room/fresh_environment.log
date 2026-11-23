@@ -1,0 +1,42 @@
+C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe scripts/verify_environment.py
+======================================================================
+ROBO-28 Environment Verification
+======================================================================
+
+Checking Python version...
+Checking SUMO tools...
+Checking SUMO Python libraries...
+Checking Python packages...
+
+======================================================================
+ENVIRONMENT CHECK RESULTS
+======================================================================
+
+Component            Status     Version         Message
+----------------------------------------------------------------------
+python               PASS       3.11.9          Python 3.11.9 meets require...
+sumo                 PASS       1.27.1          sumo 1.27.1 available
+sumo-gui             PASS       1.27.1          sumo-gui 1.27.1 available
+netconvert           PASS       1.27.1          netconvert 1.27.1 available
+netgenerate          PASS       1.27.1          netgenerate 1.27.1 available
+traci                WARN       UNKNOWN         traci importable but versio...
+sumolib              PASS       1.27.1          sumolib 1.27.1 importable
+pandas               PASS       3.1.0           pandas 3.1.0 importable
+numpy                PASS       2.4.6           numpy 2.4.6 importable
+scipy                PASS       1.17.1          scipy 1.17.1 importable
+matplotlib           PASS       3.11.2          matplotlib 3.11.2 importable
+seaborn              PASS       0.13.2          seaborn 0.13.2 importable
+optuna               PASS       5.0.0           optuna 5.0.0 importable
+pytest               PASS       9.1.1           pytest 9.1.1 importable
+pyyaml               PASS       6.0.3           pyyaml 6.0.3 importable
+pydantic             PASS       2.14.1          pydantic 2.14.1 importable
+
+======================================================================
+SUMMARY
+======================================================================
+  PASS: 15
+  WARN: 1
+
+[PASS] All environment checks passed (with warnings)
+Environment report saved to: C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\results\env_report.json
+

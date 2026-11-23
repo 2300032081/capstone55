@@ -1,0 +1,258 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.1.1, pluggy-1.7.0
+rootdir: C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0
+collected 305 items
+
+tests\integration\test_av_smoke.py ..                                    [  0%]
+tests\integration\test_baseline_simulation.py ..........                 [  3%]
+tests\integration\test_calibration\test_oracle_vs_sumo.py ....           [  5%]
+tests\integration\test_data_split.py ..                                  [  5%]
+tests\integration\test_experiment_pipeline.py FFF                        [  6%]
+tests\integration\test_lead_vehicle_inspector.py ..                      [  7%]
+tests\integration\test_sumo_assets.py ..................                 [ 13%]
+tests\integration\test_sumo_minimal.py .......                           [ 15%]
+tests\negative\test_acceptance_negatives.py .....                        [ 17%]
+tests\negative\test_leakage.py ...                                       [ 18%]
+tests\unit\calibration\test_alternative_engine.py ......                 [ 20%]
+tests\unit\calibration\test_alternatives.py ...........                  [ 23%]
+tests\unit\calibration\test_engine.py ..............                     [ 28%]
+tests\unit\test_acceptance_kpis.py ...                                   [ 29%]
+tests\unit\test_av_models.py ............................                [ 38%]
+tests\unit\test_calibration\test_calibration_evidence.py ....            [ 40%]
+tests\unit\test_calibration\test_mapping.py ............                 [ 43%]
+tests\unit\test_calibration\test_objectives.py ......................... [ 52%]
+......                                                                   [ 54%]
+tests\unit\test_calibration\test_oracle.py ...................           [ 60%]
+tests\unit\test_cli.py FF.....                                           [ 62%]
+tests\unit\test_conclusion_flip.py .........                             [ 65%]
+tests\unit\test_config.py ............                                   [ 69%]
+tests\unit\test_dataset_readiness.py ......                              [ 71%]
+tests\unit\test_dataset_registry.py .......                              [ 73%]
+tests\unit\test_dataset_schema.py ..........                             [ 77%]
+tests\unit\test_dataset_status.py .....                                  [ 78%]
+tests\unit\test_errors.py .........                                      [ 81%]
+tests\unit\test_experiment_matrix.py ....                                [ 82%]
+tests\unit\test_inspector_selection.py ..                                [ 83%]
+tests\unit\test_manifest.py ...                                          [ 84%]
+tests\unit\test_metrics.py ...........                                   [ 88%]
+tests\unit\test_ngsim_boundary.py ..                                     [ 88%]
+tests\unit\test_ngsim_pilot.py ..                                        [ 89%]
+tests\unit\test_ngsim_transfer.py ..                                     [ 90%]
+tests\unit\test_ngsim_validation.py .....                                [ 91%]
+tests\unit\test_pipeline_checkpoint.py ...                               [ 92%]
+tests\unit\test_validate_assets.py ...................                   [ 99%]
+tests\unit\test_verify_frozen.py ...                                     [100%]
+
+================================== FAILURES ===================================
+________________________ test_synthetic_fast_pipeline _________________________
+tests\integration\test_experiment_pipeline.py:27: in test_synthetic_fast_pipeline
+    assert state["status"] == "COMPLETE"
+E   AssertionError: assert 'FAILED' == 'COMPLETE'
+E     
+E     - COMPLETE
+E     + FAILED
+---------------------------- Captured stdout call -----------------------------
+============================================================
+
+ROBO-28 Frozen Definition Verifier
+
+============================================================
+
+
+
+Verifying integrity...
+
+  [PASS] kpi_definitions.md: MATCH
+
+  [PASS] rubrics.md: MATCH
+
+  [PASS] split_definition.md: MATCH
+
+  [PASS] baseline_variability.json: MATCH
+
+  [PASS] ../calibration/alternative_rules.md: MATCH
+
+
+
+============================================================
+
+[PASS] VERIFICATION PASSED: All frozen files intact
+
+============================================================
+
+sumo_example: ['validate', 'prepare', 'validate_assets', 'baseline', 'sensitivity', 'calibration', 'alternatives', 'av_matrix', 'evaluation', 'report']
+Estimated seconds including retries: 312. Estimated storage: 1362 MB.
+Running simulation: sumo_example_baseline_seed1_20261122_123010_865838
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 1
+  Duration: 320s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed1_20261122_123010_865838
+
+[OK] Output validation passed
+  Trips completed: 131
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed1_20261122_123010_865838
+  Duration: 0.8s
+  Manifest: results\sumo_example\sumo_example_baseline_seed1_20261122_123010_865838\manifest.json
+_____________________ test_real_recovery_hooks[kill_sumo] _____________________
+tests\integration\test_experiment_pipeline.py:41: in test_real_recovery_hooks
+    assert event["pid"] > 0 and state["status"] == "COMPLETE"
+E   AssertionError: assert (24180 > 0 and 'FAILED' == 'COMPLETE'
+E     
+E     - COMPLETE
+E     + FAILED)
+---------------------------- Captured stdout call -----------------------------
+============================================================
+
+ROBO-28 Frozen Definition Verifier
+
+============================================================
+
+
+
+Verifying integrity...
+
+  [PASS] kpi_definitions.md: MATCH
+
+  [PASS] rubrics.md: MATCH
+
+  [PASS] split_definition.md: MATCH
+
+  [PASS] baseline_variability.json: MATCH
+
+  [PASS] ../calibration/alternative_rules.md: MATCH
+
+
+
+============================================================
+
+[PASS] VERIFICATION PASSED: All frozen files intact
+
+============================================================
+
+sumo_example: ['validate', 'prepare', 'baseline', 'sensitivity', 'calibration', 'report']
+Estimated seconds including retries: 96. Estimated storage: 480 MB.
+Running simulation: sumo_example_baseline_seed1_20261122_123013_078548
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 1
+  Duration: 320s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed1_20261122_123013_078548
+
+Running simulation: sumo_example_baseline_seed1_20261122_123015_146709
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 1
+  Duration: 320s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed1_20261122_123015_146709
+
+[OK] Output validation passed
+  Trips completed: 131
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed1_20261122_123015_146709
+  Duration: 0.9s
+  Manifest: results\sumo_example\sumo_example_baseline_seed1_20261122_123015_146709\manifest.json
+__________________ test_real_recovery_hooks[non_convergence] __________________
+tests\integration\test_experiment_pipeline.py:39: in test_real_recovery_hooks
+    event = json.loads((tmp_path / f"{fault}.json").read_bytes())
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\Programs\Python\Python311\Lib\pathlib.py:1050: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+..\..\Programs\Python\Python311\Lib\pathlib.py:1044: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\indra\\AppData\\Local\\Temp\\pytest-of-indra\\pytest-106\\test_real_recovery_hooks_non_c0\\non_convergence.json'
+---------------------------- Captured stdout call -----------------------------
+============================================================
+
+ROBO-28 Frozen Definition Verifier
+
+============================================================
+
+
+
+Verifying integrity...
+
+  [PASS] kpi_definitions.md: MATCH
+
+  [PASS] rubrics.md: MATCH
+
+  [PASS] split_definition.md: MATCH
+
+  [PASS] baseline_variability.json: MATCH
+
+  [PASS] ../calibration/alternative_rules.md: MATCH
+
+
+
+============================================================
+
+[PASS] VERIFICATION PASSED: All frozen files intact
+
+============================================================
+
+sumo_example: ['validate', 'prepare', 'baseline', 'sensitivity', 'calibration', 'report']
+Estimated seconds including retries: 96. Estimated storage: 480 MB.
+Running simulation: sumo_example_baseline_seed1_20261122_123017_021979
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 1
+  Duration: 320s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed1_20261122_123017_021979
+
+[OK] Output validation passed
+  Trips completed: 131
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed1_20261122_123017_021979
+  Duration: 0.9s
+  Manifest: results\sumo_example\sumo_example_baseline_seed1_20261122_123017_021979\manifest.json
+_________________ TestCLIStubs.test_datasets_list_implemented _________________
+tests\unit\test_cli.py:12: in test_datasets_list_implemented
+    result = subprocess.run(
+..\..\Programs\Python\Python311\Lib\subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\Programs\Python\Python311\Lib\subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+..\..\Programs\Python\Python311\Lib\subprocess.py:1538: in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+E   FileNotFoundError: [WinError 2] The system cannot find the file specified
+________________ TestCLIStubs.test_datasets_info_requires_arg _________________
+tests\unit\test_cli.py:25: in test_datasets_info_requires_arg
+    result = subprocess.run(
+..\..\Programs\Python\Python311\Lib\subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\Programs\Python\Python311\Lib\subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+..\..\Programs\Python\Python311\Lib\subprocess.py:1538: in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+E   FileNotFoundError: [WinError 2] The system cannot find the file specified
+============================== warnings summary ===============================
+tests\integration\test_calibration\test_oracle_vs_sumo.py:20
+  C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\tests\integration\test_calibration\test_oracle_vs_sumo.py:20: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+tests\integration\test_calibration\test_oracle_vs_sumo.py:21
+  C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\tests\integration\test_calibration\test_oracle_vs_sumo.py:21: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.slow
+
+tests\integration\test_calibration\test_oracle_vs_sumo.py:115
+  C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\tests\integration\test_calibration\test_oracle_vs_sumo.py:115: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+tests\unit\test_calibration\test_mapping.py:338
+  C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\tests\unit\test_calibration\test_mapping.py:338: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.integration
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+-- generated xml file: D:\ROBO-28-v2\reports\clean_room\candidate_pytest.xml --
+============ 5 failed, 300 passed, 4 warnings in 132.09s (0:02:12) ============

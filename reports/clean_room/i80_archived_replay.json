@@ -1,0 +1,282 @@
+{
+  "dataset": "ngsim_i80",
+  "scope": "EMPIRICAL",
+  "status": "FAIL",
+  "generated_at": "2026-11-22T07:08:11.686657+00:00",
+  "counts": {
+    "PASS": 11,
+    "FAIL": 4,
+    "BLOCKED": 0,
+    "NOT RUN": 0
+  },
+  "findings": {
+    "AC1": {
+      "status": "PASS",
+      "value": 84.8820734373344,
+      "detail": "Mean training fit out of 100.",
+      "evidence": [
+        "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\report.json"
+      ]
+    },
+    "AC2": {
+      "status": "PASS",
+      "value": 4,
+      "detail": "Number of confirmed, sufficiently distinct alternatives.",
+      "evidence": [
+        "results\\ngsim_i80\\empirical_alternatives\\report.json"
+      ]
+    },
+    "AC3": {
+      "status": "FAIL",
+      "value": {
+        "status": "FAIL",
+        "baseline_percent": 0.0,
+        "target_percent": 3.0,
+        "calibrated_percent": 0.0,
+        "gain_pp": 0.0
+      },
+      "detail": "Frozen holdout agreement against baseline plus three percentage points.",
+      "evidence": [
+        "results\\ngsim_i80\\validation\\faf80600fb2f\\validation_report_reviewed.json",
+        "reports\\ngsim_i80\\leakage_audit.json"
+      ]
+    },
+    "AC4": {
+      "status": "PASS",
+      "value": null,
+      "detail": "All five scripted negative tests must pass.",
+      "evidence": [
+        "reports\\ngsim_i80\\negative_tests.log",
+        "reports\\ngsim_i80\\negative_tests.xml"
+      ]
+    },
+    "KPI1": {
+      "status": "PASS",
+      "value": 84.8820734373344,
+      "detail": "Mean training fit out of 100.",
+      "evidence": [
+        "reports\\ngsim_i80\\kpi1_evidence.json",
+        "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\report.json"
+      ]
+    },
+    "KPI2": {
+      "status": "FAIL",
+      "value": {
+        "a": 70.32979022940093,
+        "b": 68.62449397721912
+      },
+      "detail": "Full stability rubric out of 100 for each evaluated AV approach.",
+      "evidence": [
+        "reports\\ngsim_i80\\kpi2_evidence.json",
+        "results\\ngsim_i80\\av_stability\\report.json",
+        "results\\ngsim_i80\\av_stability\\empirical_baseline.json",
+        "results\\ngsim_i80\\av_stability\\protocol.json"
+      ]
+    },
+    "KPI3": {
+      "status": "FAIL",
+      "value": {
+        "status": "FAIL",
+        "baseline_percent": 0.0,
+        "target_percent": 3.0,
+        "calibrated_percent": 0.0,
+        "gain_pp": 0.0
+      },
+      "detail": "Frozen holdout agreement against baseline plus three percentage points.",
+      "evidence": [
+        "reports\\ngsim_i80\\kpi3_evidence.json",
+        "results\\ngsim_i80\\validation\\faf80600fb2f\\validation_report_reviewed.json",
+        "reports\\ngsim_i80\\leakage_audit.json"
+      ]
+    },
+    "KPI4": {
+      "status": "PASS",
+      "value": {
+        "baseline_percent": 0.0,
+        "av_percent": 77.77777777777777,
+        "gain_pp": 77.77777777777777,
+        "by_fault_and_penetration": [
+          {
+            "fault": "communication_loss",
+            "penetration": 0,
+            "outcomes": {
+              "False": 3
+            }
+          },
+          {
+            "fault": "communication_loss",
+            "penetration": 25,
+            "outcomes": {
+              "True": 2,
+              "False": 1
+            }
+          },
+          {
+            "fault": "localization_error",
+            "penetration": 0,
+            "outcomes": {
+              "False": 3
+            }
+          },
+          {
+            "fault": "localization_error",
+            "penetration": 25,
+            "outcomes": {
+              "True": 2,
+              "False": 1
+            }
+          },
+          {
+            "fault": "sensor_dropout",
+            "penetration": 0,
+            "outcomes": {
+              "False": 3
+            }
+          },
+          {
+            "fault": "sensor_dropout",
+            "penetration": 25,
+            "outcomes": {
+              "True": 3
+            }
+          }
+        ]
+      },
+      "detail": "Paired simulated fault responses on real I-80 traffic demand at 0% and 25% AV.",
+      "evidence": [
+        "reports\\ngsim_i80\\kpi4_evidence.json",
+        "results\\ngsim_i80\\recovery\\report.json",
+        "results\\ngsim_i80\\recovery\\protocol.json"
+      ]
+    },
+    "KPI5": {
+      "status": "FAIL",
+      "value": {
+        "events": 5,
+        "vehicle_km": 1284.169079803798,
+        "rate_per_1000_vehicle_km": 3.8935682836748615
+      },
+      "detail": "Junction-spanning leader pairs and mixed-autonomy cells are outside this audit. The measured event count is a lower bound, sufficient to rule out zero when positive.",
+      "evidence": [
+        "reports\\ngsim_i80\\kpi5_evidence.json",
+        "results\\ngsim_i80\\safety_audit.json"
+      ]
+    },
+    "NT1": {
+      "status": "PASS",
+      "value": null,
+      "detail": "Underdetermined calibration was flagged.",
+      "evidence": [
+        "reports\\ngsim_i80\\negative_tests.log",
+        "reports\\ngsim_i80\\negative_tests.xml"
+      ]
+    },
+    "NT2": {
+      "status": "PASS",
+      "value": null,
+      "detail": "Opposite AV effects produced an explicit warning.",
+      "evidence": [
+        "reports\\ngsim_i80\\negative_tests.log",
+        "reports\\ngsim_i80\\negative_tests.xml"
+      ]
+    },
+    "NT3": {
+      "status": "PASS",
+      "value": null,
+      "detail": "Matching flow did not mask the speed distribution failure.",
+      "evidence": [
+        "reports\\ngsim_i80\\negative_tests.log",
+        "reports\\ngsim_i80\\negative_tests.xml"
+      ]
+    },
+    "NT4": {
+      "status": "PASS",
+      "value": null,
+      "detail": "The missing interval reduced confidence and produced a warning.",
+      "evidence": [
+        "reports\\ngsim_i80\\negative_tests.log",
+        "reports\\ngsim_i80\\negative_tests.xml"
+      ]
+    },
+    "NT5": {
+      "status": "PASS",
+      "value": null,
+      "detail": "SUMO telemetry exposed unsafe headway in the disabled-dynamics fixture.",
+      "evidence": [
+        "reports\\ngsim_i80\\negative_tests.log",
+        "reports\\ngsim_i80\\negative_tests.xml"
+      ]
+    },
+    "Leakage": {
+      "status": "PASS",
+      "value": null,
+      "detail": "Instrumented readers rejected forbidden parquet access.",
+      "evidence": [
+        "reports\\ngsim_i80\\leakage.log",
+        "reports\\ngsim_i80\\leakage.xml",
+        "reports\\ngsim_i80\\leakage_audit.json"
+      ]
+    }
+  },
+  "context": {
+    "training_seeds": [
+      42,
+      43,
+      44
+    ],
+    "training_components": [
+      {
+        "speed_distribution": 74.0490289778058,
+        "flow_accuracy": 88.25193198554166,
+        "headway_distribution": 81.59111204642731,
+        "lane_change_frequency": 92.96636085626912,
+        "temporal_correlation": 100.0
+      },
+      {
+        "speed_distribution": 72.29938703415901,
+        "flow_accuracy": 89.19793889904746,
+        "headway_distribution": 81.87392591442794,
+        "lane_change_frequency": 99.54128440366972,
+        "temporal_correlation": 99.99999999999999
+      },
+      {
+        "speed_distribution": 73.7078216354151,
+        "flow_accuracy": 89.0941892265469,
+        "headway_distribution": 81.4786962093544,
+        "lane_change_frequency": 94.18960244648318,
+        "temporal_correlation": 99.99999999999999
+      }
+    ],
+    "observation_confidence": {
+      "status": "REDUCED",
+      "warnings": [
+        "Window 2 has no interval for mean_headway_seconds.",
+        "Window 2 has no interval for lane_1_mean_speed_m_s.",
+        "Window 2 has no interval for lane_6_mean_speed_m_s."
+      ]
+    },
+    "us101_supporting_transfer": {
+      "status": "PASS",
+      "baseline_percent": 0.0,
+      "target_percent": 3.0,
+      "calibrated_percent": 100.0,
+      "gain_pp": 100.0,
+      "evidence": "results\\ngsim_us101\\cross_site\\report.json"
+    },
+    "i80_safety_scope": "Archived 0% AV trajectories; same-lane leaders only",
+    "followup_diagnostics": [
+      {
+        "title": "Calibration-only speed-limit ramp screen",
+        "evidence": "results\\ngsim_i80\\braking_revision\\report.json"
+      },
+      {
+        "title": "Calibration-only wider lane-change gap screen",
+        "evidence": "results\\ngsim_i80\\braking_revision\\merge_screen\\report.json"
+      },
+      {
+        "title": "Stability sensitivity to the matched seed subset",
+        "evidence": "results\\ngsim_i80\\av_stability\\failure_diagnostics.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+============================================================
+ROBO-28 Frozen Definition Verifier
+============================================================
+
+Verifying integrity...
+  [PASS] kpi_definitions.md: MATCH
+  [PASS] rubrics.md: MATCH
+  [PASS] split_definition.md: MATCH
+  [PASS] baseline_variability.json: MATCH
+  [PASS] ../calibration/alternative_rules.md: MATCH
+
+============================================================
+[PASS] VERIFICATION PASSED: All frozen files intact
+============================================================
+[!] [Errno 2] No such file or directory: 'results\\ngsim_i80\\validation\\faf80600fb2f\\calibrated_45\\run_20261122_012433_fcd.xml'

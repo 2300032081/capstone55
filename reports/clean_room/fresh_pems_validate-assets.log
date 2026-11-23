@@ -1,0 +1,13 @@
+C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main simulation validate-assets --dataset pems
+
+Validating SUMO assets: pems
+======================================================================
+
+  [OK] Config loaded: pems
+  [!] Network file not found: datasets\pems\sumo\pems.net.xml
+  [!] Routes file not found: datasets\pems\sumo\pems.rou.xml
+  [!] Config file not found: datasets\pems\sumo\pems.sumocfg
+  [WARN] Additional file not found: datasets\pems\sumo\pems.add.xml
+
+[!] Asset validation failed (see findings above)
+

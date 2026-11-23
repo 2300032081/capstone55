@@ -1,0 +1,6 @@
+Check	Exit	Command
+sumo_example_validate	1	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main datasets validate --dataset sumo_example
+ngsim_i80_validate	1	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main datasets validate --dataset ngsim_i80
+pems_validate	1	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main datasets validate --dataset pems
+cli_calibration_compare	2	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main calibration compare audit
+cli_pipeline_status	0	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main pipeline status --dataset sumo_example

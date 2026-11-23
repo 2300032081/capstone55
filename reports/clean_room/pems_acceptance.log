@@ -1,0 +1,19 @@
+C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main evaluation acceptance --dataset pems
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\src\cli\main.py", line 1400, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\src\cli\main.py", line 1392, in main
+    return args.func(args)
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\src\cli\main.py", line 1087, in cmd_evaluation_acceptance
+    from src.evaluation.acceptance import run
+  File "C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\src\evaluation\acceptance.py", line 14, in <module>
+    from src.calibration.analysis import MIN_DISTANCE, normalized_distance
+  File "C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\src\calibration\analysis.py", line 14, in <module>
+    from src.calibration.engine import study_lock
+  File "C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\src\calibration\engine.py", line 17, in <module>
+    import optuna
+ModuleNotFoundError: No module named 'optuna'

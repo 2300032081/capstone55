@@ -1,0 +1,3 @@
+C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main calibration compare
+usage: robo28 calibration compare [-h] calibration_ids [calibration_ids ...]
+robo28 calibration compare: error: the following arguments are required: calibration_ids

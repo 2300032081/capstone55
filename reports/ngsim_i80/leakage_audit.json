@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "cutoff_ms": 1113438022600,
+  "calibration_logs": [
+    {
+      "path": "results\\ngsim_i80\\pilot\\observation_access.jsonl",
+      "records": 3,
+      "sha256": "a60471fe97d0855aadb2319d521088d5a174a6bcefcfd39186de6ac9d8c65f04"
+    },
+    {
+      "path": "results\\ngsim_i80\\boundary_calibration\\observation_access.jsonl",
+      "records": 2,
+      "sha256": "13632a6ee59e952527b0db36cd7a6f8bee9e8caf0079bc06e389102077cab4ff"
+    },
+    {
+      "path": "results\\ngsim_i80\\transfer_revision\\37a99e12354a\\observation_access.jsonl",
+      "records": 4,
+      "sha256": "53d6b3b5a09380471465ff083e7c13dde42db4d397e678326c7940e5f9ec59dc"
+    },
+    {
+      "path": "results\\ngsim_i80\\transfer_revision\\f46183959c3e\\observation_access.jsonl",
+      "records": 4,
+      "sha256": "cfcecc53d5bb048d995f9a76f7257d48e8f4f5b1e318b14ef72ac898f2d007b6"
+    },
+    {
+      "path": "results\\ngsim_i80\\empirical_alternatives\\observation_access.jsonl",
+      "records": 2,
+      "sha256": "e4f2a37de8389577f88a980eb6e15c7e4dedd1efb77ffa5deec169a8e1eaa82f"
+    },
+    {
+      "path": "results\\ngsim_i80\\braking_revision\\observation_access.jsonl",
+      "records": 5,
+      "sha256": "302032c69d885cb773b95f4dff8572cd87a9338fc2145fd21d2de895c177c83f"
+    },
+    {
+      "path": "results\\ngsim_i80\\braking_revision\\merge_screen\\observation_access.jsonl",
+      "records": 4,
+      "sha256": "12ad4c530142b1734c22a90355acfe850ab03a89aa2eaba6bafac426a044fab1"
+    },
+    {
+      "path": "results\\ngsim_i80\\braking_revision\\headway_screen\\observation_access.jsonl",
+      "records": 4,
+      "sha256": "468e05efbd5952d4d52b46de723b63b04ddd677cf98576820f85d87b337bc3f9"
+    },
+    {
+      "path": "results\\ngsim_i80\\braking_revision\\geometry_screen\\observation_access.jsonl",
+      "records": 4,
+      "sha256": "30cac49f68e05030d838ff7b54588d0d8fdfdc55a991bdd26d0808d53c9e546a"
+    },
+    {
+      "path": "results\\ngsim_i80\\braking_revision\\idm_screen\\observation_access.jsonl",
+      "records": 4,
+      "sha256": "e1f573f4a60cb7b01a519b4f6372d49adf2b2b48df061920113ebf44c2eb3f93"
+    },
+    {
+      "path": "results\\ngsim_i80\\braking_revision\\entry_screen\\observation_access.jsonl",
+      "records": 4,
+      "sha256": "29955f40ab76c7095a8845c68f751f11bfbf397c06f79093d605f553b2e104d9"
+    }
+  ],
+  "heldout_access": "results\\ngsim_i80\\validation\\heldout_access.jsonl",
+  "heldout_access_records": 2
+}

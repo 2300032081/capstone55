@@ -1,0 +1,10 @@
+C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main datasets list
+
+ID                   Kind            Status                         Description                             
+=========================================================================================================
+ngsim_i80            trajectory      [OK] READY_FOR_SMOKE_TEST        NGSIM I-80 freeway trajectory dataset...
+pems                 aggregate_flow  [!] BLOCKED_MISSING_NETWORK     PeMS aggregate flow and occupancy dat...
+sumo_example         synthetic       [OK] READY_FOR_SMOKE_TEST        Synthetic SUMO scenario for smoke tes...
+
+Total: 3 dataset(s)
+

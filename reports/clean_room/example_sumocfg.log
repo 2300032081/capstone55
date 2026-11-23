@@ -1,0 +1,1 @@
+sumo -c datasets\sumo_example\sumo\example.sumocfg --begin 0 --end 5 --no-step-log true

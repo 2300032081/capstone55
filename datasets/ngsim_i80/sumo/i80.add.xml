@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<additional>
+  <inductionLoop id="i80_station_6" lane="downstream_0" pos="145" period="300" file="i80_detectors.xml" />
+  <inductionLoop id="i80_station_5" lane="downstream_1" pos="145" period="300" file="i80_detectors.xml" />
+  <inductionLoop id="i80_station_4" lane="downstream_2" pos="145" period="300" file="i80_detectors.xml" />
+  <inductionLoop id="i80_station_3" lane="downstream_3" pos="145" period="300" file="i80_detectors.xml" />
+  <inductionLoop id="i80_station_2" lane="downstream_4" pos="145" period="300" file="i80_detectors.xml" />
+  <inductionLoop id="i80_station_1" lane="downstream_5" pos="145" period="300" file="i80_detectors.xml" />
+</additional>

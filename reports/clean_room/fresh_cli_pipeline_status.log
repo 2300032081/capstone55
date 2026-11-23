@@ -1,0 +1,8 @@
+"C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe" -m src.cli.main pipeline status --dataset sumo_example
+sumo_example RUNNING (67f71f4c988b49fe)
+  validate: COMPLETE
+  prepare: COMPLETE
+  validate_assets: COMPLETE
+  baseline: COMPLETE
+  sensitivity: RUNNING
+Checkpoint: results\sumo_example\pipeline\state.json

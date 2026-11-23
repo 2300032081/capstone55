@@ -1,0 +1,5 @@
+C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main simulation validate --run-id audit
+usage: robo28 [-h] [--version]
+              {env,datasets,data,simulation,calibration,experiments,evaluation,pipeline}
+              ...
+robo28: error: unrecognized arguments: --run-id

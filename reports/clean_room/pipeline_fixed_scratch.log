@@ -1,0 +1,1249 @@
+============================================================
+ROBO-28 Frozen Definition Verifier
+============================================================
+
+Verifying integrity...
+  [PASS] kpi_definitions.md: MATCH
+  [PASS] rubrics.md: MATCH
+  [PASS] split_definition.md: MATCH
+  [PASS] baseline_variability.json: MATCH
+  [PASS] ../calibration/alternative_rules.md: MATCH
+
+============================================================
+[PASS] VERIFICATION PASSED: All frozen files intact
+============================================================
+Warning: Value of tau=0.500000 in vehicle type 'car' lower than simulation step size may cause collisions.
+Warning: Teleporting vehicle 'flow_congested.14'; collision with vehicle 'flow_congested.8', lane='approach_1', gap=-0.348502, time=35.000, stage=move.
+Warning: Vehicle 'flow_congested.14' ends teleporting on edge 'bottleneck', time=35.000.
+Warning: Vehicle 'flow_congested.68' performs emergency braking on lane 'approach_1' with decel=9.000000, wished=4.500000, severity=1.000222, time=140.000.
+Warning: Teleporting vehicle 'flow_congested.68'; collision with vehicle 'flow_congested.70', lane='approach_1', gap=-2.739144, time=140.000, stage=move.
+Warning: Teleporting vehicle 'flow_congested.73'; collision with vehicle 'flow_congested.68', lane='approach_1', gap=-0.335534, time=140.000, stage=move.
+Warning: Vehicle 'flow_congested.68' ends teleporting on edge 'bottleneck', time=140.000.
+Warning: Vehicle 'flow_congested.73' ends teleporting on edge 'bottleneck', time=140.000.
+Warning: Teleporting vehicle 'flow_congested.97'; collision with vehicle 'flow_congested.91', lane='approach_1', gap=-1.809732, time=171.000, stage=move.
+Warning: Vehicle 'flow_congested.97' ends teleporting on edge 'bottleneck', time=171.000.
+Warning: Teleporting vehicle 'flow_congested.97'; collision with vehicle 'flow_congested.87', lane='bottleneck_0', gap=-0.627799, time=172.000, stage=move.
+Warning: Vehicle 'flow_congested.97' ends teleporting on edge 'departure', time=172.000.
+Warning: Teleporting vehicle 'flow_congested.99'; collision with vehicle 'flow_congested.95', lane='approach_1', gap=-1.767963, time=174.000, stage=move.
+Warning: Vehicle 'flow_congested.99' ends teleporting on edge 'bottleneck', time=174.000.
+Warning: Teleporting vehicle 'flow_congested.108'; collision with vehicle 'flow_congested.103', lane='approach_1', gap=-1.099453, time=196.000, stage=move.
+Warning: Vehicle 'flow_congested.108' ends teleporting on edge 'bottleneck', time=196.000.
+Warning: Teleporting vehicle 'flow_congested.109'; collision with vehicle 'flow_congested.111', lane='approach_1', gap=-1.313407, time=203.000, stage=move.
+Warning: Vehicle 'flow_congested.109' ends teleporting on edge 'bottleneck', time=203.000.
+Warning: Teleporting vehicle 'flow_congested.116'; collision with vehicle 'flow_congested.111', lane='approach_1', gap=-0.455960, time=205.000, stage=move.
+Warning: Vehicle 'flow_congested.116' ends teleporting on edge 'bottleneck', time=205.000.
+Warning: Teleporting vehicle 'flow_congested.126'; collision with vehicle 'flow_congested.122', lane='approach_1', gap=-0.789878, time=215.000, stage=move.
+Warning: Vehicle 'flow_congested.126' ends teleporting on edge 'bottleneck', time=215.000.
+Warning: Teleporting vehicle 'flow_congested.142'; collision with vehicle 'flow_congested.137', lane='approach_1', gap=-0.447002, time=243.000, stage=move.
+Warning: Vehicle 'flow_congested.142' ends teleporting on edge 'bottleneck', time=243.000.
+Warning: Teleporting vehicle 'flow_congested.185'; collision with vehicle 'flow_congested.179', lane='approach_1', gap=-0.577855, time=332.000, stage=move.
+Warning: Teleporting vehicle 'flow_congested.192'; collision with vehicle 'flow_congested.185', lane='approach_1', gap=-0.910737, time=332.000, stage=move.
+Warning: Vehicle 'flow_congested.185' ends teleporting on edge 'bottleneck', time=332.000.
+Warning: Vehicle 'flow_congested.192' ends teleporting on edge 'bottleneck', time=332.000.
+Warning: Teleporting vehicle 'flow_congested.228'; collision with vehicle 'flow_congested.225', lane='approach_0', gap=-0.633936, time=388.000, stage=move.
+Warning: Teleporting vehicle 'flow_congested.216'; collision with vehicle 'flow_congested.220', lane='approach_1', gap=-2.717863, time=388.000, stage=move.
+Warning: Vehicle 'flow_congested.216' ends teleporting on edge 'bottleneck', time=388.000.
+Warning: Vehicle 'flow_congested.228' ends teleporting on edge 'bottleneck', time=389.000.
+Warning: Teleporting vehicle 'flow_congested.222'; collision with vehicle 'flow_congested.229', lane='approach_1', gap=-0.207709, time=397.000, stage=move.
+Warning: Vehicle 'flow_congested.222' ends teleporting on edge 'bottleneck', time=397.000.
+Warning: Teleporting vehicle 'flow_congested.224'; collision with vehicle 'flow_congested.227', lane='approach_1', gap=-1.377180, time=402.000, stage=move.
+Warning: Vehicle 'flow_congested.224' ends teleporting on edge 'bottleneck', time=402.000.
+Warning: Teleporting vehicle 'flow_congested.232'; collision with vehicle 'flow_congested.236', lane='approach_1', gap=-0.691873, time=411.000, stage=move.
+Warning: Vehicle 'flow_congested.232' ends teleporting on edge 'bottleneck', time=411.000.
+Warning: Teleporting vehicle 'flow_congested.256'; collision with vehicle 'flow_congested.249', lane='approach_1', gap=-0.224156, time=443.000, stage=move.
+Warning: Vehicle 'flow_congested.256' ends teleporting on edge 'bottleneck', time=443.000.
+Warning: Teleporting vehicle 'flow_congested.263'; collision with vehicle 'flow_congested.260', lane='approach_1', gap=-0.943766, time=462.000, stage=move.
+Warning: Vehicle 'flow_congested.263' ends teleporting on edge 'bottleneck', time=462.000.
+Warning: Teleporting vehicle 'flow_congested.262'; collision with vehicle 'flow_congested.265', lane='approach_1', gap=-0.738510, time=465.000, stage=move.
+Warning: Vehicle 'flow_congested.262' ends teleporting on edge 'bottleneck', time=465.000.
+Warning: Teleporting vehicle 'flow_congested.271'; collision with vehicle 'flow_congested.272', lane='approach_1', gap=-2.012765, time=470.000, stage=move.
+Warning: Teleporting vehicle 'flow_congested.268'; collision with vehicle 'flow_congested.271', lane='approach_1', gap=-0.981632, time=470.000, stage=move.
+Warning: Vehicle 'flow_congested.268' ends teleporting on edge 'bottleneck', time=470.000.
+Warning: Vehicle 'flow_congested.271' ends teleporting on edge 'bottleneck', time=470.000.
+Warning: Teleporting vehicle 'flow_congested.277'; collision with vehicle 'flow_congested.269', lane='approach_0', gap=-0.129719, time=471.000, stage=move.
+Warning: Vehicle 'flow_congested.277' ends teleporting on edge 'bottleneck', time=471.000.
+Warning: Teleporting vehicle 'flow_congested.272'; collision with vehicle 'flow_congested.264', lane='approach_1', gap=-0.418182, time=472.000, stage=move.
+Warning: Teleporting vehicle 'flow_congested.267'; collision with vehicle 'flow_congested.264', lane='approach_1', gap=-0.679944, time=474.000, stage=move.
+Warning: Teleporting vehicle 'flow_congested.276'; collision with vehicle 'flow_congested.267', lane='approach_1', gap=-2.894985, time=474.000, stage=move.
+Warning: Vehicle 'flow_congested.267' ends teleporting on edge 'bottleneck', time=474.000.
+Warning: Vehicle 'flow_congested.272' ends teleporting on edge 'bottleneck', time=477.000.
+Warning: Vehicle 'flow_congested.276' ends teleporting on edge 'bottleneck', time=482.000.
+Warning: Teleporting vehicle 'flow_congested.284'; collision with vehicle 'flow_congested.283', lane='approach_0', gap=-0.903454, time=484.000, stage=move.
+Warning: Vehicle 'flow_congested.284' ends teleporting on edge 'bottleneck', time=484.000.
+Warning: Teleporting vehicle 'flow_congested.280'; collision with vehicle 'flow_congested.273', lane='approach_1', gap=-1.139108, time=492.000, stage=move.
+Warning: Vehicle 'flow_congested.280' ends teleporting on edge 'bottleneck', time=492.000.
+Warning: Teleporting vehicle 'flow_congested.351'; collision with vehicle 'flow_congested.352', lane='approach_1', gap=-0.512963, time=617.000, stage=move.
+Warning: Vehicle 'flow_congested.351' ends teleporting on edge 'bottleneck', time=617.000.
+Warning: Teleporting vehicle 'flow_congested.365'; collision with vehicle 'flow_congested.361', lane='approach_0', gap=-0.915403, time=620.000, stage=move.
+Warning: Teleporting vehicle 'flow_congested.356'; collision with vehicle 'flow_congested.355', lane='approach_1', gap=-0.304943, time=620.000, stage=move.
+Warning: Vehicle 'flow_congested.356' ends teleporting on edge 'bottleneck', time=620.000.
+Warning: Vehicle 'flow_congested.365' ends teleporting on edge 'bottleneck', time=620.000.
+Warning: Teleporting vehicle 'flow_congested.355'; collision with vehicle 'flow_congested.354', lane='approach_1', gap=-0.940059, time=622.000, stage=move.
+Warning: Vehicle 'flow_congested.355' ends teleporting on edge 'bottleneck', time=623.000.
+Warning: Teleporting vehicle 'flow_congested.364'; collision with vehicle 'flow_congested.354', lane='approach_1', gap=-0.069107, time=624.000, stage=move.
+Warning: Vehicle 'flow_congested.364' ends teleporting on edge 'bottleneck', time=624.000.
+Warning: Teleporting vehicle 'flow_congested.367'; collision with vehicle 'flow_congested.363', lane='approach_1', gap=-0.248554, time=626.000, stage=move.
+Warning: Vehicle 'flow_congested.367' ends teleporting on edge 'bottleneck', time=626.000.
+Warning: Teleporting vehicle 'flow_congested.405'; collision with vehicle 'flow_congested.404', lane='approach_1', gap=-0.144542, time=692.000, stage=move.
+Warning: Vehicle 'flow_congested.405' ends teleporting on edge 'bottleneck', time=692.000.
+Warning: Teleporting vehicle 'flow_congested.402'; collision with vehicle 'flow_congested.401', lane='approach_1', gap=-0.827074, time=695.000, stage=move.
+Warning: Vehicle 'flow_congested.402' ends teleporting on edge 'bottleneck', time=695.000.
+Warning: Teleporting vehicle 'flow_congested.410'; collision with vehicle 'flow_congested.400', lane='approach_1', gap=-2.337745, time=700.000, stage=move.
+Warning: Vehicle 'flow_congested.410' ends teleporting on edge 'bottleneck', time=700.000.
+Warning: Teleporting vehicle 'flow_congested.413'; collision with vehicle 'flow_congested.411', lane='approach_0', gap=-1.668878, time=702.000, stage=move.
+Warning: Teleporting vehicle 'flow_congested.407'; collision with vehicle 'flow_congested.403', lane='approach_1', gap=-1.808727, time=702.000, stage=move.
+Warning: Vehicle 'flow_congested.407' ends teleporting on edge 'bottleneck', time=708.000.
+Warning: Vehicle 'flow_congested.413' ends teleporting on edge 'bottleneck', time=711.000.
+Warning: Teleporting vehicle 'flow_congested.458'; collision with vehicle 'flow_congested.463', lane='approach_1', gap=-0.522659, time=794.000, stage=move.
+Warning: Vehicle 'flow_congested.458' ends teleporting on edge 'bottleneck', time=794.000.
+Warning: Teleporting vehicle 'flow_congested.508'; collision with vehicle 'flow_congested.506', lane='approach_1', gap=-0.450986, time=881.000, stage=move.
+Warning: Vehicle 'flow_congested.508' ends teleporting on edge 'bottleneck', time=881.000.
+Warning: Teleporting vehicle 'flow_congested.514'; collision with vehicle 'flow_congested.517', lane='approach_1', gap=-0.570520, time=889.000, stage=move.
+Warning: Vehicle 'flow_congested.514' ends teleporting on edge 'bottleneck', time=889.000.
+Warning: Teleporting vehicle 'flow_congested.517'; collision with vehicle 'flow_congested.522', lane='approach_1', gap=-0.072693, time=896.000, stage=move.
+Warning: Vehicle 'flow_congested.517' ends teleporting on edge 'bottleneck', time=896.000.
+Warning: Teleporting vehicle 'flow_congested.530'; collision with vehicle 'flow_congested.529', lane='approach_1', gap=-1.971961, time=903.000, stage=move.
+Warning: Vehicle 'flow_congested.530' ends teleporting on edge 'bottleneck', time=903.000.
+Warning: Teleporting vehicle 'flow_congested.531'; collision with vehicle 'flow_congested.528', lane='approach_1', gap=-1.430838, time=906.000, stage=move.
+Warning: Teleporting vehicle 'flow_congested.524'; collision with vehicle 'flow_congested.531', lane='approach_1', gap=-0.338623, time=906.000, stage=move.
+Warning: Vehicle 'flow_congested.524' ends teleporting on edge 'bottleneck', time=906.000.
+Warning: Vehicle 'flow_congested.531' ends teleporting on edge 'bottleneck', time=908.000.
+Warning: Teleporting vehicle 'flow_congested.535'; collision with vehicle 'flow_congested.534', lane='approach_1', gap=-0.584236, time=925.000, stage=move.
+Warning: Vehicle 'flow_congested.535' ends teleporting on edge 'bottleneck', time=925.000.
+Warning: Teleporting vehicle 'flow_congested.548'; collision with vehicle 'flow_congested.539', lane='approach_1', gap=-2.124781, time=930.000, stage=move.
+Warning: Vehicle 'flow_congested.548' ends teleporting on edge 'bottleneck', time=930.000.
+Warning: Teleporting vehicle 'flow_congested.672'; collision with vehicle 'flow_congested.669', lane='approach_1', gap=-1.051739, time=1152.000, stage=move.
+Warning: Vehicle 'flow_congested.672' ends teleporting on edge 'bottleneck', time=1152.000.
+Warning: Teleporting vehicle 'flow_congested.670'; collision with vehicle 'flow_congested.669', lane='approach_1', gap=-1.754722, time=1154.000, stage=move.
+Warning: Vehicle 'flow_congested.670' ends teleporting on edge 'bottleneck', time=1154.000.
+Warning: Teleporting vehicle 'flow_congested.684'; collision with vehicle 'flow_congested.690', lane='approach_1', gap=-1.569108, time=1177.000, stage=move.
+Warning: Vehicle 'flow_congested.684' ends teleporting on edge 'bottleneck', time=1177.000.
+Warning: Teleporting vehicle 'flow_congested.685'; collision with vehicle 'flow_congested.683', lane='approach_1', gap=-0.146620, time=1179.000, stage=move.
+Warning: Vehicle 'flow_congested.685' ends teleporting on edge 'bottleneck', time=1179.000.
+Warning: Teleporting vehicle 'flow_congested.686'; collision with vehicle 'flow_congested.687', lane='approach_1', gap=-0.857829, time=1182.000, stage=move.
+Warning: Vehicle 'flow_congested.686' ends teleporting on edge 'bottleneck', time=1182.000.
+Warning: Teleporting vehicle 'flow_congested.697'; collision with vehicle 'flow_congested.689', lane='approach_1', gap=-0.224746, time=1186.000, stage=move.
+Warning: Vehicle 'flow_congested.697' ends teleporting on edge 'bottleneck', time=1186.000.
+Warning: Teleporting vehicle 'flow_congested.717'; collision with vehicle 'flow_congested.718', lane='approach_1', gap=-1.024719, time=1226.000, stage=move.
+Warning: Vehicle 'flow_congested.717' ends teleporting on edge 'bottleneck', time=1226.000.
+Warning: Teleporting vehicle 'flow_congested.719'; collision with vehicle 'flow_congested.714', lane='approach_1', gap=-2.215618, time=1229.000, stage=move.
+Warning: Vehicle 'flow_congested.719' ends teleporting on edge 'bottleneck', time=1230.000.
+Warning: Teleporting vehicle 'flow_congested.716'; collision with vehicle 'flow_congested.714', lane='approach_1', gap=-0.749455, time=1232.000, stage=move.
+Warning: Vehicle 'flow_congested.716' ends teleporting on edge 'bottleneck', time=1232.000.
+Warning: Teleporting vehicle 'flow_congested.725'; collision with vehicle 'flow_congested.723', lane='approach_1', gap=-1.765405, time=1234.000, stage=move.
+Warning: Vehicle 'flow_congested.725' ends teleporting on edge 'bottleneck', time=1235.000.
+Warning: Teleporting vehicle 'flow_congested.731'; collision with vehicle 'flow_congested.730', lane='approach_1', gap=-1.515261, time=1244.000, stage=move.
+Warning: Vehicle 'flow_congested.731' ends teleporting on edge 'bottleneck', time=1244.000.
+Warning: Teleporting vehicle 'flow_congested.756'; collision with vehicle 'flow_congested.765', lane='approach_1', gap=-0.872732, time=1306.000, stage=move.
+Warning: Teleporting vehicle 'flow_congested.760'; collision with vehicle 'flow_congested.756', lane='approach_1', gap=-1.934466, time=1306.000, stage=move.
+Warning: Vehicle 'flow_congested.756' ends teleporting on edge 'bottleneck', time=1306.000.
+Warning: Vehicle 'flow_congested.760' ends teleporting on edge 'bottleneck', time=1306.000.
+Warning: Teleporting vehicle 'flow_congested.764'; collision with vehicle 'flow_congested.761', lane='approach_1', gap=-2.851955, time=1311.000, stage=move.
+Warning: Vehicle 'flow_congested.764' ends teleporting on edge 'bottleneck', time=1311.000.
+Warning: Teleporting vehicle 'flow_congested.771'; collision with vehicle 'flow_congested.763', lane='approach_1', gap=-0.957366, time=1313.000, stage=move.
+Warning: Vehicle 'flow_congested.771' ends teleporting on edge 'bottleneck', time=1313.000.
+Warning: Teleporting vehicle 'flow_congested.775'; collision with vehicle 'flow_congested.774', lane='approach_0', gap=-0.139666, time=1315.000, stage=move.
+Warning: Vehicle 'flow_congested.775' ends teleporting on edge 'bottleneck', time=1315.000.
+Warning: Teleporting vehicle 'flow_congested.804'; collision with vehicle 'flow_congested.803', lane='approach_0', gap=-0.516200, time=1364.000, stage=move.
+Warning: Vehicle 'flow_congested.804' ends teleporting on edge 'bottleneck', time=1365.000.
+Warning: Vehicle 'flow_congested.799' performs emergency braking on lane 'bottleneck_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=1366.000.
+Warning: Teleporting vehicle 'flow_congested.802'; collision with vehicle 'flow_congested.794', lane='approach_1', gap=-2.356848, time=1366.000, stage=move.
+Warning: Vehicle 'flow_congested.802' ends teleporting on edge 'bottleneck', time=1368.000.
+Warning: Vehicle 'flow_congested.804' performs emergency braking on lane 'bottleneck_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=1369.000.
+Warning: Teleporting vehicle 'flow_congested.800'; collision with vehicle 'flow_congested.801', lane='approach_1', gap=-0.641542, time=1374.000, stage=move.
+Warning: Vehicle 'flow_congested.800' ends teleporting on edge 'bottleneck', time=1374.000.
+Warning: Teleporting vehicle 'flow_congested.859'; collision with vehicle 'flow_congested.860', lane='approach_1', gap=-0.823630, time=1476.000, stage=move.
+Warning: Vehicle 'flow_congested.859' ends teleporting on edge 'bottleneck', time=1476.000.
+Warning: Teleporting vehicle 'flow_congested.865'; collision with vehicle 'flow_congested.860', lane='approach_1', gap=-0.167884, time=1478.000, stage=move.
+Warning: Vehicle 'flow_congested.865' ends teleporting on edge 'bottleneck', time=1478.000.
+Warning: Vehicle 'flow_congested.941' performs emergency braking on lane 'approach_1' with decel=9.000000, wished=4.500000, severity=1.000222, time=1612.000.
+Warning: Teleporting vehicle 'flow_congested.949'; collision with vehicle 'flow_congested.947', lane='approach_1', gap=-0.259410, time=1619.000, stage=move.
+Warning: Teleporting vehicle 'flow_congested.952'; collision with vehicle 'flow_congested.949', lane='approach_1', gap=-2.747232, time=1619.000, stage=move.
+Warning: Vehicle 'flow_congested.949' ends teleporting on edge 'bottleneck', time=1619.000.
+Warning: Vehicle 'flow_congested.952' ends teleporting on edge 'bottleneck', time=1619.000.
+Warning: Teleporting vehicle 'flow_congested.969'; collision with vehicle 'flow_congested.962', lane='approach_1', gap=-2.475253, time=1645.000, stage=move.
+Warning: Vehicle 'flow_congested.969' ends teleporting on edge 'bottleneck', time=1645.000.
+Warning: Teleporting vehicle 'flow_congested.1031'; collision with vehicle 'flow_congested.1027', lane='approach_1', gap=-1.172939, time=1757.000, stage=move.
+Warning: Vehicle 'flow_congested.1031' ends teleporting on edge 'bottleneck', time=1764.000.
+Warning: Vehicle 'flow_congested.1042' performs emergency braking on lane 'approach_1' with decel=9.000000, wished=4.500000, severity=1.000222, time=1772.000.
+Warning: Teleporting vehicle 'flow_congested.1038'; collision with vehicle 'flow_congested.1042', lane='approach_1', gap=-0.480048, time=1772.000, stage=move.
+Warning: Vehicle 'flow_congested.1038' ends teleporting on edge 'bottleneck', time=1772.000.
+Warning: Teleporting vehicle 'flow_congested.1045'; collision with vehicle 'flow_congested.1044', lane='approach_1', gap=-1.234226, time=1783.000, stage=move.
+Warning: Vehicle 'flow_congested.1045' ends teleporting on edge 'bottleneck', time=1783.000.
+Warning: Teleporting vehicle 'flow_congested.1063'; collision with vehicle 'flow_congested.1061', lane='approach_1', gap=-1.005489, time=1819.000, stage=move.
+Warning: Vehicle 'flow_congested.1063' ends teleporting on edge 'bottleneck', time=1819.000.
+Warning: Vehicle 'flow_congested.1071' performs emergency braking on lane 'approach_1' with decel=9.000000, wished=4.500000, severity=1.000222, time=1834.000.
+Warning: Teleporting vehicle 'flow_congested.1065'; collision with vehicle 'flow_congested.1076', lane='approach_1', gap=-1.388540, time=1834.000, stage=move.
+Warning: Vehicle 'flow_congested.1065' ends teleporting on edge 'bottleneck', time=1834.000.
+Warning: Vehicle 'flow_congested.1074' performs emergency braking on lane 'approach_1' with decel=9.000000, wished=4.500000, severity=1.000222, time=1835.000.
+Warning: Teleporting vehicle 'flow_congested.1071'; collision with vehicle 'flow_congested.1076', lane='approach_1', gap=-0.564833, time=1836.000, stage=move.
+Warning: Vehicle 'flow_congested.1071' ends teleporting on edge 'bottleneck', time=1836.000.
+Warning: Teleporting vehicle 'flow_congested.1075'; collision with vehicle 'flow_congested.1074', lane='approach_1', gap=-0.152911, time=1839.000, stage=move.
+Warning: Vehicle 'flow_congested.1075' ends teleporting on edge 'bottleneck', time=1839.000.
+Warning: Teleporting vehicle 'flow_congested.1081'; collision with vehicle 'flow_congested.1083', lane='approach_1', gap=-0.679197, time=1845.000, stage=move.
+Warning: Vehicle 'flow_congested.1081' ends teleporting on edge 'bottleneck', time=1845.000.
+Warning: Teleporting vehicle 'flow_congested.1088'; collision with vehicle 'flow_congested.1086', lane='approach_1', gap=-0.979331, time=1856.000, stage=move.
+Warning: Vehicle 'flow_congested.1088' ends teleporting on edge 'bottleneck', time=1856.000.
+Warning: Teleporting vehicle 'flow_congested.1109'; collision with vehicle 'flow_congested.1107', lane='approach_1', gap=-0.731580, time=1891.000, stage=move.
+Warning: Vehicle 'flow_congested.1109' ends teleporting on edge 'bottleneck', time=1891.000.
+Warning: Teleporting vehicle 'flow_congested.1115'; collision with vehicle 'flow_congested.1111', lane='approach_0', gap=-1.040969, time=1892.000, stage=move.
+Warning: Vehicle 'flow_congested.1115' ends teleporting on edge 'bottleneck', time=1892.000.
+Warning: Teleporting vehicle 'flow_congested.1110'; collision with vehicle 'flow_congested.1105', lane='approach_1', gap=-0.592244, time=1895.000, stage=move.
+Warning: Teleporting vehicle 'flow_congested.1106'; collision with vehicle 'flow_congested.1110', lane='approach_1', gap=-1.410606, time=1895.000, stage=move.
+Warning: Vehicle 'flow_congested.1106' ends teleporting on edge 'bottleneck', time=1895.000.
+Warning: Vehicle 'flow_congested.1110' ends teleporting on edge 'bottleneck', time=1896.000.
+Warning: Teleporting vehicle 'flow_congested.1108'; collision with vehicle 'flow_congested.1105', lane='approach_1', gap=-0.661190, time=1897.000, stage=move.
+Warning: Vehicle 'flow_congested.1108' ends teleporting on edge 'bottleneck', time=1897.000.
+Warning: Teleporting vehicle 'flow_congested.1119'; collision with vehicle 'flow_congested.1118', lane='approach_0', gap=-1.833981, time=1898.000, stage=move.
+Warning: Vehicle 'flow_congested.1119' ends teleporting on edge 'bottleneck', time=1902.000.
+Warning: Teleporting vehicle 'flow_congested.1129'; collision with vehicle 'flow_congested.1126', lane='approach_1', gap=-2.592979, time=1919.000, stage=move.
+Warning: Teleporting vehicle 'flow_congested.1121'; collision with vehicle 'flow_congested.1129', lane='approach_1', gap=-0.258087, time=1919.000, stage=move.
+Warning: Vehicle 'flow_congested.1121' ends teleporting on edge 'bottleneck', time=1919.000.
+Warning: Vehicle 'flow_congested.1129' ends teleporting on edge 'bottleneck', time=1919.000.
+Warning: Teleporting vehicle 'flow_congested.1186'; collision with vehicle 'flow_congested.1179', lane='approach_1', gap=-0.715903, time=2014.000, stage=move.
+Warning: Vehicle 'flow_congested.1186' ends teleporting on edge 'bottleneck', time=2023.000.
+Warning: Teleporting vehicle 'flow_congested.1230'; collision with vehicle 'flow_congested.1232', lane='approach_1', gap=-3.074933, time=2098.000, stage=move.
+Warning: Vehicle 'flow_congested.1230' ends teleporting on edge 'bottleneck', time=2098.000.
+Warning: Teleporting vehicle 'flow_congested.1227'; collision with vehicle 'flow_congested.1232', lane='approach_1', gap=-1.748635, time=2100.000, stage=move.
+Warning: Vehicle 'flow_congested.1227' ends teleporting on edge 'bottleneck', time=2100.000.
+Warning: Teleporting vehicle 'flow_congested.1233'; collision with vehicle 'flow_congested.1239', lane='approach_1', gap=-0.366908, time=2104.000, stage=move.
+Warning: Vehicle 'flow_congested.1233' ends teleporting on edge 'bottleneck', time=2104.000.
+Warning: Teleporting vehicle 'flow_congested.1246'; collision with vehicle 'flow_congested.1241', lane='approach_1', gap=-0.080383, time=2114.000, stage=move.
+Warning: Vehicle 'flow_congested.1246' ends teleporting on edge 'bottleneck', time=2114.000.
+Warning: Teleporting vehicle 'flow_congested.1353'; collision with vehicle 'flow_congested.1349', lane='approach_1', gap=-3.171383, time=2298.000, stage=move.
+Warning: Vehicle 'flow_congested.1353' ends teleporting on edge 'bottleneck', time=2298.000.
+Warning: Teleporting vehicle 'flow_congested.1416'; collision with vehicle 'flow_congested.1415', lane='approach_1', gap=-0.782201, time=2408.000, stage=move.
+Warning: Vehicle 'flow_congested.1416' ends teleporting on edge 'bottleneck', time=2411.000.
+Warning: Teleporting vehicle 'flow_congested.1418'; collision with vehicle 'flow_congested.1414', lane='approach_1', gap=-0.500145, time=2416.000, stage=move.
+Warning: Vehicle 'flow_congested.1418' ends teleporting on edge 'bottleneck', time=2419.000.
+Warning: Teleporting vehicle 'flow_congested.1459'; collision with vehicle 'flow_congested.1448', lane='approach_1', gap=-3.154504, time=2477.000, stage=move.
+Warning: Vehicle 'flow_congested.1459' ends teleporting on edge 'bottleneck', time=2477.000.
+Warning: Teleporting vehicle 'flow_congested.1462'; collision with vehicle 'flow_congested.1456', lane='approach_1', gap=-0.713684, time=2483.000, stage=move.
+Warning: Vehicle 'flow_congested.1462' ends teleporting on edge 'bottleneck', time=2483.000.
+Warning: Teleporting vehicle 'flow_congested.1464'; collision with vehicle 'flow_congested.1457', lane='approach_1', gap=-1.771915, time=2494.000, stage=move.
+Warning: Vehicle 'flow_congested.1464' ends teleporting on edge 'bottleneck', time=2494.000.
+Warning: Teleporting vehicle 'flow_congested.1468'; collision with vehicle 'flow_congested.1457', lane='approach_1', gap=-1.038399, time=2497.000, stage=move.
+Warning: Vehicle 'flow_congested.1468' ends teleporting on edge 'bottleneck', time=2497.000.
+Warning: Teleporting vehicle 'flow_congested.1498'; collision with vehicle 'flow_congested.1497', lane='approach_1', gap=-0.932689, time=2550.000, stage=move.
+Warning: Vehicle 'flow_congested.1498' ends teleporting on edge 'bottleneck', time=2550.000.
+Warning: Teleporting vehicle 'flow_congested.1495'; collision with vehicle 'flow_congested.1497', lane='approach_1', gap=-1.755937, time=2552.000, stage=move.
+Warning: Vehicle 'flow_congested.1495' ends teleporting on edge 'bottleneck', time=2552.000.
+Warning: Teleporting vehicle 'flow_congested.1504'; collision with vehicle 'flow_congested.1497', lane='approach_1', gap=-0.033203, time=2553.000, stage=move.
+Warning: Vehicle 'flow_congested.1504' ends teleporting on edge 'bottleneck', time=2553.000.
+Warning: Teleporting vehicle 'flow_congested.1502'; collision with vehicle 'flow_congested.1505', lane='approach_1', gap=-1.272101, time=2558.000, stage=move.
+Warning: Vehicle 'flow_congested.1502' ends teleporting on edge 'bottleneck', time=2558.000.
+Warning: Teleporting vehicle 'flow_congested.1523'; collision with vehicle 'flow_congested.1520', lane='approach_1', gap=-1.372386, time=2590.000, stage=move.
+Warning: Vehicle 'flow_congested.1523' ends teleporting on edge 'bottleneck', time=2590.000.
+Warning: Teleporting vehicle 'flow_congested.1517'; collision with vehicle 'flow_congested.1514', lane='approach_1', gap=-3.354358, time=2592.000, stage=move.
+Warning: Vehicle 'flow_congested.1517' ends teleporting on edge 'bottleneck', time=2592.000.
+Warning: Teleporting vehicle 'flow_congested.1527'; collision with vehicle 'flow_congested.1516', lane='approach_1', gap=-0.036714, time=2594.000, stage=move.
+Warning: Vehicle 'flow_congested.1527' ends teleporting on edge 'bottleneck', time=2594.000.
+Warning: Teleporting vehicle 'flow_congested.1524'; collision with vehicle 'flow_congested.1526', lane='approach_1', gap=-0.422184, time=2596.000, stage=move.
+Warning: Vehicle 'flow_congested.1524' ends teleporting on edge 'bottleneck', time=2596.000.
+Warning: Teleporting vehicle 'flow_congested.1516'; collision with vehicle 'flow_congested.1530', lane='approach_1', gap=-0.106907, time=2598.000, stage=move.
+Warning: Vehicle 'flow_congested.1516' ends teleporting on edge 'bottleneck', time=2598.000.
+Warning: Teleporting vehicle 'flow_congested.1521'; collision with vehicle 'flow_congested.1526', lane='approach_1', gap=-0.691463, time=2599.000, stage=move.
+Warning: Vehicle 'flow_congested.1521' ends teleporting on edge 'bottleneck', time=2600.000.
+Warning: Teleporting vehicle 'flow_congested.1534'; collision with vehicle 'flow_congested.1537', lane='approach_1', gap=-0.530035, time=2615.000, stage=move.
+Warning: Vehicle 'flow_congested.1534' ends teleporting on edge 'bottleneck', time=2615.000.
+Warning: Teleporting vehicle 'flow_congested.1539'; collision with vehicle 'flow_congested.1542', lane='approach_1', gap=-0.249576, time=2621.000, stage=move.
+Warning: Vehicle 'flow_congested.1539' ends teleporting on edge 'bottleneck', time=2622.000.
+Warning: Teleporting vehicle 'flow_congested.1541'; collision with vehicle 'flow_congested.1538', lane='approach_1', gap=-2.957627, time=2623.000, stage=move.
+Warning: Vehicle 'flow_congested.1541' ends teleporting on edge 'bottleneck', time=2623.000.
+Warning: Teleporting vehicle 'flow_congested.1561'; collision with vehicle 'flow_congested.1560', lane='approach_1', gap=-0.600927, time=2664.000, stage=move.
+Warning: Vehicle 'flow_congested.1561' ends teleporting on edge 'bottleneck', time=2664.000.
+Warning: Teleporting vehicle 'flow_congested.1568'; collision with vehicle 'flow_congested.1563', lane='approach_1', gap=-2.133189, time=2672.000, stage=move.
+Warning: Vehicle 'flow_congested.1568' ends teleporting on edge 'bottleneck', time=2672.000.
+Warning: Teleporting vehicle 'flow_congested.1563'; collision with vehicle 'flow_congested.1571', lane='approach_1', gap=-1.641890, time=2675.000, stage=move.
+Warning: Vehicle 'flow_congested.1563' ends teleporting on edge 'bottleneck', time=2675.000.
+Warning: Teleporting vehicle 'flow_congested.1569'; collision with vehicle 'flow_congested.1565', lane='approach_1', gap=-1.208618, time=2676.000, stage=move.
+Warning: Vehicle 'flow_congested.1569' ends teleporting on edge 'bottleneck', time=2676.000.
+Warning: Teleporting vehicle 'flow_congested.1567'; collision with vehicle 'flow_congested.1565', lane='approach_1', gap=-0.077753, time=2678.000, stage=move.
+Warning: Vehicle 'flow_congested.1567' ends teleporting on edge 'bottleneck', time=2679.000.
+Warning: Teleporting vehicle 'flow_congested.1572'; collision with vehicle 'flow_congested.1577', lane='approach_1', gap=-0.394517, time=2680.000, stage=move.
+Warning: Teleporting vehicle 'flow_congested.1577'; collision with vehicle 'flow_congested.1565', lane='approach_1', gap=-0.213155, time=2681.000, stage=move.
+Warning: Vehicle 'flow_congested.1572' ends teleporting on edge 'bottleneck', time=2682.000.
+Warning: Teleporting vehicle 'flow_congested.1573'; collision with vehicle 'flow_congested.1578', lane='approach_1', gap=-0.742164, time=2685.000, stage=move.
+Warning: Vehicle 'flow_congested.1573' ends teleporting on edge 'bottleneck', time=2685.000.
+Warning: Teleporting vehicle 'flow_congested.1582'; collision with vehicle 'flow_congested.1584', lane='approach_1', gap=-2.641457, time=2696.000, stage=move.
+Warning: Vehicle 'flow_congested.1577' ends teleporting on edge 'departure', time=2697.000.
+Warning: Vehicle 'flow_congested.1582' ends teleporting on edge 'bottleneck', time=2699.000.
+Warning: Teleporting vehicle 'flow_congested.1586'; collision with vehicle 'flow_congested.1580', lane='approach_1', gap=-0.735678, time=2700.000, stage=move.
+Warning: Vehicle 'flow_congested.1586' ends teleporting on edge 'bottleneck', time=2702.000.
+Warning: Teleporting vehicle 'flow_congested.1596'; collision with vehicle 'flow_congested.1589', lane='approach_1', gap=-0.384059, time=2712.000, stage=move.
+Warning: Vehicle 'flow_congested.1596' ends teleporting on edge 'bottleneck', time=2712.000.
+Warning: Teleporting vehicle 'flow_congested.1595'; collision with vehicle 'flow_congested.1589', lane='approach_1', gap=-1.628096, time=2714.000, stage=move.
+Warning: Vehicle 'flow_congested.1595' ends teleporting on edge 'bottleneck', time=2714.000.
+Warning: Teleporting vehicle 'flow_congested.1603'; collision with vehicle 'flow_congested.1594', lane='approach_1', gap=-2.164248, time=2719.000, stage=move.
+Warning: Vehicle 'flow_congested.1603' ends teleporting on edge 'bottleneck', time=2719.000.
+Warning: Teleporting vehicle 'flow_congested.1599'; collision with vehicle 'flow_congested.1600', lane='approach_1', gap=-2.021386, time=2724.000, stage=move.
+Warning: Vehicle 'flow_congested.1599' ends teleporting on edge 'bottleneck', time=2726.000.
+Warning: Teleporting vehicle 'flow_congested.1601'; collision with vehicle 'flow_congested.1604', lane='approach_1', gap=-1.800317, time=2730.000, stage=move.
+Warning: Vehicle 'flow_congested.1601' ends teleporting on edge 'bottleneck', time=2735.000.
+Warning: Teleporting vehicle 'flow_congested.1629'; collision with vehicle 'flow_congested.1624', lane='approach_1', gap=-2.560509, time=2764.000, stage=move.
+Warning: Vehicle 'flow_congested.1629' ends teleporting on edge 'bottleneck', time=2764.000.
+Warning: Teleporting vehicle 'flow_congested.1671'; collision with vehicle 'flow_congested.1670', lane='approach_0', gap=-0.394534, time=2833.000, stage=move.
+Warning: Teleporting vehicle 'flow_congested.1662'; collision with vehicle 'flow_congested.1666', lane='approach_1', gap=-1.135353, time=2833.000, stage=move.
+Warning: Vehicle 'flow_congested.1662' ends teleporting on edge 'bottleneck', time=2833.000.
+Warning: Vehicle 'flow_congested.1671' ends teleporting on edge 'bottleneck', time=2833.000.
+Warning: Teleporting vehicle 'flow_congested.1667'; collision with vehicle 'flow_congested.1665', lane='approach_1', gap=-0.627312, time=2842.000, stage=move.
+Warning: Vehicle 'flow_congested.1667' ends teleporting on edge 'bottleneck', time=2842.000.
+Warning: Teleporting vehicle 'flow_congested.1672'; collision with vehicle 'flow_congested.1668', lane='approach_1', gap=-1.317949, time=2846.000, stage=move.
+Warning: Vehicle 'flow_congested.1672' ends teleporting on edge 'bottleneck', time=2846.000.
+Warning: Teleporting vehicle 'flow_congested.1668'; collision with vehicle 'flow_congested.1669', lane='approach_1', gap=-0.795237, time=2847.000, stage=move.
+Warning: Vehicle 'flow_congested.1668' ends teleporting on edge 'bottleneck', time=2847.000.
+Warning: Teleporting vehicle 'flow_congested.1669'; collision with vehicle 'flow_congested.1673', lane='approach_1', gap=-0.231915, time=2849.000, stage=move.
+Warning: Vehicle 'flow_congested.1669' ends teleporting on edge 'bottleneck', time=2850.000.
+Warning: Teleporting vehicle 'flow_congested.1676'; collision with vehicle 'flow_congested.1675', lane='approach_1', gap=-0.724326, time=2854.000, stage=move.
+Warning: Vehicle 'flow_congested.1676' ends teleporting on edge 'bottleneck', time=2855.000.
+Warning: Vehicle 'flow_congested.1684' performs emergency braking on lane 'bottleneck_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=2877.000.
+Warning: Vehicle 'flow_congested.1688' performs emergency braking on lane 'bottleneck_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=2878.000.
+Warning: Vehicle 'flow_congested.1686' performs emergency braking on lane 'bottleneck_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=2879.000.
+Warning: Vehicle 'flow_congested.1685' performs emergency braking on lane 'bottleneck_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=2881.000.
+Warning: Teleporting vehicle 'flow_congested.1700'; collision with vehicle 'flow_congested.1697', lane='bottleneck_0', gap=-0.649609, time=2890.000, stage=move.
+Warning: Vehicle 'flow_congested.1700' ends teleporting on edge 'departure', time=2890.000.
+Warning: Teleporting vehicle 'flow_congested.1760'; collision with vehicle 'flow_congested.1761', lane='approach_1', gap=-0.380278, time=2991.000, stage=move.
+Warning: Vehicle 'flow_congested.1760' ends teleporting on edge 'bottleneck', time=2991.000.
+Warning: Teleporting vehicle 'flow_congested.1776'; collision with vehicle 'flow_congested.1775', lane='approach_1', gap=-0.637452, time=3031.000, stage=move.
+Warning: Vehicle 'flow_congested.1776' ends teleporting on edge 'bottleneck', time=3031.000.
+Warning: Teleporting vehicle 'flow_congested.1788'; collision with vehicle 'flow_congested.1783', lane='approach_1', gap=-1.966319, time=3035.000, stage=move.
+Warning: Vehicle 'flow_congested.1788' ends teleporting on edge 'bottleneck', time=3035.000.
+Warning: Teleporting vehicle 'flow_congested.1791'; collision with vehicle 'flow_congested.1785', lane='approach_0', gap=-1.907823, time=3036.000, stage=move.
+Warning: Vehicle 'flow_congested.1791' ends teleporting on edge 'bottleneck', time=3036.000.
+Warning: Teleporting vehicle 'flow_congested.1793'; collision with vehicle 'flow_congested.1781', lane='approach_1', gap=-2.107350, time=3043.000, stage=move.
+Warning: Teleporting vehicle 'flow_congested.1786'; collision with vehicle 'flow_congested.1790', lane='approach_1', gap=-0.623492, time=3043.000, stage=move.
+Warning: Vehicle 'flow_congested.1786' ends teleporting on edge 'bottleneck', time=3043.000.
+Warning: Vehicle 'flow_congested.1793' ends teleporting on edge 'bottleneck', time=3044.000.
+Warning: Teleporting vehicle 'flow_congested.1790'; collision with vehicle 'flow_congested.1781', lane='approach_1', gap=-0.965175, time=3045.000, stage=move.
+Warning: Vehicle 'flow_congested.1790' ends teleporting on edge 'bottleneck', time=3045.000.
+Warning: Teleporting vehicle 'flow_congested.1796'; collision with vehicle 'flow_congested.1798', lane='approach_1', gap=-0.023102, time=3054.000, stage=move.
+Warning: Vehicle 'flow_congested.1796' ends teleporting on edge 'bottleneck', time=3054.000.
+Warning: Teleporting vehicle 'flow_congested.1816'; collision with vehicle 'flow_congested.1811', lane='approach_1', gap=-1.222018, time=3078.000, stage=move.
+Warning: Vehicle 'flow_congested.1816' ends teleporting on edge 'bottleneck', time=3079.000.
+Warning: Teleporting vehicle 'flow_congested.1809'; collision with vehicle 'flow_congested.1812', lane='approach_1', gap=-0.619687, time=3082.000, stage=move.
+Warning: Vehicle 'flow_congested.1809' ends teleporting on edge 'bottleneck', time=3082.000.
+Warning: Teleporting vehicle 'flow_congested.1811'; collision with vehicle 'flow_congested.1810', lane='approach_1', gap=-1.462784, time=3087.000, stage=move.
+Warning: Vehicle 'flow_congested.1811' ends teleporting on edge 'bottleneck', time=3087.000.
+Warning: Teleporting vehicle 'flow_congested.1823'; collision with vehicle 'flow_congested.1821', lane='approach_1', gap=-0.141802, time=3096.000, stage=move.
+Warning: Teleporting vehicle 'flow_congested.1818'; collision with vehicle 'flow_congested.1823', lane='approach_1', gap=-0.890786, time=3096.000, stage=move.
+Warning: Vehicle 'flow_congested.1818' ends teleporting on edge 'bottleneck', time=3096.000.
+Warning: Vehicle 'flow_congested.1823' ends teleporting on edge 'bottleneck', time=3096.000.
+Warning: Teleporting vehicle 'flow_congested.1824'; collision with vehicle 'flow_congested.1820', lane='approach_1', gap=-1.421326, time=3100.000, stage=move.
+Warning: Vehicle 'flow_congested.1824' ends teleporting on edge 'bottleneck', time=3100.000.
+Warning: Teleporting vehicle 'flow_congested.1839'; collision with vehicle 'flow_congested.1831', lane='approach_1', gap=-1.680096, time=3121.000, stage=move.
+Warning: Vehicle 'flow_congested.1839' ends teleporting on edge 'bottleneck', time=3121.000.
+Warning: Teleporting vehicle 'flow_congested.1835'; collision with vehicle 'flow_congested.1830', lane='approach_1', gap=-2.394368, time=3123.000, stage=move.
+Warning: Teleporting vehicle 'flow_congested.1840'; collision with vehicle 'flow_congested.1835', lane='approach_1', gap=-0.450697, time=3123.000, stage=move.
+Warning: Vehicle 'flow_congested.1835' ends teleporting on edge 'bottleneck', time=3123.000.
+Warning: Vehicle 'flow_congested.1840' ends teleporting on edge 'bottleneck', time=3125.000.
+Warning: Teleporting vehicle 'flow_congested.1844'; collision with vehicle 'flow_congested.1830', lane='approach_1', gap=-0.555195, time=3128.000, stage=move.
+Warning: Vehicle 'flow_congested.1844' ends teleporting on edge 'bottleneck', time=3128.000.
+Warning: Teleporting vehicle 'flow_congested.1872'; collision with vehicle 'flow_congested.1874', lane='approach_1', gap=-1.694328, time=3183.000, stage=move.
+Warning: Vehicle 'flow_congested.1872' ends teleporting on edge 'bottleneck', time=3183.000.
+Warning: Teleporting vehicle 'flow_congested.1926'; collision with vehicle 'flow_congested.1928', lane='approach_1', gap=-0.149941, time=3277.000, stage=move.
+Warning: Vehicle 'flow_congested.1926' ends teleporting on edge 'bottleneck', time=3280.000.
+Warning: Teleporting vehicle 'flow_congested.1938'; collision with vehicle 'flow_congested.1935', lane='approach_1', gap=-0.383346, time=3288.000, stage=move.
+Warning: Vehicle 'flow_congested.1938' ends teleporting on edge 'bottleneck', time=3290.000.
+Warning: Teleporting vehicle 'flow_congested.1981'; collision with vehicle 'flow_congested.1980', lane='approach_1', gap=-0.135449, time=3375.000, stage=move.
+Warning: Vehicle 'flow_congested.1981' ends teleporting on edge 'bottleneck', time=3375.000.
+Warning: Teleporting vehicle 'flow_congested.2003'; collision with vehicle 'flow_congested.2006', lane='approach_1', gap=-0.138382, time=3410.000, stage=move.
+Warning: Vehicle 'flow_congested.2003' ends teleporting on edge 'bottleneck', time=3410.000.
+Warning: Teleporting vehicle 'flow_congested.2009'; collision with vehicle 'flow_congested.2005', lane='approach_1', gap=-1.798784, time=3414.000, stage=move.
+Warning: Vehicle 'flow_congested.2009' ends teleporting on edge 'bottleneck', time=3414.000.
+Warning: Teleporting vehicle 'flow_congested.2008'; collision with vehicle 'flow_congested.2005', lane='approach_1', gap=-1.345089, time=3417.000, stage=move.
+Warning: Vehicle 'flow_congested.2008' ends teleporting on edge 'bottleneck', time=3417.000.
+Warning: Teleporting vehicle 'flow_congested.2029'; collision with vehicle 'flow_congested.2024', lane='approach_1', gap=-0.107662, time=3455.000, stage=move.
+Warning: Vehicle 'flow_congested.2029' ends teleporting on edge 'bottleneck', time=3455.000.
+Warning: Teleporting vehicle 'flow_congested.2032'; collision with vehicle 'flow_congested.2035', lane='approach_1', gap=-0.375124, time=3461.000, stage=move.
+Warning: Vehicle 'flow_congested.2032' ends teleporting on edge 'bottleneck', time=3461.000.
+Warning: Teleporting vehicle 'flow_congested.2072'; collision with vehicle 'flow_congested.2073', lane='approach_1', gap=-2.161063, time=3530.000, stage=move.
+Warning: Vehicle 'flow_congested.2072' ends teleporting on edge 'bottleneck', time=3530.000.
+Warning: Teleporting vehicle 'flow_congested.2087'; collision with vehicle 'flow_congested.2084', lane='approach_1', gap=-0.071954, time=3551.000, stage=move.
+Warning: Vehicle 'flow_congested.2087' ends teleporting on edge 'bottleneck', time=3551.000.
+Warning: Teleporting vehicle 'flow_congested.2109'; collision with vehicle 'flow_congested.2106', lane='approach_1', gap=-2.029729, time=3587.000, stage=move.
+Warning: Vehicle 'flow_congested.2109' ends teleporting on edge 'bottleneck', time=3587.000.
+[I 2026-11-22 12:36:32,578] A new study created in RDB with name: alt_sumo_example_flow_only_a4cf34a6fc5eb614
+sumo_example: ['validate', 'prepare', 'validate_assets', 'baseline', 'sensitivity', 'calibration', 'alternatives', 'av_matrix', 'evaluation', 'report']
+Estimated seconds including retries: 1498. Estimated storage: 6026 MB.
+Running simulation: sumo_example_baseline_seed1_20261122_123243_779584
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 1
+  Duration: 650s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed1_20261122_123243_779584
+
+[OK] Output validation passed
+  Trips completed: 266
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed1_20261122_123243_779584
+  Duration: 1.7s
+  Manifest: results\sumo_example\sumo_example_baseline_seed1_20261122_123243_779584\manifest.json
+Running simulation: sumo_example_baseline_seed42_20261122_123246_740942
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123246_740942
+
+[OK] Output validation passed
+  Trips completed: 2095
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123246_740942
+  Duration: 3.7s
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123246_740942\manifest.json
+Running simulation: sumo_example_baseline_seed42_20261122_123251_735153
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123251_735153
+
+[OK] Output validation passed
+  Trips completed: 1107
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123251_735153
+  Duration: 7.6s
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123251_735153\manifest.json
+Running simulation: sumo_example_baseline_seed42_20261122_123301_986194
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123301_986194
+
+[OK] Output validation passed
+  Trips completed: 980
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123301_986194
+  Duration: 6.9s
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123301_986194\manifest.json
+tau: IDENTIFIABLE (throughput_veh_per_hour, mean_speed, speed_variance, mean_travel_time)
+Running simulation: sumo_example_baseline_seed42_20261122_123311_654068
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123311_654068
+
+[OK] Output validation passed
+  Trips completed: 1075
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123311_654068
+  Duration: 7.4s
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123311_654068\manifest.json
+Running simulation: sumo_example_baseline_seed42_20261122_123321_643556
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123321_643556
+
+[OK] Output validation passed
+  Trips completed: 1302
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123321_643556
+  Duration: 5.7s
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123321_643556\manifest.json
+Running simulation: sumo_example_baseline_seed42_20261122_123330_011994
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123330_011994
+
+[OK] Output validation passed
+  Trips completed: 1385
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123330_011994
+  Duration: 6.9s
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123330_011994\manifest.json
+accel: IDENTIFIABLE (throughput_veh_per_hour, mean_speed, speed_variance, mean_travel_time)
+Running simulation: sumo_example_baseline_seed42_20261122_123339_328813
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123339_328813
+
+[OK] Output validation passed
+  Trips completed: 1330
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123339_328813
+  Duration: 5.2s
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123339_328813\manifest.json
+Running simulation: sumo_example_baseline_seed42_20261122_123347_058654
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123347_058654
+
+[OK] Output validation passed
+  Trips completed: 1305
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123347_058654
+  Duration: 6.0s
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123347_058654\manifest.json
+Running simulation: sumo_example_baseline_seed42_20261122_123355_214079
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123355_214079
+
+[OK] Output validation passed
+  Trips completed: 1254
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123355_214079
+  Duration: 5.4s
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123355_214079\manifest.json
+decel: IDENTIFIABLE (throughput_veh_per_hour, speed_variance, mean_travel_time)
+Running simulation: sumo_example_baseline_seed42_20261122_123402_978115
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123402_978115
+
+[OK] Output validation passed
+  Trips completed: 1305
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123402_978115
+  Duration: 4.9s
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123402_978115\manifest.json
+Running simulation: sumo_example_baseline_seed42_20261122_123410_161603
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123410_161603
+
+[OK] Output validation passed
+  Trips completed: 1305
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123410_161603
+  Duration: 5.0s
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123410_161603\manifest.json
+Running simulation: sumo_example_baseline_seed42_20261122_123417_435767
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123417_435767
+
+[OK] Output validation passed
+  Trips completed: 1305
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123417_435767
+  Duration: 6.9s
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123417_435767\manifest.json
+emergencyDecel: NON_IDENTIFIABLE (no metric exceeded seed noise)
+Running simulation: sumo_example_baseline_seed42_20261122_123427_146462
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123427_146462
+
+[OK] Output validation passed
+  Trips completed: 1519
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123427_146462
+  Duration: 8.2s
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123427_146462\manifest.json
+Running simulation: sumo_example_baseline_seed42_20261122_123438_282357
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+[I 2026-11-22 12:36:58,750] A new study created in RDB with name: alt_sumo_example_flow_only_295f2e0b4102a073
+[I 2026-11-22 12:37:27,892] A new study created in RDB with name: alt_sumo_example_flow_only_5c2dcd07987eef78
+Warning: Vehicle 'flow_congested.46' performs emergency braking on lane 'approach_1' with decel=9.000000, wished=4.500000, severity=1.000222, time=87.000.
+Warning: Vehicle 'flow_congested.133' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=236.000.
+Warning: Vehicle 'flow_congested.160' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=282.000.
+Warning: Teleporting vehicle 'flow_congested.166'; collision with vehicle 'flow_congested.162', lane='approach_0', gap=-0.801961, time=283.000, stage=move.
+Warning: Vehicle 'flow_congested.163' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=287.000.
+Warning: Vehicle 'flow_congested.166' ends teleporting on edge 'bottleneck', time=289.000.
+Warning: Vehicle 'flow_congested.201' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=346.000.
+Warning: Vehicle 'flow_congested.219' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=373.000.
+Warning: Vehicle 'flow_congested.47' performs emergency braking on lane 'approach_1' with decel=9.000000, wished=4.500000, severity=1.000222, time=89.000.
+Warning: Vehicle 'flow_congested.87' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=163.000.
+Warning: Vehicle 'flow_congested.104' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=185.000.
+Warning: Vehicle 'flow_congested.175' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=301.000.
+Warning: Vehicle 'flow_congested.156' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=323.000.
+Warning: Vehicle 'flow_congested.55' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=99.000.
+Warning: Vehicle 'flow_congested.91' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=167.000.
+Warning: Vehicle 'flow_congested.99' performs emergency braking on lane 'approach_1' with decel=9.000000, wished=4.500000, severity=1.000222, time=170.000.
+Warning: Vehicle 'flow_congested.115' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=204.000.
+Warning: Vehicle 'flow_congested.116' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=211.000.
+Warning: Vehicle 'flow_congested.122' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=219.000.
+Warning: Teleporting vehicle 'flow_congested.191'; collision with vehicle 'flow_congested.172', lane='approach_0', gap=-2.248417, time=326.000, stage=move.
+Warning: Vehicle 'flow_congested.191' ends teleporting on edge 'bottleneck', time=326.000.
+Warning: Vehicle 'flow_congested.207' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=393.000.
+Warning: Vehicle 'flow_congested.145' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=252.000.
+Warning: Vehicle 'flow_congested.163' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=286.000.
+Warning: Teleporting vehicle 'flow_congested.173'; collision with vehicle 'flow_congested.172', lane='approach_0', gap=-1.134677, time=296.000, stage=move.
+Warning: Vehicle 'flow_congested.173' ends teleporting on edge 'bottleneck', time=296.000.
+Warning: Vehicle 'flow_congested.32' performs emergency braking on lane 'approach_1' with decel=9.000000, wished=4.500000, severity=1.000222, time=78.000.
+Warning: Vehicle 'flow_congested.72' performs emergency braking on lane 'approach_1' with decel=9.000000, wished=4.500000, severity=1.000222, time=129.000.
+Warning: Vehicle 'flow_congested.120' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=210.000.
+Warning: Vehicle 'flow_congested.126' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=248.000.
+Warning: Vehicle 'flow_congested.150' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=299.000.
+Warning: Vehicle 'flow_congested.144' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=320.000.
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123438_282357
+
+[OK] Output validation passed
+  Trips completed: 1305
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123438_282357
+  Duration: 6.5s
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123438_282357\manifest.json
+Running simulation: sumo_example_baseline_seed42_20261122_123447_654631
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123447_654631
+
+[OK] Output validation passed
+  Trips completed: 1174
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123447_654631
+  Duration: 7.9s
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123447_654631\manifest.json
+minGap: IDENTIFIABLE (throughput_veh_per_hour, mean_speed, speed_variance, mean_travel_time)
+Running simulation: sumo_example_baseline_seed42_20261122_123458_247940
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123458_247940
+
+[OK] Output validation passed
+  Trips completed: 1741
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123458_247940
+  Duration: 3.6s
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123458_247940\manifest.json
+Running simulation: sumo_example_baseline_seed42_20261122_123504_167160
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123504_167160
+
+[OK] Output validation passed
+  Trips completed: 1305
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123504_167160
+  Duration: 4.9s
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123504_167160\manifest.json
+Running simulation: sumo_example_baseline_seed42_20261122_123511_190277
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123511_190277
+
+[OK] Output validation passed
+  Trips completed: 1068
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123511_190277
+  Duration: 4.8s
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123511_190277\manifest.json
+sigma: IDENTIFIABLE (throughput_veh_per_hour, mean_speed, speed_variance, mean_travel_time)
+Running simulation: sumo_example_baseline_seed42_20261122_123518_455622
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123518_455622
+
+[OK] Output validation passed
+  Trips completed: 1304
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123518_455622
+  Duration: 4.6s
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123518_455622\manifest.json
+Running simulation: sumo_example_baseline_seed42_20261122_123525_279932
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123525_279932
+
+[OK] Output validation passed
+  Trips completed: 1319
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123525_279932
+  Duration: 5.6s
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123525_279932\manifest.json
+Running simulation: sumo_example_baseline_seed42_20261122_123533_111132
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123533_111132
+
+[OK] Output validation passed
+  Trips completed: 1319
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123533_111132
+  Duration: 5.2s
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123533_111132\manifest.json
+lcStrategic: IDENTIFIABLE (mean_speed)
+Running simulation: sumo_example_baseline_seed42_20261122_123541_241599
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123541_241599
+
+[OK] Output validation passed
+  Trips completed: 1952
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123541_241599
+  Duration: 4.9s
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123541_241599\manifest.json
+Running simulation: sumo_example_baseline_seed42_20261122_123548_597735
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123548_597735
+
+[OK] Output validation passed
+  Trips completed: 1171
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123548_597735
+  Duration: 6.3s
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123548_597735\manifest.json
+Running simulation: sumo_example_baseline_seed42_20261122_123557_543502
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123557_543502
+
+[OK] Output validation passed
+  Trips completed: 1305
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123557_543502
+  Duration: 6.7s
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123557_543502\manifest.json
+lcCooperative: IDENTIFIABLE (throughput_veh_per_hour, mean_speed, speed_variance, mean_travel_time)
+Running simulation: sumo_example_baseline_seed42_20261122_123606_951708
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123606_951708
+
+[OK] Output validation passed
+  Trips completed: 1304
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123606_951708
+  Duration: 5.7s
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123606_951708\manifest.json
+Running simulation: sumo_example_baseline_seed42_20261122_123615_081839
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123615_081839
+
+[OK] Output validation passed
+  Trips completed: 1305
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123615_081839
+  Duration: 6.0s
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123615_081839\manifest.json
+Running simulation: sumo_example_baseline_seed42_20261122_123623_381683
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123623_381683
+
+[OK] Output validation passed
+  Trips completed: 1313
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123623_381683
+  Duration: 5.1s
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123623_381683\manifest.json
+lcSpeedGain: IDENTIFIABLE (speed_variance)
+Running simulation: sumo_example_baseline_seed42_20261122_123632_603909
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 42
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed42_20261122_123632_603909
+
+[OK] Output validation passed
+  Trips completed: 1305
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed42_20261122_123632_603909
+  Duration: 5.2s
+Warning: Vehicle 'flow_congested.11' performs emergency braking on lane 'approach_1' with decel=9.000000, wished=4.500000, severity=1.000222, time=33.000.
+Warning: Vehicle 'flow_congested.22' performs emergency braking on lane 'approach_1' with decel=9.000000, wished=4.500000, severity=1.000222, time=49.000.
+Warning: Vehicle 'flow_congested.50' performs emergency braking on lane 'approach_1' with decel=9.000000, wished=4.500000, severity=1.000222, time=97.000.
+Warning: Vehicle 'flow_congested.46' performs emergency braking on lane 'approach_1' with decel=9.000000, wished=4.500000, severity=1.000222, time=85.000.
+Warning: Vehicle 'flow_congested.124' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=227.000.
+Warning: Vehicle 'flow_congested.140' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=244.000.
+Warning: Vehicle 'flow_congested.151' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=264.000.
+Warning: Vehicle 'flow_congested.164' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=283.000.
+Warning: Vehicle 'flow_congested.186' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=320.000.
+Warning: Vehicle 'flow_congested.187' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=323.000.
+Warning: Vehicle 'flow_congested.47' performs emergency braking on lane 'approach_1' with decel=9.000000, wished=4.500000, severity=1.000222, time=89.000.
+Warning: Vehicle 'flow_congested.57' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=109.000.
+Warning: Vehicle 'flow_congested.109' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=193.000.
+Warning: Vehicle 'flow_congested.120' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=207.000.
+Warning: Vehicle 'flow_congested.123' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=216.000.
+Warning: Vehicle 'flow_congested.153' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=267.000.
+Warning: Vehicle 'flow_congested.204' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=348.000.
+Warning: Vehicle 'flow_congested.14' performs emergency braking on lane 'approach_1' with decel=9.000000, wished=4.500000, severity=1.000222, time=36.000.
+Warning: Vehicle 'flow_congested.109' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=194.000.
+Warning: Vehicle 'flow_congested.122' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=220.000.
+Warning: Vehicle 'flow_congested.135' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=233.000.
+Warning: Vehicle 'flow_congested.147' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=257.000.
+Warning: Vehicle 'flow_congested.153' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=269.000.
+Warning: Vehicle 'flow_congested.160' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=276.000.
+Warning: Vehicle 'flow_congested.217' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=371.000.
+Warning: Vehicle 'flow_congested.15' performs emergency braking on lane 'approach_1' with decel=9.000000, wished=4.500000, severity=1.000222, time=43.000.
+Warning: Vehicle 'flow_congested.17' performs emergency braking on lane 'approach_1' with decel=9.000000, wished=4.500000, severity=1.000222, time=44.000.
+Warning: Vehicle 'flow_congested.144' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=252.000.
+Warning: Teleporting vehicle 'flow_congested.157'; collision with vehicle 'flow_congested.124', lane='approach_0', gap=-0.042216, time=269.000, stage=move.
+Warning: Vehicle 'flow_congested.157' ends teleporting on edge 'bottleneck', time=274.000.
+Warning: Vehicle 'flow_congested.175' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=303.000.
+Warning: Vehicle 'flow_congested.32' performs emergency braking on lane 'approach_1' with decel=9.000000, wished=4.500000, severity=1.000222, time=78.000.
+Warning: Vehicle 'flow_congested.72' performs emergency braking on lane 'approach_1' with decel=9.000000, wished=4.500000, severity=1.000222, time=129.000.
+Warning: Vehicle 'flow_congested.120' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=210.000.
+Warning: Vehicle 'flow_congested.126' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=248.000.
+Warning: Vehicle 'flow_congested.150' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=299.000.
+Warning: Vehicle 'flow_congested.144' performs emergency braking on lane 'approach_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=320.000.
+Warning: Vehicle 'flow_congested.50' performs emergency braking on lane 'approach_1' with decel=9.000000, wished=4.500000, severity=1.000222, time=97.000.
+  Manifest: results\sumo_example\sumo_example_baseline_seed42_20261122_123632_603909\manifest.json
+Running simulation: sumo_example_baseline_seed489688929_20261122_123640_918965
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 489688929
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed489688929_20261122_123640_918965
+
+[OK] Output validation passed
+  Trips completed: 1296
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed489688929_20261122_123640_918965
+  Duration: 4.6s
+  Manifest: results\sumo_example\sumo_example_baseline_seed489688929_20261122_123640_918965\manifest.json
+Trial 0: objective 0.146119, fit 95.23/100
+Running simulation: sumo_example_baseline_seed762422079_20261122_123650_072904
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 762422079
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed762422079_20261122_123650_072904
+
+[OK] Output validation passed
+  Trips completed: 1405
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed762422079_20261122_123650_072904
+  Duration: 3.9s
+  Manifest: results\sumo_example\sumo_example_baseline_seed762422079_20261122_123650_072904\manifest.json
+Trial 1: objective 4.951338, fit 36.11/100
+Running simulation: sumo_example_baseline_seed921244910_20261122_123701_820993
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 921244910
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed921244910_20261122_123701_820993
+
+[OK] Output validation passed
+  Trips completed: 1284
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed921244910_20261122_123701_820993
+  Duration: 7.9s
+  Manifest: results\sumo_example\sumo_example_baseline_seed921244910_20261122_123701_820993\manifest.json
+Trial 0: objective 0.172893, fit 94.28/100
+Running simulation: sumo_example_baseline_seed1932677096_20261122_123715_104676
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 1932677096
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed1932677096_20261122_123715_104676
+
+[OK] Output validation passed
+  Trips completed: 1290
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed1932677096_20261122_123715_104676
+  Duration: 6.4s
+  Manifest: results\sumo_example\sumo_example_baseline_seed1932677096_20261122_123715_104676\manifest.json
+Trial 1: objective 0.158246, fit 93.93/100
+Running simulation: sumo_example_baseline_seed679021193_20261122_123731_162321
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 679021193
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed679021193_20261122_123731_162321
+
+[OK] Output validation passed
+  Trips completed: 1296
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed679021193_20261122_123731_162321
+  Duration: 5.8s
+  Manifest: results\sumo_example\sumo_example_baseline_seed679021193_20261122_123731_162321\manifest.json
+Trial 0: objective 0.163309, fit 94.55/100
+Running simulation: sumo_example_baseline_seed1992785667_20261122_123740_587648
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 1992785667
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed1992785667_20261122_123740_587648
+
+[OK] Output validation passed
+  Trips completed: 1150
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed1992785667_20261122_123740_587648
+  Duration: 4.5s
+  Manifest: results\sumo_example\sumo_example_baseline_seed1992785667_20261122_123740_587648\manifest.json
+Trial 1: objective 2.597695, fit 53.44/100
+Running simulation: sumo_example_av_a_0_seed1_20261122_123748_902856
+  Dataset: sumo_example
+  Scenario: av_a_0
+  Seed: 1
+  Duration: 650s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_av_a_0_seed1_20261122_123748_902856
+
+[OK] Output validation passed
+  Trips completed: 270
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_av_a_0_seed1_20261122_123748_902856
+  Duration: 1.2s
+  Manifest: results\sumo_example\sumo_example_av_a_0_seed1_20261122_123748_902856\manifest.json
+Running simulation: sumo_example_av_a_0_seed2_20261122_123750_884691
+  Dataset: sumo_example
+  Scenario: av_a_0
+  Seed: 2
+  Duration: 650s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_av_a_0_seed2_20261122_123750_884691
+
+[OK] Output validation passed
+  Trips completed: 251
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_av_a_0_seed2_20261122_123750_884691
+  Duration: 1.4s
+  Manifest: results\sumo_example\sumo_example_av_a_0_seed2_20261122_123750_884691\manifest.json
+Running simulation: sumo_example_av_a_25_seed1_20261122_123752_938226
+  Dataset: sumo_example
+  Scenario: av_a_25
+  Seed: 1
+  Duration: 650s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_av_a_25_seed1_20261122_123752_938226
+
+[OK] Output validation passed
+  Trips completed: 258
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_av_a_25_seed1_20261122_123752_938226
+  Duration: 1.4s
+  Manifest: results\sumo_example\sumo_example_av_a_25_seed1_20261122_123752_938226\manifest.json
+Running simulation: sumo_example_av_a_25_seed2_20261122_123755_007051
+  Dataset: sumo_example
+  Scenario: av_a_25
+  Seed: 2
+  Duration: 650s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_av_a_25_seed2_20261122_123755_007051
+
+[OK] Output validation passed
+  Trips completed: 237
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_av_a_25_seed2_20261122_123755_007051
+  Duration: 1.3s
+  Manifest: results\sumo_example\sumo_example_av_a_25_seed2_20261122_123755_007051\manifest.json
+Running simulation: sumo_example_av_a_50_seed1_20261122_123756_984599
+  Dataset: sumo_example
+  Scenario: av_a_50
+  Seed: 1
+  Duration: 650s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_av_a_50_seed1_20261122_123756_984599
+
+[OK] Output validation passed
+  Trips completed: 236
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_av_a_50_seed1_20261122_123756_984599
+  Duration: 1.4s
+  Manifest: results\sumo_example\sumo_example_av_a_50_seed1_20261122_123756_984599\manifest.json
+Running simulation: sumo_example_av_a_50_seed2_20261122_123759_150561
+  Dataset: sumo_example
+  Scenario: av_a_50
+  Seed: 2
+  Duration: 650s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_av_a_50_seed2_20261122_123759_150561
+
+[OK] Output validation passed
+  Trips completed: 239
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_av_a_50_seed2_20261122_123759_150561
+  Duration: 2.2s
+  Manifest: results\sumo_example\sumo_example_av_a_50_seed2_20261122_123759_150561\manifest.json
+Running simulation: sumo_example_av_a_75_seed1_20261122_123802_117391
+  Dataset: sumo_example
+  Scenario: av_a_75
+  Seed: 1
+  Duration: 650s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_av_a_75_seed1_20261122_123802_117391
+
+[OK] Output validation passed
+  Trips completed: 231
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_av_a_75_seed1_20261122_123802_117391
+  Duration: 1.6s
+  Manifest: results\sumo_example\sumo_example_av_a_75_seed1_20261122_123802_117391\manifest.json
+Running simulation: sumo_example_av_a_75_seed2_20261122_123804_606470
+  Dataset: sumo_example
+  Scenario: av_a_75
+  Seed: 2
+  Duration: 650s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_av_a_75_seed2_20261122_123804_606470
+
+[OK] Output validation passed
+  Trips completed: 235
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_av_a_75_seed2_20261122_123804_606470
+  Duration: 2.0s
+  Manifest: results\sumo_example\sumo_example_av_a_75_seed2_20261122_123804_606470\manifest.json
+Running simulation: sumo_example_av_a_100_seed1_20261122_123807_314195
+  Dataset: sumo_example
+  Scenario: av_a_100
+  Seed: 1
+  Duration: 650s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_av_a_100_seed1_20261122_123807_314195
+
+[OK] Output validation passed
+  Trips completed: 225
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_av_a_100_seed1_20261122_123807_314195
+  Duration: 1.7s
+  Manifest: results\sumo_example\sumo_example_av_a_100_seed1_20261122_123807_314195\manifest.json
+Running simulation: sumo_example_av_a_100_seed2_20261122_123809_734088
+  Dataset: sumo_example
+  Scenario: av_a_100
+  Seed: 2
+  Duration: 650s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_av_a_100_seed2_20261122_123809_734088
+
+[OK] Output validation passed
+  Trips completed: 228
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_av_a_100_seed2_20261122_123809_734088
+  Duration: 1.6s
+  Manifest: results\sumo_example\sumo_example_av_a_100_seed2_20261122_123809_734088\manifest.json
+Running simulation: sumo_example_av_a_0_seed1_20261122_123812_049980
+  Dataset: sumo_example
+  Scenario: av_a_0
+  Seed: 1
+  Duration: 650s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_av_a_0_seed1_20261122_123812_049980
+
+[OK] Output validation passed
+  Trips completed: 259
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_av_a_0_seed1_20261122_123812_049980
+  Duration: 1.7s
+  Manifest: results\sumo_example\sumo_example_av_a_0_seed1_20261122_123812_049980\manifest.json
+Running simulation: sumo_example_av_a_0_seed2_20261122_123814_480992
+  Dataset: sumo_example
+  Scenario: av_a_0
+  Seed: 2
+  Duration: 650s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_av_a_0_seed2_20261122_123814_480992
+
+[OK] Output validation passed
+  Trips completed: 261
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_av_a_0_seed2_20261122_123814_480992
+  Duration: 1.3s
+  Manifest: results\sumo_example\sumo_example_av_a_0_seed2_20261122_123814_480992\manifest.json
+Running simulation: sumo_example_av_a_25_seed1_20261122_123816_670318
+  Dataset: sumo_example
+  Scenario: av_a_25
+  Seed: 1
+  Duration: 650s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_av_a_25_seed1_20261122_123816_670318
+
+[OK] Output validation passed
+  Trips completed: 243
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_av_a_25_seed1_20261122_123816_670318
+  Duration: 1.7s
+  Manifest: results\sumo_example\sumo_example_av_a_25_seed1_20261122_123816_670318\manifest.json
+Running simulation: sumo_example_av_a_25_seed2_20261122_123819_034821
+  Dataset: sumo_example
+  Scenario: av_a_25
+  Seed: 2
+  Duration: 650s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_av_a_25_seed2_20261122_123819_034821
+
+[OK] Output validation passed
+  Trips completed: 242
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_av_a_25_seed2_20261122_123819_034821
+  Duration: 1.6s
+  Manifest: results\sumo_example\sumo_example_av_a_25_seed2_20261122_123819_034821\manifest.json
+Running simulation: sumo_example_av_a_50_seed1_20261122_123821_388237
+  Dataset: sumo_example
+  Scenario: av_a_50
+  Seed: 1
+  Duration: 650s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_av_a_50_seed1_20261122_123821_388237
+
+[OK] Output validation passed
+  Trips completed: 224
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_av_a_50_seed1_20261122_123821_388237
+  Duration: 1.2s
+  Manifest: results\sumo_example\sumo_example_av_a_50_seed1_20261122_123821_388237\manifest.json
+Running simulation: sumo_example_av_a_50_seed2_20261122_123823_294208
+  Dataset: sumo_example
+  Scenario: av_a_50
+  Seed: 2
+  Duration: 650s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_av_a_50_seed2_20261122_123823_294208
+
+[OK] Output validation passed
+  Trips completed: 244
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_av_a_50_seed2_20261122_123823_294208
+  Duration: 1.2s
+  Manifest: results\sumo_example\sumo_example_av_a_50_seed2_20261122_123823_294208\manifest.json
+Running simulation: sumo_example_av_a_75_seed1_20261122_123825_109757
+  Dataset: sumo_example
+  Scenario: av_a_75
+  Seed: 1
+  Duration: 650s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_av_a_75_seed1_20261122_123825_109757
+
+[OK] Output validation passed
+  Trips completed: 240
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_av_a_75_seed1_20261122_123825_109757
+  Duration: 1.2s
+  Manifest: results\sumo_example\sumo_example_av_a_75_seed1_20261122_123825_109757\manifest.json
+Running simulation: sumo_example_av_a_75_seed2_20261122_123827_000891
+  Dataset: sumo_example
+  Scenario: av_a_75
+  Seed: 2
+  Duration: 650s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_av_a_75_seed2_20261122_123827_000891
+
+[OK] Output validation passed
+  Trips completed: 235
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_av_a_75_seed2_20261122_123827_000891
+  Duration: 1.3s
+  Manifest: results\sumo_example\sumo_example_av_a_75_seed2_20261122_123827_000891\manifest.json
+Running simulation: sumo_example_av_a_100_seed1_20261122_123829_000677
+  Dataset: sumo_example
+  Scenario: av_a_100
+  Seed: 1
+  Duration: 650s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_av_a_100_seed1_20261122_123829_000677
+
+[OK] Output validation passed
+  Trips completed: 225
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_av_a_100_seed1_20261122_123829_000677
+  Duration: 1.3s
+  Manifest: results\sumo_example\sumo_example_av_a_100_seed1_20261122_123829_000677\manifest.json
+Running simulation: sumo_example_av_a_100_seed2_20261122_123830_919100
+  Dataset: sumo_example
+  Scenario: av_a_100
+  Seed: 2
+  Duration: 650s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_av_a_100_seed2_20261122_123830_919100
+
+[OK] Output validation passed
+  Trips completed: 228
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_av_a_100_seed2_20261122_123830_919100
+  Duration: 1.3s
+  Manifest: results\sumo_example\sumo_example_av_a_100_seed2_20261122_123830_919100\manifest.json
+============================================================
+ROBO-28 Frozen Definition Verifier
+============================================================
+
+Verifying integrity...
+  [PASS] kpi_definitions.md: MATCH
+  [PASS] rubrics.md: MATCH
+  [PASS] split_definition.md: MATCH
+  [PASS] baseline_variability.json: MATCH
+  [PASS] ../calibration/alternative_rules.md: MATCH
+
+============================================================
+[PASS] VERIFICATION PASSED: All frozen files intact
+============================================================
+  validate: COMPLETE
+  prepare: COMPLETE
+  validate_assets: COMPLETE
+  baseline: COMPLETE
+  sensitivity: COMPLETE
+  calibration: COMPLETE
+  alternatives: COMPLETE
+  av_matrix: COMPLETE
+  evaluation: COMPLETE
+  report: COMPLETE
+Pipeline status: COMPLETE

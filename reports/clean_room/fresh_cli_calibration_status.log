@@ -1,0 +1,5 @@
+C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main calibration status
+usage: robo28 calibration [-h]
+                          {alternatives,run,sensitivity,list,show,evaluate,compare,objective-check,validate-mapping,oracle-test}
+                          ...
+robo28 calibration: error: argument calibration_command: invalid choice: 'status' (choose from 'alternatives', 'run', 'sensitivity', 'list', 'show', 'evaluate', 'compare', 'objective-check', 'validate-mapping', 'oracle-test')

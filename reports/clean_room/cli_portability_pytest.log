@@ -1,0 +1,17 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.1.1, pluggy-1.7.0
+rootdir: C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 7 items
+
+tests\unit\test_cli.py ....F..                                           [100%]
+
+================================== FAILURES ===================================
+__________ TestCLIStubs.test_experiments_run_reports_missing_config ___________
+tests\unit\test_cli.py:71: in test_experiments_run_reports_missing_config
+    assert missing.name in result.stdout
+E   assert 'missing-matrix.yaml' in "============================================================\nROBO-28 Frozen Definition Verifier\n===================...===============\n[!] [Errno 2] No such file or directory: 'results\\\\calibration\\\\sumo_example_alternatives.json'\n"
+E    +  where 'missing-matrix.yaml' = WindowsPath('C:/Users/indra/AppData/Local/Temp/pytest-of-indra/pytest-114/test_experiments_run_reports_m0/missing-matrix.yaml').name
+E    +  and   "============================================================\nROBO-28 Frozen Definition Verifier\n===================...===============\n[!] [Errno 2] No such file or directory: 'results\\\\calibration\\\\sumo_example_alternatives.json'\n" = CompletedProcess(args=['C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe...===\n[!] [Errno 2] No such file or directory: 'results\\\\calibration\\\\sumo_example_alternatives.json'\n", stderr='').stdout
+========================= 1 failed, 6 passed in 4.73s =========================

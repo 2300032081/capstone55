@@ -1,0 +1,27 @@
+============================================================
+ROBO-28 Frozen Definition Verifier
+============================================================
+
+Verifying integrity...
+  [PASS] kpi_definitions.md: MATCH
+  [PASS] rubrics.md: MATCH
+  [PASS] split_definition.md: MATCH
+  [PASS] baseline_variability.json: MATCH
+  [PASS] ../calibration/alternative_rules.md: MATCH
+
+============================================================
+[PASS] VERIFICATION PASSED: All frozen files intact
+============================================================
+sumo_example: ['validate', 'prepare', 'validate_assets', 'baseline', 'sensitivity', 'calibration', 'alternatives', 'av_matrix', 'evaluation', 'report']
+Estimated seconds including retries: 1498. Estimated storage: 6026 MB.
+  validate: COMPLETE
+  prepare: COMPLETE
+  validate_assets: COMPLETE
+  baseline: COMPLETE
+  sensitivity: COMPLETE
+  calibration: COMPLETE
+  alternatives: COMPLETE
+  av_matrix: COMPLETE
+  evaluation: COMPLETE
+  report: COMPLETE
+Pipeline status: COMPLETE

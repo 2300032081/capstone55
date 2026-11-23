@@ -1,0 +1,23 @@
+C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main simulation validate-assets --dataset sumo_example
+
+Validating SUMO assets: sumo_example
+======================================================================
+
+  [OK] Config loaded: sumo_example
+  [OK] Network file exists: datasets\sumo_example\sumo\example.net.xml
+  [OK] Routes file exists: datasets\sumo_example\sumo\example.rou.xml
+  [OK] Config file exists: datasets\sumo_example\sumo\example.sumocfg
+  [OK] Additional file exists: datasets\sumo_example\sumo\example.add.xml
+  [OK] Network is valid XML
+  [OK] Routes is valid XML
+  [OK] Config is valid XML
+  [OK] Additional is valid XML
+  [OK] sumocfg net-file reference correct
+  [OK] sumocfg route-files reference correct
+  [OK] sumocfg additional-files reference correct
+  [OK] netconvert can load network
+  [OK] SUMO 1-step test run succeeded
+  ==> All validation checks passed
+
+[OK] All asset validation checks passed
+

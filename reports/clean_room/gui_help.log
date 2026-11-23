@@ -1,0 +1,14 @@
+C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main simulation gui --help
+usage: robo28 simulation gui [-h] --dataset DATASET [--seed SEED]
+                             [--scenario SCENARIO] [--reference REFERENCE]
+                             [--no-gui] [--duration DURATION]
+
+options:
+  -h, --help            show this help message and exit
+  --dataset DATASET     Dataset identifier
+  --seed SEED           Random seed (optional)
+  --scenario SCENARIO   Scenario for live inspection
+  --reference REFERENCE
+                        first_av, first_hv, or a specific SUMO vehicle ID
+  --no-gui              Record inspector values without GUI windows
+  --duration DURATION   Shorten the simulation horizon in seconds

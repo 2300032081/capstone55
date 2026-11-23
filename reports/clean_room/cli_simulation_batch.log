@@ -1,0 +1,4 @@
+C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main simulation batch
+usage: robo28 simulation [-h]
+                         {smoke-test,run,gui,validate,validate-assets} ...
+robo28 simulation: error: argument simulation_command: invalid choice: 'batch' (choose from 'smoke-test', 'run', 'gui', 'validate', 'validate-assets')

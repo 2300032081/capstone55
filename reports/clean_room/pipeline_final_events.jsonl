@@ -1,0 +1,93 @@
+{"time": "2026-11-22T07:01:32.815931+00:00", "event": "pipeline_started", "resume": false, "estimate": {"estimated_seconds": 958, "estimated_storage_mb": 2786, "stage_seconds": {"baseline": 12, "calibration": 60, "alternatives": 120, "av_matrix": 287}}, "run_id": "2a8f5758694041d7"}
+{"time": "2026-11-22T07:01:32.818926+00:00", "event": "stage_started", "stage": "validate", "cache_key": "2f1ec9ed4f94014eb4eb73e27beb202b312437794daa1c9d0af68c933cf3b0a8"}
+{"time": "2026-11-22T07:01:32.843178+00:00", "event": "stage_finished", "stage": "validate", "status": "COMPLETE", "elapsed_seconds": 0.015000000000327418, "reason": null}
+{"time": "2026-11-22T07:01:32.846363+00:00", "event": "stage_started", "stage": "prepare", "cache_key": "8461bd8428e093b375a4045f1c7b824403d544d19ecbf7bcca36601d0c9874e9"}
+{"time": "2026-11-22T07:01:32.866572+00:00", "event": "stage_finished", "stage": "prepare", "status": "COMPLETE", "elapsed_seconds": 0.016000000000531145, "reason": null}
+{"time": "2026-11-22T07:01:32.869572+00:00", "event": "stage_started", "stage": "validate_assets", "cache_key": "9f47abd4e34ee93b66981d0dc20b5432723b7213a0d75f4fe24811988a9889f2"}
+{"time": "2026-11-22T07:01:33.168259+00:00", "event": "stage_finished", "stage": "validate_assets", "status": "COMPLETE", "elapsed_seconds": 0.2969999999995707, "reason": null}
+{"time": "2026-11-22T07:01:33.171255+00:00", "event": "stage_started", "stage": "baseline", "cache_key": "c87d1e2061bf0ac25621bcbdcfd9432273325436f6261884f860344e8e455a16"}
+{"time": "2026-11-22T07:01:35.334313+00:00", "event": "stage_finished", "stage": "baseline", "status": "COMPLETE", "elapsed_seconds": 2.1710000000002765, "reason": null}
+{"time": "2026-11-22T07:01:35.337982+00:00", "event": "stage_started", "stage": "sensitivity", "cache_key": "03a96d1fe9403183fa5fc8efbeea11310986ce245389cdf3960c9ff2431226ee"}
+{"time": "2026-11-22T07:01:35.470370+00:00", "event": "stage_attempt_failed", "stage": "sensitivity", "attempt": 1, "error": "Missing sensitivity report: results\\sumo_example\\sensitivity_report.json"}
+{"time": "2026-11-22T07:01:35.472373+00:00", "event": "stage_finished", "stage": "sensitivity", "status": "FAILED", "elapsed_seconds": 0.14099999999962165, "reason": "Missing sensitivity report: results\\sumo_example\\sensitivity_report.json"}
+{"time": "2026-11-22T07:01:35.473371+00:00", "event": "stage_started", "stage": "calibration", "cache_key": "4d6261ff614e58359f396386a23b1c161ea509b5d95b7091c90b1208caf9071c"}
+{"time": "2026-11-22T07:01:35.474878+00:00", "event": "stage_finished", "stage": "calibration", "status": "BLOCKED", "elapsed_seconds": 0, "reason": "Upstream stage unavailable"}
+{"time": "2026-11-22T07:01:35.475883+00:00", "event": "stage_started", "stage": "alternatives", "cache_key": "e8df4a19044c4973c5cc474661f5e47e7fd427ec300b9519e3a80d065fccd02b"}
+{"time": "2026-11-22T07:01:35.478547+00:00", "event": "stage_finished", "stage": "alternatives", "status": "BLOCKED", "elapsed_seconds": 0, "reason": "Upstream stage unavailable"}
+{"time": "2026-11-22T07:01:35.479579+00:00", "event": "stage_started", "stage": "av_matrix", "cache_key": "8c64720e2d2c7dee04fe590c3eacb23e6d99d23ac91442ef08e16e456f503a2a"}
+{"time": "2026-11-22T07:01:35.479579+00:00", "event": "stage_finished", "stage": "av_matrix", "status": "BLOCKED", "elapsed_seconds": 0, "reason": "Upstream stage unavailable"}
+{"time": "2026-11-22T07:01:35.484423+00:00", "event": "stage_started", "stage": "evaluation", "cache_key": "54d0286c0e308bc9d6680e868d64202ec8d8143eb86083e895c2a82c2d79d07c"}
+{"time": "2026-11-22T07:01:35.484423+00:00", "event": "stage_finished", "stage": "evaluation", "status": "BLOCKED", "elapsed_seconds": 0, "reason": "Upstream stage unavailable"}
+{"time": "2026-11-22T07:01:35.496348+00:00", "event": "pipeline_finished", "status": "FAILED", "report": "results\\sumo_example\\pipeline\\report.json"}
+{"time": "2026-11-22T07:02:43.467680+00:00", "event": "pipeline_started", "resume": false, "estimate": {"estimated_seconds": 1498, "estimated_storage_mb": 6026, "stage_seconds": {"baseline": 12, "sensitivity": 270, "calibration": 60, "alternatives": 120, "av_matrix": 287}}, "run_id": "67f71f4c988b49fe"}
+{"time": "2026-11-22T07:02:43.468744+00:00", "event": "stage_started", "stage": "validate", "cache_key": "dd84257aacf454141ea1d8b8f478498fc70b5c1903d0fdcc86390d38d7c73acc"}
+{"time": "2026-11-22T07:02:43.485926+00:00", "event": "stage_finished", "stage": "validate", "status": "COMPLETE", "elapsed_seconds": 0.01599999999962165, "reason": null}
+{"time": "2026-11-22T07:02:43.486393+00:00", "event": "stage_started", "stage": "prepare", "cache_key": "f354b2b5ff5c421c3e885a1a8ec76a69d5841a16cbe4561beda46aa8b54a12f6"}
+{"time": "2026-11-22T07:02:43.503954+00:00", "event": "stage_finished", "stage": "prepare", "status": "COMPLETE", "elapsed_seconds": 0.014999999999417923, "reason": null}
+{"time": "2026-11-22T07:02:43.505825+00:00", "event": "stage_started", "stage": "validate_assets", "cache_key": "261584ba954df88bdc2038719abe3073aae0dbada7f262a515ecd00692db90e6"}
+{"time": "2026-11-22T07:02:43.775187+00:00", "event": "stage_finished", "stage": "validate_assets", "status": "COMPLETE", "elapsed_seconds": 0.26600000000053114, "reason": null}
+{"time": "2026-11-22T07:02:43.777187+00:00", "event": "stage_started", "stage": "baseline", "cache_key": "1513bd11e5aa53f0b0c665a2308eef453e6e6e24035c6cb2e61ddbe0f5b19879"}
+{"time": "2026-11-22T07:02:46.426758+00:00", "event": "stage_finished", "stage": "baseline", "status": "COMPLETE", "elapsed_seconds": 2.655999999999949, "reason": null}
+{"time": "2026-11-22T07:02:46.431196+00:00", "event": "stage_started", "stage": "sensitivity", "cache_key": "f68e22659e94aa07c9ad6b9a4dd823dbe94a76a5976afc5a964ed0de736f858d"}
+{"time": "2026-11-22T07:06:31.202671+00:00", "event": "stage_finished", "stage": "sensitivity", "status": "COMPLETE", "elapsed_seconds": 224.75, "reason": null}
+{"time": "2026-11-22T07:06:31.204771+00:00", "event": "stage_started", "stage": "calibration", "cache_key": "c4c2246cdf70d13afaf46703faaccea09f59ca6816eabe58774680826623fdfa"}
+{"time": "2026-11-22T07:06:58.257352+00:00", "event": "stage_finished", "stage": "calibration", "status": "COMPLETE", "elapsed_seconds": 27.04699999999957, "reason": null}
+{"time": "2026-11-22T07:06:58.268527+00:00", "event": "stage_started", "stage": "alternatives", "cache_key": "5fbdda8f29f4e79d816c2e474f4e3750a91cae6768e3b47635538e13f072cb12"}
+{"time": "2026-11-22T07:07:48.774328+00:00", "event": "stage_finished", "stage": "alternatives", "status": "COMPLETE", "elapsed_seconds": 50.51600000000053, "reason": null}
+{"time": "2026-11-22T07:07:48.780377+00:00", "event": "stage_started", "stage": "av_matrix", "cache_key": "db5583344c996cb46cb9de786ea718577555e0be8cd4741c0455cdd580b063a2"}
+{"time": "2026-11-22T07:08:33.191161+00:00", "event": "stage_finished", "stage": "av_matrix", "status": "COMPLETE", "elapsed_seconds": 44.42199999999957, "reason": null}
+{"time": "2026-11-22T07:08:33.196149+00:00", "event": "stage_started", "stage": "evaluation", "cache_key": "d975cf2aa105ec6dd75fcfa85986433341114403f3df12087ed84be08115bbc4"}
+{"time": "2026-11-22T07:08:33.235798+00:00", "event": "stage_finished", "stage": "evaluation", "status": "COMPLETE", "elapsed_seconds": 0.03099999999994907, "reason": "Smoke horizon differs from the frozen baseline horizon"}
+{"time": "2026-11-22T07:08:33.253075+00:00", "event": "pipeline_finished", "status": "COMPLETE", "report": "results\\sumo_example\\pipeline\\report.json"}
+{"time": "2026-11-22T07:08:35.519084+00:00", "event": "pipeline_started", "resume": true, "estimate": {"estimated_seconds": 1498, "estimated_storage_mb": 6026, "stage_seconds": {"baseline": 12, "sensitivity": 270, "calibration": 60, "alternatives": 120, "av_matrix": 287}}, "run_id": "67f71f4c988b49fe"}
+{"time": "2026-11-22T07:08:35.525122+00:00", "event": "stage_reused", "stage": "validate", "cache_key": "dd84257aacf454141ea1d8b8f478498fc70b5c1903d0fdcc86390d38d7c73acc"}
+{"time": "2026-11-22T07:08:35.525122+00:00", "event": "stage_reused", "stage": "prepare", "cache_key": "f354b2b5ff5c421c3e885a1a8ec76a69d5841a16cbe4561beda46aa8b54a12f6"}
+{"time": "2026-11-22T07:08:35.526085+00:00", "event": "stage_reused", "stage": "validate_assets", "cache_key": "261584ba954df88bdc2038719abe3073aae0dbada7f262a515ecd00692db90e6"}
+{"time": "2026-11-22T07:08:35.535694+00:00", "event": "stage_reused", "stage": "baseline", "cache_key": "1513bd11e5aa53f0b0c665a2308eef453e6e6e24035c6cb2e61ddbe0f5b19879"}
+{"time": "2026-11-22T07:08:35.535694+00:00", "event": "stage_invalidated", "stage": "sensitivity", "reason": "input, output, or checkpoint changed", "cache_key": "f68e22659e94aa07c9ad6b9a4dd823dbe94a76a5976afc5a964ed0de736f858d"}
+{"time": "2026-11-22T07:08:35.535694+00:00", "event": "stage_started", "stage": "sensitivity", "cache_key": "f68e22659e94aa07c9ad6b9a4dd823dbe94a76a5976afc5a964ed0de736f858d"}
+{"time": "2026-11-22T07:08:35.747028+00:00", "event": "stage_finished", "stage": "sensitivity", "status": "COMPLETE", "elapsed_seconds": 0.20300000000042928, "reason": null}
+{"time": "2026-11-22T07:08:35.748990+00:00", "event": "stage_invalidated", "stage": "calibration", "reason": "input, output, or checkpoint changed", "cache_key": "d348c7bca8b7d8487d0a7d69e6dc10377203efd6c6247f5d2440c692c4fb18a6"}
+{"time": "2026-11-22T07:08:35.748990+00:00", "event": "stage_started", "stage": "calibration", "cache_key": "d348c7bca8b7d8487d0a7d69e6dc10377203efd6c6247f5d2440c692c4fb18a6"}
+{"time": "2026-11-22T07:09:02.843941+00:00", "event": "stage_finished", "stage": "calibration", "status": "COMPLETE", "elapsed_seconds": 27.092999999999847, "reason": null}
+{"time": "2026-11-22T07:09:02.848811+00:00", "event": "stage_invalidated", "stage": "alternatives", "reason": "input, output, or checkpoint changed", "cache_key": "8ac468822e6fa77c3cb8fb94b458eb891d1277ea9a332ecc1576b582fa6a9d06"}
+{"time": "2026-11-22T07:09:02.849811+00:00", "event": "stage_started", "stage": "alternatives", "cache_key": "8ac468822e6fa77c3cb8fb94b458eb891d1277ea9a332ecc1576b582fa6a9d06"}
+{"time": "2026-11-22T07:09:42.216979+00:00", "event": "stage_finished", "stage": "alternatives", "status": "COMPLETE", "elapsed_seconds": 39.35900000000038, "reason": null}
+{"time": "2026-11-22T07:09:42.219789+00:00", "event": "stage_invalidated", "stage": "av_matrix", "reason": "input, output, or checkpoint changed", "cache_key": "29f81b5340821d8fc1f556aa673ed2f45306ca94b3419cfd141e10e79c2dee5a"}
+{"time": "2026-11-22T07:09:42.219789+00:00", "event": "stage_started", "stage": "av_matrix", "cache_key": "29f81b5340821d8fc1f556aa673ed2f45306ca94b3419cfd141e10e79c2dee5a"}
+{"time": "2026-11-22T07:10:19.714586+00:00", "event": "stage_finished", "stage": "av_matrix", "status": "COMPLETE", "elapsed_seconds": 37.48400000000038, "reason": null}
+{"time": "2026-11-22T07:10:19.717938+00:00", "event": "stage_invalidated", "stage": "evaluation", "reason": "input, output, or checkpoint changed", "cache_key": "721751ae5135002adb83b248c1af18ecc45a7fc86d8df038216ac7cf6a1e4609"}
+{"time": "2026-11-22T07:10:19.717938+00:00", "event": "stage_started", "stage": "evaluation", "cache_key": "721751ae5135002adb83b248c1af18ecc45a7fc86d8df038216ac7cf6a1e4609"}
+{"time": "2026-11-22T07:10:19.761393+00:00", "event": "stage_finished", "stage": "evaluation", "status": "COMPLETE", "elapsed_seconds": 0.03099999999994907, "reason": "Smoke horizon differs from the frozen baseline horizon"}
+{"time": "2026-11-22T07:10:19.781776+00:00", "event": "pipeline_finished", "status": "COMPLETE", "report": "results\\sumo_example\\pipeline\\report.json"}
+{"time": "2026-11-22T07:10:24.335824+00:00", "event": "pipeline_started", "resume": false, "estimate": {"estimated_seconds": 1498, "estimated_storage_mb": 6026, "stage_seconds": {"baseline": 12, "sensitivity": 270, "calibration": 60, "alternatives": 120, "av_matrix": 287}}, "run_id": "d4b266c3d7434407"}
+{"time": "2026-11-22T07:10:24.336824+00:00", "event": "stage_started", "stage": "validate", "cache_key": "d50390f76b1c18ee659042e52c81a99c649708f7cf9d0c2d100c4812054346fd"}
+{"time": "2026-11-22T07:10:24.354973+00:00", "event": "stage_finished", "stage": "validate", "status": "COMPLETE", "elapsed_seconds": 0.01599999999962165, "reason": null}
+{"time": "2026-11-22T07:10:24.356036+00:00", "event": "stage_started", "stage": "prepare", "cache_key": "bff21dd86283ceb02da287483aa37959b18e9caa39f0703619fa2564da0496e7"}
+{"time": "2026-11-22T07:10:24.369215+00:00", "event": "stage_finished", "stage": "prepare", "status": "COMPLETE", "elapsed_seconds": 0.016000000000531145, "reason": null}
+{"time": "2026-11-22T07:10:24.370213+00:00", "event": "stage_started", "stage": "validate_assets", "cache_key": "78c22941b64aeda7c2b17fa2c47bde40cb423fc313404ff3124dbcadadc85a36"}
+{"time": "2026-11-22T07:10:24.620228+00:00", "event": "stage_finished", "stage": "validate_assets", "status": "COMPLETE", "elapsed_seconds": 0.25, "reason": null}
+{"time": "2026-11-22T07:10:24.621228+00:00", "event": "stage_started", "stage": "baseline", "cache_key": "7b4a0861be823657a32e64f87956fb27aac1214c71fe21dadfa6a5a3b841cb83"}
+{"time": "2026-11-22T07:10:26.595832+00:00", "event": "stage_finished", "stage": "baseline", "status": "COMPLETE", "elapsed_seconds": 1.9679999999998472, "reason": null}
+{"time": "2026-11-22T07:10:26.599837+00:00", "event": "stage_started", "stage": "sensitivity", "cache_key": "2b5b3c8d4a27ef12d4585850f6c7f9885a160aaff223da34dc71fa49255781f0"}
+{"time": "2026-11-22T07:10:26.836602+00:00", "event": "stage_finished", "stage": "sensitivity", "status": "COMPLETE", "elapsed_seconds": 0.23400000000037835, "reason": null}
+{"time": "2026-11-22T07:10:26.841601+00:00", "event": "stage_started", "stage": "calibration", "cache_key": "2848abc5a9c30531d56e118f3bc67e04d43e5e1169f3d18dee5edaa5c7ca0b7d"}
+{"time": "2026-11-22T07:10:52.189871+00:00", "event": "stage_finished", "stage": "calibration", "status": "COMPLETE", "elapsed_seconds": 25.32800000000043, "reason": null}
+{"time": "2026-11-22T07:10:52.192266+00:00", "event": "stage_started", "stage": "alternatives", "cache_key": "c30d7e5d467ad515114a43d858e5a3a93bd72cff777eaedaf4f0e018342ca0bf"}
+{"time": "2026-11-22T07:11:32.529378+00:00", "event": "stage_finished", "stage": "alternatives", "status": "COMPLETE", "elapsed_seconds": 40.32800000000043, "reason": null}
+{"time": "2026-11-22T07:11:32.529378+00:00", "event": "stage_started", "stage": "av_matrix", "cache_key": "4cc6a6dec8a1692f83f62d55fcc1ca4764181112757df8a9483f0cfce40686dd"}
+{"time": "2026-11-22T07:12:10.105164+00:00", "event": "stage_finished", "stage": "av_matrix", "status": "COMPLETE", "elapsed_seconds": 37.57799999999952, "reason": null}
+{"time": "2026-11-22T07:12:10.107268+00:00", "event": "stage_started", "stage": "evaluation", "cache_key": "4894b21ec8020f112ca0de55ff985685b3131e3debde3696f3835ce394221102"}
+{"time": "2026-11-22T07:12:10.151795+00:00", "event": "stage_finished", "stage": "evaluation", "status": "COMPLETE", "elapsed_seconds": 0.03099999999994907, "reason": "Smoke horizon differs from the frozen baseline horizon"}
+{"time": "2026-11-22T07:12:10.170805+00:00", "event": "pipeline_finished", "status": "COMPLETE", "report": "results\\sumo_example\\pipeline\\report.json"}
+{"time": "2026-11-22T07:12:12.310176+00:00", "event": "pipeline_started", "resume": true, "estimate": {"estimated_seconds": 1498, "estimated_storage_mb": 6026, "stage_seconds": {"baseline": 12, "sensitivity": 270, "calibration": 60, "alternatives": 120, "av_matrix": 287}}, "run_id": "d4b266c3d7434407"}
+{"time": "2026-11-22T07:12:12.313180+00:00", "event": "stage_reused", "stage": "validate", "cache_key": "d50390f76b1c18ee659042e52c81a99c649708f7cf9d0c2d100c4812054346fd"}
+{"time": "2026-11-22T07:12:12.313180+00:00", "event": "stage_reused", "stage": "prepare", "cache_key": "bff21dd86283ceb02da287483aa37959b18e9caa39f0703619fa2564da0496e7"}
+{"time": "2026-11-22T07:12:12.314178+00:00", "event": "stage_reused", "stage": "validate_assets", "cache_key": "78c22941b64aeda7c2b17fa2c47bde40cb423fc313404ff3124dbcadadc85a36"}
+{"time": "2026-11-22T07:12:12.319182+00:00", "event": "stage_reused", "stage": "baseline", "cache_key": "7b4a0861be823657a32e64f87956fb27aac1214c71fe21dadfa6a5a3b841cb83"}
+{"time": "2026-11-22T07:12:12.319182+00:00", "event": "stage_reused", "stage": "sensitivity", "cache_key": "2b5b3c8d4a27ef12d4585850f6c7f9885a160aaff223da34dc71fa49255781f0"}
+{"time": "2026-11-22T07:12:12.411155+00:00", "event": "stage_reused", "stage": "calibration", "cache_key": "2848abc5a9c30531d56e118f3bc67e04d43e5e1169f3d18dee5edaa5c7ca0b7d"}
+{"time": "2026-11-22T07:12:12.569873+00:00", "event": "stage_reused", "stage": "alternatives", "cache_key": "c30d7e5d467ad515114a43d858e5a3a93bd72cff777eaedaf4f0e018342ca0bf"}
+{"time": "2026-11-22T07:12:12.677481+00:00", "event": "stage_reused", "stage": "av_matrix", "cache_key": "4cc6a6dec8a1692f83f62d55fcc1ca4764181112757df8a9483f0cfce40686dd"}
+{"time": "2026-11-22T07:12:12.677481+00:00", "event": "stage_reused", "stage": "evaluation", "cache_key": "4894b21ec8020f112ca0de55ff985685b3131e3debde3696f3835ce394221102"}
+{"time": "2026-11-22T07:12:12.680653+00:00", "event": "pipeline_finished", "status": "COMPLETE", "report": "results\\sumo_example\\pipeline\\report.json"}

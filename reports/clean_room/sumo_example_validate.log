@@ -1,0 +1,17 @@
+C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main datasets validate --dataset sumo_example
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\src\cli\main.py", line 1400, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\src\cli\main.py", line 1392, in main
+    return args.func(args)
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\src\cli\main.py", line 126, in cmd_datasets_validate
+    from src.data.readiness import check_readiness
+  File "C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\src\data\readiness.py", line 13, in <module>
+    from src.data.schema import DatasetConfig, ReadinessCheckResult
+  File "C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\src\data\schema.py", line 9, in <module>
+    from pydantic import BaseModel, Field, field_validator
+ModuleNotFoundError: No module named 'pydantic'

@@ -1,0 +1,3 @@
+C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main experiments status
+usage: robo28 experiments status [-h] experiment_id
+robo28 experiments status: error: the following arguments are required: experiment_id

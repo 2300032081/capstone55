@@ -1,0 +1,9 @@
+{
+  "dataset": "sumo_example",
+  "title": "Independent agreement",
+  "status": "BLOCKED",
+  "value": null,
+  "detail": "The synthetic dataset has no empirical holdout.",
+  "evidence": [],
+  "source_hashes": {}
+}

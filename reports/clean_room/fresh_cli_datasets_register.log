@@ -1,0 +1,3 @@
+C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main datasets register
+usage: robo28 datasets [-h] {list,info,validate} ...
+robo28 datasets: error: argument datasets_command: invalid choice: 'register' (choose from 'list', 'info', 'validate')

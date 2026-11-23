@@ -1,0 +1,19 @@
+
+Dataset Validation: pems
+======================================================================
+
+  [OK] Configuration loaded for 'pems'
+  [ERROR] SUMO network file not found: datasets\pems\sumo\pems.net.xml
+  [ERROR] SUMO routes file not found: datasets\pems\sumo\pems.rou.xml
+  [ERROR] SUMO config file not found: datasets\pems\sumo\pems.sumocfg
+  [WARN] SUMO additional file not found: datasets\pems\sumo\pems.add.xml
+  [ERROR] Raw data path does not exist: datasets\pems\raw
+     Remediation: Procure data and place in datasets\pems\raw
+  [OK] 3 observation type(s) defined
+  [OK] All observations have required fields
+  -> Status: BLOCKED_MISSING_NETWORK
+
+Status: BLOCKED_MISSING_NETWORK
+Checked at: 2026-11-22T12:40:49.956477
+
+[BLOCKED] Dataset is blocked (see findings above)

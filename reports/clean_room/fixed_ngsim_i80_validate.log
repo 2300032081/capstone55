@@ -1,0 +1,16 @@
+
+Dataset Validation: ngsim_i80
+======================================================================
+
+  [OK] Configuration loaded for 'ngsim_i80'
+  [OK] SUMO network file valid: datasets\ngsim_i80\sumo\i80.net.xml
+  [OK] SUMO routes file valid: datasets\ngsim_i80\sumo\i80.rou.xml
+  [OK] SUMO config file valid: datasets\ngsim_i80\sumo\i80.sumocfg
+  [OK] SUMO additional file valid: datasets\ngsim_i80\sumo\i80.add.xml
+  [OK] Raw data directory contains 2 data file(s)
+  [OK] Total raw data size: 497.68 MB
+  [OK] 3 observation type(s) defined
+  [OK] All observations have required fields
+
+[ERROR] Validation Error: 'charmap' codec can't encode character '\u2192' in position 2: character maps to <undefined>
+

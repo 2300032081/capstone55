@@ -1,0 +1,39 @@
+Check	Exit	Command
+environment	0	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe scripts/verify_environment.py
+frozen	0	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe scripts/verify_frozen.py
+dataset_list	0	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main datasets list
+gui_version	0	sumo-gui --version
+gui_help	0	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main simulation gui --help
+sumo_example_validate	1	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main datasets validate --dataset sumo_example
+sumo_example_prepare	0	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main data prepare --dataset sumo_example
+sumo_example_validate-assets	0	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main simulation validate-assets --dataset sumo_example
+sumo_example_smoke-test	0	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main simulation smoke-test --dataset sumo_example
+ngsim_i80_validate	1	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main datasets validate --dataset ngsim_i80
+ngsim_i80_prepare	0	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main data prepare --dataset ngsim_i80
+ngsim_i80_validate-assets	0	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main simulation validate-assets --dataset ngsim_i80
+ngsim_i80_smoke-test	0	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main simulation smoke-test --dataset ngsim_i80
+pems_validate	1	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main datasets validate --dataset pems
+pems_validate-assets	1	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main simulation validate-assets --dataset pems
+pems_smoke-test	1	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main simulation smoke-test --dataset pems
+i80_sumocfg	0	sumo -c datasets\ngsim_i80\sumo\i80.sumocfg --begin 0 --end 5 --no-step-log true
+example_sumocfg	0	sumo -c datasets\sumo_example\sumo\example.sumocfg --begin 0 --end 5 --no-step-log true
+mini_sumocfg	0	sumo -c tests\fixtures\mini_sumo\mini.sumocfg --begin 0 --end 5 --no-step-log true
+cli_datasets_register	2	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main datasets register
+cli_simulation_batch	2	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main simulation batch
+cli_simulation_validate	2	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main simulation validate --run-id audit
+cli_calibration_status	2	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main calibration status
+cli_calibration_evaluate	2	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main calibration evaluate --calibration-id audit
+cli_calibration_compare	2	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main calibration compare
+cli_experiments_generate	2	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main experiments generate
+cli_experiments_status	2	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main experiments status --dataset sumo_example
+cli_evaluation_compute-kpis	2	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main evaluation compute-kpis
+cli_evaluation_report	2	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main evaluation report
+cli_evaluation_stability	2	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main evaluation stability --dataset sumo_example
+cli_evaluation_sensitivity	2	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main evaluation sensitivity --dataset sumo_example
+cli_pipeline_baseline	2	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main pipeline baseline --config configs/experiments/pipeline_sumo_example.yaml
+cli_pipeline_full	2	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main pipeline full --config configs/experiments/pipeline_sumo_example.yaml
+sumo_example_acceptance	2	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main evaluation acceptance --dataset sumo_example
+ngsim_i80_acceptance	2	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main evaluation acceptance --dataset ngsim_i80
+pems_acceptance	2	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main evaluation acceptance --dataset pems
+cli_pipeline_status	0	"""C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe"" -m src.cli.main pipeline status --dataset sumo_example"
+cli_sumo_example_info	0	"""C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe"" -m src.cli.main datasets info sumo_example"

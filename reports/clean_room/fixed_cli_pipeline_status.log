@@ -1,0 +1,5 @@
+sumo_example RUNNING (d4b266c3d7434407)
+  validate: COMPLETE
+  prepare: COMPLETE
+  validate_assets: RUNNING
+Checkpoint: results\sumo_example\pipeline\state.json

@@ -1,0 +1,23 @@
+PASS count	11	reports/ngsim_i80/acceptance_report.json	/counts/PASS
+FAIL count	4	reports/ngsim_i80/acceptance_report.json	/counts/FAIL
+BLOCKED count	0	reports/ngsim_i80/acceptance_report.json	/counts/BLOCKED
+NOT RUN count	0	reports/ngsim_i80/acceptance_report.json	/counts/NOT RUN
+Training fit	84.88	results/ngsim_i80/boundary_calibration/b7d2899906f5/report.json	/average_across_seeds
+Confirmed alternatives	4	results/ngsim_i80/empirical_alternatives/report.json	count(/distinct_alternatives)
+I-80 baseline agreement	0	reports/ngsim_i80/acceptance_report.json	/findings/KPI3/value/baseline_percent
+I-80 calibrated agreement	0	reports/ngsim_i80/acceptance_report.json	/findings/KPI3/value/calibrated_percent
+I-80 agreement target	3	reports/ngsim_i80/acceptance_report.json	/findings/KPI3/value/target_percent
+First-window calibrated lane 2 speed	9.33	results/ngsim_i80/validation/faf80600fb2f/validation_report_reviewed.json	/groups/calibrated/windows/0/metrics/lane_2_mean_speed_m_s/simulated_mean
+First-window observed lane 2 speed	3.65	results/ngsim_i80/validation/faf80600fb2f/validation_report_reviewed.json	/groups/calibrated/windows/0/metrics/lane_2_mean_speed_m_s/observed
+AV comparisons	24	results/ngsim_i80/av_stability/report.json	count(/comparisons)
+Qualifying flips	0	results/ngsim_i80/av_stability/report.json	sum(count(/comparisons/*/flips))
+CACC stability	70.33	reports/ngsim_i80/acceptance_report.json	/findings/KPI2/value/a
+TraCI ACC stability	68.62	reports/ngsim_i80/acceptance_report.json	/findings/KPI2/value/b
+Human recovery	0.00	reports/ngsim_i80/acceptance_report.json	/findings/KPI4/value/baseline_percent
+AV recovery	77.78	reports/ngsim_i80/acceptance_report.json	/findings/KPI4/value/av_percent
+Recovery gain	77.78	reports/ngsim_i80/acceptance_report.json	/findings/KPI4/value/gain_pp
+Measured safety violations	5	reports/ngsim_i80/acceptance_report.json	/findings/KPI5/value/events
+US-101 transfer gain	100	results/ngsim_us101/cross_site/report.json	/cross_site_agreement/gain_pp
+US-101 scoring windows	2	results/ngsim_us101/cross_site/report.json	count(/observed_intervals)
+US-101 replication gain	0	results/ngsim_us101/independent_replication/report.json	/cross_site_agreement/gain_pp
+Training score scale	100	reports/ngsim_i80/acceptance_report.json	/findings/KPI1/detail

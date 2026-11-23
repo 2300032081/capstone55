@@ -1,0 +1,13 @@
+{
+  "dataset": "sumo_example",
+  "title": "Calibration fit",
+  "status": "PASS",
+  "value": 92.86089865080844,
+  "detail": "Mean training fit out of 100. Synthetic pipeline evidence.",
+  "evidence": [
+    "results\\calibration\\synthetic_local_fit_confirmation.json"
+  ],
+  "source_hashes": {
+    "results\\calibration\\synthetic_local_fit_confirmation.json": "3c0ffc2e3bc781032cf147212162dbc7059d3f01b382e643573677cb20a22f7f"
+  }
+}

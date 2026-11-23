@@ -1,0 +1,13 @@
+{
+  "dataset": "ngsim_i80",
+  "title": "Calibration fit",
+  "status": "PASS",
+  "value": 84.8820734373344,
+  "detail": "Mean training fit out of 100.",
+  "evidence": [
+    "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\report.json"
+  ],
+  "source_hashes": {
+    "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\report.json": "09eda1537c99a98b2a363e73ed262fde43bef52e0460dea3356c81dd02e6af02"
+  }
+}

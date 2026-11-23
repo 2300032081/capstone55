@@ -1,0 +1,9 @@
+{
+  "dataset": "sumo_example",
+  "title": "Safety-envelope violations",
+  "status": "BLOCKED",
+  "value": null,
+  "detail": "Complete collision, TTC, braking, headway and mileage evidence is required.",
+  "evidence": [],
+  "source_hashes": {}
+}

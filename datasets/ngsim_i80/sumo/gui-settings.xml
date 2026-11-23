@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<viewsettings>
+  <scheme name="real world">
+    <vehicles vehicleMode="8" />
+  </scheme>
+  <viewport zoom="120" x="250" y="0" angle="0" />
+  <delay value="15" />
+</viewsettings>

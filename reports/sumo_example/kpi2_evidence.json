@@ -1,0 +1,13 @@
+{
+  "dataset": "sumo_example",
+  "title": "Conclusion stability",
+  "status": "BLOCKED",
+  "value": null,
+  "detail": "The complete frozen rubric, including the safety rate, is unavailable.",
+  "evidence": [
+    "results\\sumo_example\\explorer\\flip_report.json"
+  ],
+  "source_hashes": {
+    "results\\sumo_example\\explorer\\flip_report.json": "18cb14f92cad6e6ebe4557c0e41d93d3ce5433ffdd20bc01c923a5b5c2589021"
+  }
+}

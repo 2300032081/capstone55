@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<connections>
+  <connection from="approach" to="merge_zone" fromLane="0" toLane="1" />
+  <connection from="approach" to="merge_zone" fromLane="1" toLane="2" />
+  <connection from="approach" to="merge_zone" fromLane="2" toLane="3" />
+  <connection from="approach" to="merge_zone" fromLane="3" toLane="4" />
+  <connection from="approach" to="merge_zone" fromLane="4" toLane="5" />
+  <connection from="approach" to="merge_zone" fromLane="5" toLane="6" />
+  <connection from="powell_ramp" to="merge_zone" fromLane="0" toLane="0" />
+  <connection from="merge_zone" to="downstream" fromLane="1" toLane="0" />
+  <connection from="merge_zone" to="downstream" fromLane="2" toLane="1" />
+  <connection from="merge_zone" to="downstream" fromLane="3" toLane="2" />
+  <connection from="merge_zone" to="downstream" fromLane="4" toLane="3" />
+  <connection from="merge_zone" to="downstream" fromLane="5" toLane="4" />
+  <connection from="merge_zone" to="downstream" fromLane="6" toLane="5" />
+  <connection from="merge_zone" to="downstream" fromLane="0" toLane="0" />
+</connections>

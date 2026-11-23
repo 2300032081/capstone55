@@ -1,0 +1,65 @@
+{
+  "dataset": "ngsim_i80",
+  "title": "Safe recovery",
+  "status": "PASS",
+  "value": {
+    "baseline_percent": 0.0,
+    "av_percent": 77.77777777777777,
+    "gain_pp": 77.77777777777777,
+    "by_fault_and_penetration": [
+      {
+        "fault": "communication_loss",
+        "penetration": 0,
+        "outcomes": {
+          "False": 3
+        }
+      },
+      {
+        "fault": "communication_loss",
+        "penetration": 25,
+        "outcomes": {
+          "True": 2,
+          "False": 1
+        }
+      },
+      {
+        "fault": "localization_error",
+        "penetration": 0,
+        "outcomes": {
+          "False": 3
+        }
+      },
+      {
+        "fault": "localization_error",
+        "penetration": 25,
+        "outcomes": {
+          "True": 2,
+          "False": 1
+        }
+      },
+      {
+        "fault": "sensor_dropout",
+        "penetration": 0,
+        "outcomes": {
+          "False": 3
+        }
+      },
+      {
+        "fault": "sensor_dropout",
+        "penetration": 25,
+        "outcomes": {
+          "True": 3
+        }
+      }
+    ]
+  },
+  "detail": "Paired simulated fault responses on real I-80 traffic demand at 0% and 25% AV.",
+  "evidence": [
+    "results\\ngsim_i80\\recovery\\report.json",
+    "results\\ngsim_i80\\recovery\\protocol.json"
+  ],
+  "source_hashes": {
+    "results\\ngsim_i80\\recovery\\report.json": "1ea4f547159577ea93163b0905c2c15646e0fae0c133f4a21edc4a669aa2a9a5",
+    "results\\ngsim_i80\\recovery\\protocol.json": "a199dd67c580d995d8f497fd55615ec7a85236abcab0db64aa0f86fc82ee9363"
+  }
+}

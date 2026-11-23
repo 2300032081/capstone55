@@ -1,0 +1,3 @@
+C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main experiments generate
+usage: robo28 experiments [-h] {run,status} ...
+robo28 experiments: error: argument experiments_command: invalid choice: 'generate' (choose from 'run', 'status')

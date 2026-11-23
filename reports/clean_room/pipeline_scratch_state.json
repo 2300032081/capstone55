@@ -1,0 +1,509 @@
+{
+  "dataset": "sumo_example",
+  "is_synthetic": true,
+  "run_id": "2a8f5758694041d7",
+  "stages": {
+    "validate": {
+      "status": "COMPLETE",
+      "cache_key": "2f1ec9ed4f94014eb4eb73e27beb202b312437794daa1c9d0af68c933cf3b0a8",
+      "input_hashes": {
+        "config_hash": "1a245aa70a89e57362c96606d4c250415e76ab8e948a78a75330bb673da0d520",
+        "dataset_hash": "60f9890ce750960f100825eeb3962f5bbcb79d69662bac7660bba7d29a0bcd09",
+        "code_version": "1a4152d1c532f53ee7a3ebbe4a74533fd1d9d4014ad85744bf3f55df5be2f9b0",
+        "scientific_inputs": {
+          "docs\\00_requirements\\baseline_variability.json": "b5820485c98281bab61eb3bc503d2b3e4cc992376b0fd218c60fa6d8057895d2",
+          "docs\\00_requirements\\FROZEN_HASHES.json": "deed29402f93f5a94c7e8e956cd25ec77106d47f94509cb2acce93fdf34166e1",
+          "configs\\calibration\\ablation.yaml": "786de92f652df84d1c446c321355582b8f94a99dcb79992c109047e0ca4a9139",
+          "configs\\calibration\\alternatives.yaml": "346f2a3efee94219050bba8afa2efcf7ad731ac8ec8818b417bc5cdc3866b447",
+          "configs\\calibration\\ngsim_i80_mapping.yaml": "e486d2faa9cb4764964d8c1c4ae384b996ad594550691cd4e4bb1f8cb6dc6a32",
+          "configs\\calibration\\objective_weights.yaml": "d93b35565495881f1d5d64b832c4eb4ae2870ddbfe27007868e4929be21e39a1",
+          "configs\\calibration\\parameter_bounds.yaml": "3959d5483ead2526fee76c2af730259ea76fdcca90cf9ecab3226a2d34ec9dec",
+          "configs\\calibration\\parameter_bounds_unconstrained.yaml": "c81097ce31ea6192cdedca97f46d21ab6b4a7dff0d82a5f442ef6a01d56253c8",
+          "configs\\calibration\\pems_mapping.yaml": "e79a5bbcb5464654707c0c1ead7b055c3db0dff255a2b3810c10fe04a50f4358",
+          "configs\\calibration\\sumo_example_mapping.yaml": "048df41efca174141c08491d6b64ecbb1a4047deb30d253cdde45730f21b70af",
+          "configs\\av_scenarios\\approach_a.yaml": "bf33dcc870ab723ed2b569d2b196305254a47d5944a1f5c1df111e5c1cf5da3e",
+          "configs\\av_scenarios\\approach_b.yaml": "f127076fc81b4efd53192bd23cf07254dd05dfe8518a198bb36dba7c058e234d",
+          "configs\\av_scenarios\\penetration.yaml": "e12256a92f325879d22e49464a7dc9584fa89bad43bd61069a2b5fe4bb0e1a1c",
+          "docs\\calibration\\alternative_rules.md": "ee0845acda6d0d4a7805b5d0b4ac0cad5813567954e5434899c43e96c2acc315"
+        },
+        "stage": {
+          "name": "validate"
+        },
+        "upstream": {}
+      },
+      "attempts": [],
+      "work": "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\validate\\b565444defa2",
+      "result": "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\validate\\b565444defa2\\result.json",
+      "output_hashes": {
+        "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\validate\\b565444defa2\\result.json": "6b56a484490bd68fc95e311f2f50cd1efbac90ff167fddc2342626b5b1b104bb"
+      },
+      "elapsed_seconds": 0.015000000000327418
+    },
+    "prepare": {
+      "status": "COMPLETE",
+      "cache_key": "8461bd8428e093b375a4045f1c7b824403d544d19ecbf7bcca36601d0c9874e9",
+      "input_hashes": {
+        "config_hash": "1a245aa70a89e57362c96606d4c250415e76ab8e948a78a75330bb673da0d520",
+        "dataset_hash": "60f9890ce750960f100825eeb3962f5bbcb79d69662bac7660bba7d29a0bcd09",
+        "code_version": "1a4152d1c532f53ee7a3ebbe4a74533fd1d9d4014ad85744bf3f55df5be2f9b0",
+        "scientific_inputs": {
+          "docs\\00_requirements\\baseline_variability.json": "b5820485c98281bab61eb3bc503d2b3e4cc992376b0fd218c60fa6d8057895d2",
+          "docs\\00_requirements\\FROZEN_HASHES.json": "deed29402f93f5a94c7e8e956cd25ec77106d47f94509cb2acce93fdf34166e1",
+          "configs\\calibration\\ablation.yaml": "786de92f652df84d1c446c321355582b8f94a99dcb79992c109047e0ca4a9139",
+          "configs\\calibration\\alternatives.yaml": "346f2a3efee94219050bba8afa2efcf7ad731ac8ec8818b417bc5cdc3866b447",
+          "configs\\calibration\\ngsim_i80_mapping.yaml": "e486d2faa9cb4764964d8c1c4ae384b996ad594550691cd4e4bb1f8cb6dc6a32",
+          "configs\\calibration\\objective_weights.yaml": "d93b35565495881f1d5d64b832c4eb4ae2870ddbfe27007868e4929be21e39a1",
+          "configs\\calibration\\parameter_bounds.yaml": "3959d5483ead2526fee76c2af730259ea76fdcca90cf9ecab3226a2d34ec9dec",
+          "configs\\calibration\\parameter_bounds_unconstrained.yaml": "c81097ce31ea6192cdedca97f46d21ab6b4a7dff0d82a5f442ef6a01d56253c8",
+          "configs\\calibration\\pems_mapping.yaml": "e79a5bbcb5464654707c0c1ead7b055c3db0dff255a2b3810c10fe04a50f4358",
+          "configs\\calibration\\sumo_example_mapping.yaml": "048df41efca174141c08491d6b64ecbb1a4047deb30d253cdde45730f21b70af",
+          "configs\\av_scenarios\\approach_a.yaml": "bf33dcc870ab723ed2b569d2b196305254a47d5944a1f5c1df111e5c1cf5da3e",
+          "configs\\av_scenarios\\approach_b.yaml": "f127076fc81b4efd53192bd23cf07254dd05dfe8518a198bb36dba7c058e234d",
+          "configs\\av_scenarios\\penetration.yaml": "e12256a92f325879d22e49464a7dc9584fa89bad43bd61069a2b5fe4bb0e1a1c",
+          "docs\\calibration\\alternative_rules.md": "ee0845acda6d0d4a7805b5d0b4ac0cad5813567954e5434899c43e96c2acc315"
+        },
+        "stage": {
+          "name": "prepare",
+          "needs": [
+            "validate"
+          ]
+        },
+        "upstream": {
+          "validate": {
+            "status": "COMPLETE",
+            "hashes": {
+              "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\validate\\b565444defa2\\result.json": "6b56a484490bd68fc95e311f2f50cd1efbac90ff167fddc2342626b5b1b104bb"
+            }
+          }
+        }
+      },
+      "attempts": [],
+      "work": "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\prepare\\509dc95c0593",
+      "result": "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\prepare\\509dc95c0593\\result.json",
+      "output_hashes": {
+        "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\prepare\\509dc95c0593\\result.json": "c27e8e04c6f40ca97f68a972175694c119b317fc0809b04157f1bb531a5364b6",
+        "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\prepare\\509dc95c0593\\metadata.json": "74868db35a3e5d4db6a7d7712bede4e62c5f3b62e3b5b27ee3a4cecb7fa05ff4"
+      },
+      "elapsed_seconds": 0.016000000000531145
+    },
+    "validate_assets": {
+      "status": "COMPLETE",
+      "cache_key": "9f47abd4e34ee93b66981d0dc20b5432723b7213a0d75f4fe24811988a9889f2",
+      "input_hashes": {
+        "config_hash": "1a245aa70a89e57362c96606d4c250415e76ab8e948a78a75330bb673da0d520",
+        "dataset_hash": "60f9890ce750960f100825eeb3962f5bbcb79d69662bac7660bba7d29a0bcd09",
+        "code_version": "1a4152d1c532f53ee7a3ebbe4a74533fd1d9d4014ad85744bf3f55df5be2f9b0",
+        "scientific_inputs": {
+          "docs\\00_requirements\\baseline_variability.json": "b5820485c98281bab61eb3bc503d2b3e4cc992376b0fd218c60fa6d8057895d2",
+          "docs\\00_requirements\\FROZEN_HASHES.json": "deed29402f93f5a94c7e8e956cd25ec77106d47f94509cb2acce93fdf34166e1",
+          "configs\\calibration\\ablation.yaml": "786de92f652df84d1c446c321355582b8f94a99dcb79992c109047e0ca4a9139",
+          "configs\\calibration\\alternatives.yaml": "346f2a3efee94219050bba8afa2efcf7ad731ac8ec8818b417bc5cdc3866b447",
+          "configs\\calibration\\ngsim_i80_mapping.yaml": "e486d2faa9cb4764964d8c1c4ae384b996ad594550691cd4e4bb1f8cb6dc6a32",
+          "configs\\calibration\\objective_weights.yaml": "d93b35565495881f1d5d64b832c4eb4ae2870ddbfe27007868e4929be21e39a1",
+          "configs\\calibration\\parameter_bounds.yaml": "3959d5483ead2526fee76c2af730259ea76fdcca90cf9ecab3226a2d34ec9dec",
+          "configs\\calibration\\parameter_bounds_unconstrained.yaml": "c81097ce31ea6192cdedca97f46d21ab6b4a7dff0d82a5f442ef6a01d56253c8",
+          "configs\\calibration\\pems_mapping.yaml": "e79a5bbcb5464654707c0c1ead7b055c3db0dff255a2b3810c10fe04a50f4358",
+          "configs\\calibration\\sumo_example_mapping.yaml": "048df41efca174141c08491d6b64ecbb1a4047deb30d253cdde45730f21b70af",
+          "configs\\av_scenarios\\approach_a.yaml": "bf33dcc870ab723ed2b569d2b196305254a47d5944a1f5c1df111e5c1cf5da3e",
+          "configs\\av_scenarios\\approach_b.yaml": "f127076fc81b4efd53192bd23cf07254dd05dfe8518a198bb36dba7c058e234d",
+          "configs\\av_scenarios\\penetration.yaml": "e12256a92f325879d22e49464a7dc9584fa89bad43bd61069a2b5fe4bb0e1a1c",
+          "docs\\calibration\\alternative_rules.md": "ee0845acda6d0d4a7805b5d0b4ac0cad5813567954e5434899c43e96c2acc315"
+        },
+        "stage": {
+          "name": "validate_assets",
+          "needs": [
+            "validate"
+          ]
+        },
+        "upstream": {
+          "validate": {
+            "status": "COMPLETE",
+            "hashes": {
+              "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\validate\\b565444defa2\\result.json": "6b56a484490bd68fc95e311f2f50cd1efbac90ff167fddc2342626b5b1b104bb"
+            }
+          }
+        }
+      },
+      "attempts": [],
+      "work": "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\validate_assets\\1525129a804d",
+      "result": "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\validate_assets\\1525129a804d\\result.json",
+      "output_hashes": {
+        "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\validate_assets\\1525129a804d\\result.json": "2ba2b5a10cc7d68bd92847bf7a43ce5d6b29dd5418d358517c55f7460f50df95"
+      },
+      "elapsed_seconds": 0.2969999999995707
+    },
+    "baseline": {
+      "status": "COMPLETE",
+      "cache_key": "c87d1e2061bf0ac25621bcbdcfd9432273325436f6261884f860344e8e455a16",
+      "input_hashes": {
+        "config_hash": "1a245aa70a89e57362c96606d4c250415e76ab8e948a78a75330bb673da0d520",
+        "dataset_hash": "60f9890ce750960f100825eeb3962f5bbcb79d69662bac7660bba7d29a0bcd09",
+        "code_version": "1a4152d1c532f53ee7a3ebbe4a74533fd1d9d4014ad85744bf3f55df5be2f9b0",
+        "scientific_inputs": {
+          "docs\\00_requirements\\baseline_variability.json": "b5820485c98281bab61eb3bc503d2b3e4cc992376b0fd218c60fa6d8057895d2",
+          "docs\\00_requirements\\FROZEN_HASHES.json": "deed29402f93f5a94c7e8e956cd25ec77106d47f94509cb2acce93fdf34166e1",
+          "configs\\calibration\\ablation.yaml": "786de92f652df84d1c446c321355582b8f94a99dcb79992c109047e0ca4a9139",
+          "configs\\calibration\\alternatives.yaml": "346f2a3efee94219050bba8afa2efcf7ad731ac8ec8818b417bc5cdc3866b447",
+          "configs\\calibration\\ngsim_i80_mapping.yaml": "e486d2faa9cb4764964d8c1c4ae384b996ad594550691cd4e4bb1f8cb6dc6a32",
+          "configs\\calibration\\objective_weights.yaml": "d93b35565495881f1d5d64b832c4eb4ae2870ddbfe27007868e4929be21e39a1",
+          "configs\\calibration\\parameter_bounds.yaml": "3959d5483ead2526fee76c2af730259ea76fdcca90cf9ecab3226a2d34ec9dec",
+          "configs\\calibration\\parameter_bounds_unconstrained.yaml": "c81097ce31ea6192cdedca97f46d21ab6b4a7dff0d82a5f442ef6a01d56253c8",
+          "configs\\calibration\\pems_mapping.yaml": "e79a5bbcb5464654707c0c1ead7b055c3db0dff255a2b3810c10fe04a50f4358",
+          "configs\\calibration\\sumo_example_mapping.yaml": "048df41efca174141c08491d6b64ecbb1a4047deb30d253cdde45730f21b70af",
+          "configs\\av_scenarios\\approach_a.yaml": "bf33dcc870ab723ed2b569d2b196305254a47d5944a1f5c1df111e5c1cf5da3e",
+          "configs\\av_scenarios\\approach_b.yaml": "f127076fc81b4efd53192bd23cf07254dd05dfe8518a198bb36dba7c058e234d",
+          "configs\\av_scenarios\\penetration.yaml": "e12256a92f325879d22e49464a7dc9584fa89bad43bd61069a2b5fe4bb0e1a1c",
+          "docs\\calibration\\alternative_rules.md": "ee0845acda6d0d4a7805b5d0b4ac0cad5813567954e5434899c43e96c2acc315"
+        },
+        "stage": {
+          "name": "baseline",
+          "needs": [
+            "prepare",
+            "validate_assets"
+          ],
+          "options": {
+            "seed": 1,
+            "duration_seconds": 650
+          }
+        },
+        "upstream": {
+          "prepare": {
+            "status": "COMPLETE",
+            "hashes": {
+              "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\prepare\\509dc95c0593\\result.json": "c27e8e04c6f40ca97f68a972175694c119b317fc0809b04157f1bb531a5364b6",
+              "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\prepare\\509dc95c0593\\metadata.json": "74868db35a3e5d4db6a7d7712bede4e62c5f3b62e3b5b27ee3a4cecb7fa05ff4"
+            }
+          },
+          "validate_assets": {
+            "status": "COMPLETE",
+            "hashes": {
+              "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\validate_assets\\1525129a804d\\result.json": "2ba2b5a10cc7d68bd92847bf7a43ce5d6b29dd5418d358517c55f7460f50df95"
+            }
+          }
+        }
+      },
+      "attempts": [],
+      "work": "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\baseline\\d907581d92a3",
+      "result": "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\baseline\\d907581d92a3\\result.json",
+      "output_hashes": {
+        "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\baseline\\d907581d92a3\\result.json": "0d789904070943c7fd5a3a2cc7c8280fb4b12c9861cc2984775d030f13f4b65f",
+        "results\\sumo_example\\sumo_example_baseline_seed1_20261122_123133_175325\\manifest.json": "5547017afd5424cb60a57470bc3773f90be86671038a69efa2f2289e02461282",
+        "results\\sumo_example\\sumo_example_baseline_seed1_20261122_123133_175325\\run_20261122_123133.log": "5a43292ef23c551f348ea8ae6924ca058c1a502dd8df89d40295234328173884",
+        "results\\sumo_example\\sumo_example_baseline_seed1_20261122_123133_175325\\run_20261122_123133_collisions.xml": "ab1622f33716c970a2376696a93bb5ea2da829dc4fbca8eec223b4bf846ab3c3",
+        "results\\sumo_example\\sumo_example_baseline_seed1_20261122_123133_175325\\run_20261122_123133_fcd.xml": "397b079decbab902e680b413f4cf91c68a5b270251454ad6dbfdd63c8ecde145",
+        "results\\sumo_example\\sumo_example_baseline_seed1_20261122_123133_175325\\run_20261122_123133_summary.xml": "509f0f6d6cb24f47d0e73c84dd871808b5b30f52519a02245f65b5d14e9759aa",
+        "results\\sumo_example\\sumo_example_baseline_seed1_20261122_123133_175325\\run_20261122_123133_tripinfo.xml": "11fdf33b3b2acfaa6f288e01b89cfd47abb554e500818eac7baa5b3282f28299"
+      },
+      "elapsed_seconds": 2.1710000000002765
+    },
+    "sensitivity": {
+      "status": "FAILED",
+      "cache_key": "03a96d1fe9403183fa5fc8efbeea11310986ce245389cdf3960c9ff2431226ee",
+      "input_hashes": {
+        "config_hash": "1a245aa70a89e57362c96606d4c250415e76ab8e948a78a75330bb673da0d520",
+        "dataset_hash": "60f9890ce750960f100825eeb3962f5bbcb79d69662bac7660bba7d29a0bcd09",
+        "code_version": "1a4152d1c532f53ee7a3ebbe4a74533fd1d9d4014ad85744bf3f55df5be2f9b0",
+        "scientific_inputs": {
+          "docs\\00_requirements\\baseline_variability.json": "b5820485c98281bab61eb3bc503d2b3e4cc992376b0fd218c60fa6d8057895d2",
+          "docs\\00_requirements\\FROZEN_HASHES.json": "deed29402f93f5a94c7e8e956cd25ec77106d47f94509cb2acce93fdf34166e1",
+          "configs\\calibration\\ablation.yaml": "786de92f652df84d1c446c321355582b8f94a99dcb79992c109047e0ca4a9139",
+          "configs\\calibration\\alternatives.yaml": "346f2a3efee94219050bba8afa2efcf7ad731ac8ec8818b417bc5cdc3866b447",
+          "configs\\calibration\\ngsim_i80_mapping.yaml": "e486d2faa9cb4764964d8c1c4ae384b996ad594550691cd4e4bb1f8cb6dc6a32",
+          "configs\\calibration\\objective_weights.yaml": "d93b35565495881f1d5d64b832c4eb4ae2870ddbfe27007868e4929be21e39a1",
+          "configs\\calibration\\parameter_bounds.yaml": "3959d5483ead2526fee76c2af730259ea76fdcca90cf9ecab3226a2d34ec9dec",
+          "configs\\calibration\\parameter_bounds_unconstrained.yaml": "c81097ce31ea6192cdedca97f46d21ab6b4a7dff0d82a5f442ef6a01d56253c8",
+          "configs\\calibration\\pems_mapping.yaml": "e79a5bbcb5464654707c0c1ead7b055c3db0dff255a2b3810c10fe04a50f4358",
+          "configs\\calibration\\sumo_example_mapping.yaml": "048df41efca174141c08491d6b64ecbb1a4047deb30d253cdde45730f21b70af",
+          "configs\\av_scenarios\\approach_a.yaml": "bf33dcc870ab723ed2b569d2b196305254a47d5944a1f5c1df111e5c1cf5da3e",
+          "configs\\av_scenarios\\approach_b.yaml": "f127076fc81b4efd53192bd23cf07254dd05dfe8518a198bb36dba7c058e234d",
+          "configs\\av_scenarios\\penetration.yaml": "e12256a92f325879d22e49464a7dc9584fa89bad43bd61069a2b5fe4bb0e1a1c",
+          "docs\\calibration\\alternative_rules.md": "ee0845acda6d0d4a7805b5d0b4ac0cad5813567954e5434899c43e96c2acc315"
+        },
+        "stage": {
+          "name": "sensitivity",
+          "needs": [
+            "baseline"
+          ]
+        },
+        "upstream": {
+          "baseline": {
+            "status": "COMPLETE",
+            "hashes": {
+              "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\baseline\\d907581d92a3\\result.json": "0d789904070943c7fd5a3a2cc7c8280fb4b12c9861cc2984775d030f13f4b65f",
+              "results\\sumo_example\\sumo_example_baseline_seed1_20261122_123133_175325\\manifest.json": "5547017afd5424cb60a57470bc3773f90be86671038a69efa2f2289e02461282",
+              "results\\sumo_example\\sumo_example_baseline_seed1_20261122_123133_175325\\run_20261122_123133.log": "5a43292ef23c551f348ea8ae6924ca058c1a502dd8df89d40295234328173884",
+              "results\\sumo_example\\sumo_example_baseline_seed1_20261122_123133_175325\\run_20261122_123133_collisions.xml": "ab1622f33716c970a2376696a93bb5ea2da829dc4fbca8eec223b4bf846ab3c3",
+              "results\\sumo_example\\sumo_example_baseline_seed1_20261122_123133_175325\\run_20261122_123133_fcd.xml": "397b079decbab902e680b413f4cf91c68a5b270251454ad6dbfdd63c8ecde145",
+              "results\\sumo_example\\sumo_example_baseline_seed1_20261122_123133_175325\\run_20261122_123133_summary.xml": "509f0f6d6cb24f47d0e73c84dd871808b5b30f52519a02245f65b5d14e9759aa",
+              "results\\sumo_example\\sumo_example_baseline_seed1_20261122_123133_175325\\run_20261122_123133_tripinfo.xml": "11fdf33b3b2acfaa6f288e01b89cfd47abb554e500818eac7baa5b3282f28299"
+            }
+          }
+        }
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "error": "Missing sensitivity report: results\\sumo_example\\sensitivity_report.json"
+        }
+      ],
+      "work": "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\sensitivity\\547e80049bf9",
+      "elapsed_seconds": 0.14099999999962165,
+      "reason": "Missing sensitivity report: results\\sumo_example\\sensitivity_report.json"
+    },
+    "calibration": {
+      "status": "BLOCKED",
+      "cache_key": "4d6261ff614e58359f396386a23b1c161ea509b5d95b7091c90b1208caf9071c",
+      "input_hashes": {
+        "config_hash": "1a245aa70a89e57362c96606d4c250415e76ab8e948a78a75330bb673da0d520",
+        "dataset_hash": "60f9890ce750960f100825eeb3962f5bbcb79d69662bac7660bba7d29a0bcd09",
+        "code_version": "1a4152d1c532f53ee7a3ebbe4a74533fd1d9d4014ad85744bf3f55df5be2f9b0",
+        "scientific_inputs": {
+          "docs\\00_requirements\\baseline_variability.json": "b5820485c98281bab61eb3bc503d2b3e4cc992376b0fd218c60fa6d8057895d2",
+          "docs\\00_requirements\\FROZEN_HASHES.json": "deed29402f93f5a94c7e8e956cd25ec77106d47f94509cb2acce93fdf34166e1",
+          "configs\\calibration\\ablation.yaml": "786de92f652df84d1c446c321355582b8f94a99dcb79992c109047e0ca4a9139",
+          "configs\\calibration\\alternatives.yaml": "346f2a3efee94219050bba8afa2efcf7ad731ac8ec8818b417bc5cdc3866b447",
+          "configs\\calibration\\ngsim_i80_mapping.yaml": "e486d2faa9cb4764964d8c1c4ae384b996ad594550691cd4e4bb1f8cb6dc6a32",
+          "configs\\calibration\\objective_weights.yaml": "d93b35565495881f1d5d64b832c4eb4ae2870ddbfe27007868e4929be21e39a1",
+          "configs\\calibration\\parameter_bounds.yaml": "3959d5483ead2526fee76c2af730259ea76fdcca90cf9ecab3226a2d34ec9dec",
+          "configs\\calibration\\parameter_bounds_unconstrained.yaml": "c81097ce31ea6192cdedca97f46d21ab6b4a7dff0d82a5f442ef6a01d56253c8",
+          "configs\\calibration\\pems_mapping.yaml": "e79a5bbcb5464654707c0c1ead7b055c3db0dff255a2b3810c10fe04a50f4358",
+          "configs\\calibration\\sumo_example_mapping.yaml": "048df41efca174141c08491d6b64ecbb1a4047deb30d253cdde45730f21b70af",
+          "configs\\av_scenarios\\approach_a.yaml": "bf33dcc870ab723ed2b569d2b196305254a47d5944a1f5c1df111e5c1cf5da3e",
+          "configs\\av_scenarios\\approach_b.yaml": "f127076fc81b4efd53192bd23cf07254dd05dfe8518a198bb36dba7c058e234d",
+          "configs\\av_scenarios\\penetration.yaml": "e12256a92f325879d22e49464a7dc9584fa89bad43bd61069a2b5fe4bb0e1a1c",
+          "docs\\calibration\\alternative_rules.md": "ee0845acda6d0d4a7805b5d0b4ac0cad5813567954e5434899c43e96c2acc315"
+        },
+        "stage": {
+          "name": "calibration",
+          "needs": [
+            "sensitivity"
+          ],
+          "options": {
+            "seed": 901,
+            "budget": 2,
+            "timeout_seconds": 150
+          }
+        },
+        "upstream": {
+          "sensitivity": {
+            "status": "FAILED",
+            "hashes": {}
+          }
+        }
+      },
+      "attempts": [],
+      "work": "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\calibration\\de2733367f86",
+      "elapsed_seconds": 0,
+      "reason": "Upstream stage unavailable"
+    },
+    "alternatives": {
+      "status": "BLOCKED",
+      "cache_key": "e8df4a19044c4973c5cc474661f5e47e7fd427ec300b9519e3a80d065fccd02b",
+      "input_hashes": {
+        "config_hash": "1a245aa70a89e57362c96606d4c250415e76ab8e948a78a75330bb673da0d520",
+        "dataset_hash": "60f9890ce750960f100825eeb3962f5bbcb79d69662bac7660bba7d29a0bcd09",
+        "code_version": "1a4152d1c532f53ee7a3ebbe4a74533fd1d9d4014ad85744bf3f55df5be2f9b0",
+        "scientific_inputs": {
+          "docs\\00_requirements\\baseline_variability.json": "b5820485c98281bab61eb3bc503d2b3e4cc992376b0fd218c60fa6d8057895d2",
+          "docs\\00_requirements\\FROZEN_HASHES.json": "deed29402f93f5a94c7e8e956cd25ec77106d47f94509cb2acce93fdf34166e1",
+          "configs\\calibration\\ablation.yaml": "786de92f652df84d1c446c321355582b8f94a99dcb79992c109047e0ca4a9139",
+          "configs\\calibration\\alternatives.yaml": "346f2a3efee94219050bba8afa2efcf7ad731ac8ec8818b417bc5cdc3866b447",
+          "configs\\calibration\\ngsim_i80_mapping.yaml": "e486d2faa9cb4764964d8c1c4ae384b996ad594550691cd4e4bb1f8cb6dc6a32",
+          "configs\\calibration\\objective_weights.yaml": "d93b35565495881f1d5d64b832c4eb4ae2870ddbfe27007868e4929be21e39a1",
+          "configs\\calibration\\parameter_bounds.yaml": "3959d5483ead2526fee76c2af730259ea76fdcca90cf9ecab3226a2d34ec9dec",
+          "configs\\calibration\\parameter_bounds_unconstrained.yaml": "c81097ce31ea6192cdedca97f46d21ab6b4a7dff0d82a5f442ef6a01d56253c8",
+          "configs\\calibration\\pems_mapping.yaml": "e79a5bbcb5464654707c0c1ead7b055c3db0dff255a2b3810c10fe04a50f4358",
+          "configs\\calibration\\sumo_example_mapping.yaml": "048df41efca174141c08491d6b64ecbb1a4047deb30d253cdde45730f21b70af",
+          "configs\\av_scenarios\\approach_a.yaml": "bf33dcc870ab723ed2b569d2b196305254a47d5944a1f5c1df111e5c1cf5da3e",
+          "configs\\av_scenarios\\approach_b.yaml": "f127076fc81b4efd53192bd23cf07254dd05dfe8518a198bb36dba7c058e234d",
+          "configs\\av_scenarios\\penetration.yaml": "e12256a92f325879d22e49464a7dc9584fa89bad43bd61069a2b5fe4bb0e1a1c",
+          "docs\\calibration\\alternative_rules.md": "ee0845acda6d0d4a7805b5d0b4ac0cad5813567954e5434899c43e96c2acc315"
+        },
+        "stage": {
+          "name": "alternatives",
+          "needs": [
+            "sensitivity",
+            "calibration"
+          ],
+          "options": {
+            "seeds": [
+              902,
+              903
+            ],
+            "budget": 2,
+            "timeout_seconds": 150
+          }
+        },
+        "upstream": {
+          "sensitivity": {
+            "status": "FAILED",
+            "hashes": {}
+          },
+          "calibration": {
+            "status": "BLOCKED",
+            "hashes": {}
+          }
+        }
+      },
+      "attempts": [],
+      "work": "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\alternatives\\f978bb25e062",
+      "elapsed_seconds": 0,
+      "reason": "Upstream stage unavailable"
+    },
+    "av_matrix": {
+      "status": "BLOCKED",
+      "cache_key": "8c64720e2d2c7dee04fe590c3eacb23e6d99d23ac91442ef08e16e456f503a2a",
+      "input_hashes": {
+        "config_hash": "1a245aa70a89e57362c96606d4c250415e76ab8e948a78a75330bb673da0d520",
+        "dataset_hash": "60f9890ce750960f100825eeb3962f5bbcb79d69662bac7660bba7d29a0bcd09",
+        "code_version": "1a4152d1c532f53ee7a3ebbe4a74533fd1d9d4014ad85744bf3f55df5be2f9b0",
+        "scientific_inputs": {
+          "docs\\00_requirements\\baseline_variability.json": "b5820485c98281bab61eb3bc503d2b3e4cc992376b0fd218c60fa6d8057895d2",
+          "docs\\00_requirements\\FROZEN_HASHES.json": "deed29402f93f5a94c7e8e956cd25ec77106d47f94509cb2acce93fdf34166e1",
+          "configs\\calibration\\ablation.yaml": "786de92f652df84d1c446c321355582b8f94a99dcb79992c109047e0ca4a9139",
+          "configs\\calibration\\alternatives.yaml": "346f2a3efee94219050bba8afa2efcf7ad731ac8ec8818b417bc5cdc3866b447",
+          "configs\\calibration\\ngsim_i80_mapping.yaml": "e486d2faa9cb4764964d8c1c4ae384b996ad594550691cd4e4bb1f8cb6dc6a32",
+          "configs\\calibration\\objective_weights.yaml": "d93b35565495881f1d5d64b832c4eb4ae2870ddbfe27007868e4929be21e39a1",
+          "configs\\calibration\\parameter_bounds.yaml": "3959d5483ead2526fee76c2af730259ea76fdcca90cf9ecab3226a2d34ec9dec",
+          "configs\\calibration\\parameter_bounds_unconstrained.yaml": "c81097ce31ea6192cdedca97f46d21ab6b4a7dff0d82a5f442ef6a01d56253c8",
+          "configs\\calibration\\pems_mapping.yaml": "e79a5bbcb5464654707c0c1ead7b055c3db0dff255a2b3810c10fe04a50f4358",
+          "configs\\calibration\\sumo_example_mapping.yaml": "048df41efca174141c08491d6b64ecbb1a4047deb30d253cdde45730f21b70af",
+          "configs\\av_scenarios\\approach_a.yaml": "bf33dcc870ab723ed2b569d2b196305254a47d5944a1f5c1df111e5c1cf5da3e",
+          "configs\\av_scenarios\\approach_b.yaml": "f127076fc81b4efd53192bd23cf07254dd05dfe8518a198bb36dba7c058e234d",
+          "configs\\av_scenarios\\penetration.yaml": "e12256a92f325879d22e49464a7dc9584fa89bad43bd61069a2b5fe4bb0e1a1c",
+          "docs\\calibration\\alternative_rules.md": "ee0845acda6d0d4a7805b5d0b4ac0cad5813567954e5434899c43e96c2acc315"
+        },
+        "stage": {
+          "name": "av_matrix",
+          "needs": [
+            "alternatives"
+          ],
+          "options": {
+            "seeds": [
+              1,
+              2
+            ],
+            "approaches": [
+              "a"
+            ],
+            "penetrations": [
+              0,
+              25,
+              50,
+              75,
+              100
+            ],
+            "max_profiles": 2,
+            "duration_seconds": 650
+          }
+        },
+        "upstream": {
+          "alternatives": {
+            "status": "BLOCKED",
+            "hashes": {}
+          }
+        }
+      },
+      "attempts": [],
+      "work": "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\av_matrix\\03411c8144de",
+      "elapsed_seconds": 0,
+      "reason": "Upstream stage unavailable"
+    },
+    "evaluation": {
+      "status": "BLOCKED",
+      "cache_key": "54d0286c0e308bc9d6680e868d64202ec8d8143eb86083e895c2a82c2d79d07c",
+      "input_hashes": {
+        "config_hash": "1a245aa70a89e57362c96606d4c250415e76ab8e948a78a75330bb673da0d520",
+        "dataset_hash": "60f9890ce750960f100825eeb3962f5bbcb79d69662bac7660bba7d29a0bcd09",
+        "code_version": "1a4152d1c532f53ee7a3ebbe4a74533fd1d9d4014ad85744bf3f55df5be2f9b0",
+        "scientific_inputs": {
+          "docs\\00_requirements\\baseline_variability.json": "b5820485c98281bab61eb3bc503d2b3e4cc992376b0fd218c60fa6d8057895d2",
+          "docs\\00_requirements\\FROZEN_HASHES.json": "deed29402f93f5a94c7e8e956cd25ec77106d47f94509cb2acce93fdf34166e1",
+          "configs\\calibration\\ablation.yaml": "786de92f652df84d1c446c321355582b8f94a99dcb79992c109047e0ca4a9139",
+          "configs\\calibration\\alternatives.yaml": "346f2a3efee94219050bba8afa2efcf7ad731ac8ec8818b417bc5cdc3866b447",
+          "configs\\calibration\\ngsim_i80_mapping.yaml": "e486d2faa9cb4764964d8c1c4ae384b996ad594550691cd4e4bb1f8cb6dc6a32",
+          "configs\\calibration\\objective_weights.yaml": "d93b35565495881f1d5d64b832c4eb4ae2870ddbfe27007868e4929be21e39a1",
+          "configs\\calibration\\parameter_bounds.yaml": "3959d5483ead2526fee76c2af730259ea76fdcca90cf9ecab3226a2d34ec9dec",
+          "configs\\calibration\\parameter_bounds_unconstrained.yaml": "c81097ce31ea6192cdedca97f46d21ab6b4a7dff0d82a5f442ef6a01d56253c8",
+          "configs\\calibration\\pems_mapping.yaml": "e79a5bbcb5464654707c0c1ead7b055c3db0dff255a2b3810c10fe04a50f4358",
+          "configs\\calibration\\sumo_example_mapping.yaml": "048df41efca174141c08491d6b64ecbb1a4047deb30d253cdde45730f21b70af",
+          "configs\\av_scenarios\\approach_a.yaml": "bf33dcc870ab723ed2b569d2b196305254a47d5944a1f5c1df111e5c1cf5da3e",
+          "configs\\av_scenarios\\approach_b.yaml": "f127076fc81b4efd53192bd23cf07254dd05dfe8518a198bb36dba7c058e234d",
+          "configs\\av_scenarios\\penetration.yaml": "e12256a92f325879d22e49464a7dc9584fa89bad43bd61069a2b5fe4bb0e1a1c",
+          "docs\\calibration\\alternative_rules.md": "ee0845acda6d0d4a7805b5d0b4ac0cad5813567954e5434899c43e96c2acc315"
+        },
+        "stage": {
+          "name": "evaluation",
+          "needs": [
+            "av_matrix"
+          ]
+        },
+        "upstream": {
+          "av_matrix": {
+            "status": "BLOCKED",
+            "hashes": {}
+          }
+        }
+      },
+      "attempts": [],
+      "work": "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\evaluation\\4f8cc6b82780",
+      "elapsed_seconds": 0,
+      "reason": "Upstream stage unavailable"
+    },
+    "report": {
+      "status": "FAILED",
+      "result": "results\\sumo_example\\pipeline\\report.json",
+      "input_hashes": {
+        "validate": {
+          "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\validate\\b565444defa2\\result.json": "6b56a484490bd68fc95e311f2f50cd1efbac90ff167fddc2342626b5b1b104bb"
+        },
+        "prepare": {
+          "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\prepare\\509dc95c0593\\result.json": "c27e8e04c6f40ca97f68a972175694c119b317fc0809b04157f1bb531a5364b6",
+          "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\prepare\\509dc95c0593\\metadata.json": "74868db35a3e5d4db6a7d7712bede4e62c5f3b62e3b5b27ee3a4cecb7fa05ff4"
+        },
+        "validate_assets": {
+          "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\validate_assets\\1525129a804d\\result.json": "2ba2b5a10cc7d68bd92847bf7a43ce5d6b29dd5418d358517c55f7460f50df95"
+        },
+        "baseline": {
+          "results\\sumo_example\\pipeline\\work\\2a8f5758694041d7\\baseline\\d907581d92a3\\result.json": "0d789904070943c7fd5a3a2cc7c8280fb4b12c9861cc2984775d030f13f4b65f",
+          "results\\sumo_example\\sumo_example_baseline_seed1_20261122_123133_175325\\manifest.json": "5547017afd5424cb60a57470bc3773f90be86671038a69efa2f2289e02461282",
+          "results\\sumo_example\\sumo_example_baseline_seed1_20261122_123133_175325\\run_20261122_123133.log": "5a43292ef23c551f348ea8ae6924ca058c1a502dd8df89d40295234328173884",
+          "results\\sumo_example\\sumo_example_baseline_seed1_20261122_123133_175325\\run_20261122_123133_collisions.xml": "ab1622f33716c970a2376696a93bb5ea2da829dc4fbca8eec223b4bf846ab3c3",
+          "results\\sumo_example\\sumo_example_baseline_seed1_20261122_123133_175325\\run_20261122_123133_fcd.xml": "397b079decbab902e680b413f4cf91c68a5b270251454ad6dbfdd63c8ecde145",
+          "results\\sumo_example\\sumo_example_baseline_seed1_20261122_123133_175325\\run_20261122_123133_summary.xml": "509f0f6d6cb24f47d0e73c84dd871808b5b30f52519a02245f65b5d14e9759aa",
+          "results\\sumo_example\\sumo_example_baseline_seed1_20261122_123133_175325\\run_20261122_123133_tripinfo.xml": "11fdf33b3b2acfaa6f288e01b89cfd47abb554e500818eac7baa5b3282f28299"
+        },
+        "sensitivity": {},
+        "calibration": {},
+        "alternatives": {},
+        "av_matrix": {},
+        "evaluation": {}
+      },
+      "output_hashes": {
+        "results\\sumo_example\\pipeline\\report.json": "be3842360dfa9bb6974b25fccfc1570c88c30c856e079b99d5ce4cf82c70f550"
+      }
+    }
+  },
+  "status": "FAILED",
+  "seen": [
+    "validate",
+    "prepare",
+    "validate_assets",
+    "baseline",
+    "sensitivity",
+    "calibration",
+    "alternatives",
+    "av_matrix",
+    "evaluation"
+  ],
+  "estimate": {
+    "estimated_seconds": 958,
+    "estimated_storage_mb": 2786,
+    "stage_seconds": {
+      "baseline": 12,
+      "calibration": 60,
+      "alternatives": 120,
+      "av_matrix": 287
+    }
+  }
+}

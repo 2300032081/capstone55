@@ -1,0 +1,31 @@
+C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main simulation smoke-test --dataset pems
+Traceback (most recent call last):
+  File "C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\src\cli\main.py", line 321, in cmd_simulation_smoke_test
+    manifest = run_dataset_scenario(
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\src\simulation\dataset_runner.py", line 163, in run_dataset_scenario
+    raise DatasetNotReadyError(
+src.common.errors.DatasetNotReadyError: Dataset 'pems' is not ready: BLOCKED_MISSING_NETWORK. Findings: \u2713 Configuration loaded for 'pems'; \u2717 SUMO network file not found: datasets\pems\sumo\pems.net.xml; \u2717 SUMO routes file not found: datasets\pems\sumo\pems.rou.xml; \u2717 SUMO config file not found: datasets\pems\sumo\pems.sumocfg; \u26a0 SUMO additional file not found: datasets\pems\sumo\pems.add.xml; \u2717 Raw data path does not exist: datasets\pems\raw;    Remediation: Procure data and place in datasets\pems\raw; \u2713 3 observation type(s) defined; \u2713 All observations have required fields; \u2192 Status: BLOCKED_MISSING_NETWORK
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\src\cli\main.py", line 1400, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\src\cli\main.py", line 1392, in main
+    return args.func(args)
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\src\cli\main.py", line 341, in cmd_simulation_smoke_test
+    print(f"[!] Smoke test error: {e}")
+  File "C:\Users\indra\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2713' in position 86: character maps to <undefined>
+
+Running smoke test for dataset: pems
+This is a SHORT test run to verify simulation works.
+
+

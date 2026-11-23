@@ -1,0 +1,5 @@
+C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main evaluation compute-kpis
+usage: robo28 evaluation [-h]
+                         {compare,flip-report,ablation,parameter-report,baseline-variability,stability,sensitivity,validate,acceptance}
+                         ...
+robo28 evaluation: error: argument evaluation_command: invalid choice: 'compute-kpis' (choose from 'compare', 'flip-report', 'ablation', 'parameter-report', 'baseline-variability', 'stability', 'sensitivity', 'validate', 'acceptance')

@@ -1,0 +1,21 @@
+C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main simulation smoke-test --dataset sumo_example
+
+Running smoke test for dataset: sumo_example
+This is a SHORT test run to verify simulation works.
+
+Running simulation: sumo_example_baseline_seed1_20261122_123140_357754
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 1
+  Duration: 3600.0s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed1_20261122_123140_357754
+
+[OK] Output validation passed
+  Trips completed: 1297
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed1_20261122_123140_357754
+  Duration: 5.0s
+  Manifest: results\sumo_example\sumo_example_baseline_seed1_20261122_123140_357754\manifest.json
+
+[OK] Smoke test PASSED

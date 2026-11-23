@@ -1,0 +1,15 @@
+
+Dataset Validation: sumo_example
+======================================================================
+
+  [OK] Configuration loaded for 'sumo_example'
+  [OK] SUMO network file valid: datasets\sumo_example\sumo\example.net.xml
+  [OK] SUMO routes file valid: datasets\sumo_example\sumo\example.rou.xml
+  [OK] SUMO config file valid: datasets\sumo_example\sumo\example.sumocfg
+  [OK] SUMO additional file valid: datasets\sumo_example\sumo\example.add.xml
+  [OK] Synthetic dataset, no raw empirical data required
+  [OK] 2 observation type(s) defined
+  [OK] All observations have required fields
+
+[ERROR] Validation Error: 'charmap' codec can't encode character '\u2192' in position 2: character maps to <undefined>
+

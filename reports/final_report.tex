@@ -1,0 +1,40 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+\title{ROBO-28 research report}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Methods}
+See \texttt{docs/methods.md} and \texttt{docs/data\_provenance.md} for the
+calibration, holdout protocol, and data sources.
+
+\section{NGSIM I-80 empirical results}
+\subsection{Calibration and independent agreement}
+\input{tables/i80_calibrations.tex}
+
+\includegraphics[width=\linewidth]{figures/i80_observed_simulated.pdf}
+
+\subsection{AV sensitivity}
+\includegraphics[width=\linewidth]{figures/i80_av_benefits.pdf}
+
+\includegraphics[width=\linewidth]{figures/i80_conclusion_stability.pdf}
+
+\subsection{KPI outcomes and verification}
+\input{tables/i80_kpis.tex}
+
+\bigskip
+\input{tables/i80_negative_tests.tex}
+
+\section{NGSIM US-101 transfer}
+See the transfer results in \texttt{final\_report.md}.
+
+\section{Synthetic pipeline verification}
+\includegraphics[width=0.7\linewidth]{figures/synthetic_ablation.pdf}
+
+\section{Limitations and independent review}
+See \texttt{docs/limitations.md} and \texttt{reports/review\_packet/README.md}.
+\end{document}

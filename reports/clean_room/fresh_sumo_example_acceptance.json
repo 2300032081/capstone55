@@ -1,0 +1,136 @@
+{
+  "dataset": "sumo_example",
+  "scope": "SYNTHETIC",
+  "status": "BLOCKED",
+  "generated_at": "2026-11-22T07:02:24.304709+00:00",
+  "counts": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED": 8,
+    "NOT RUN": 0
+  },
+  "findings": {
+    "AC1": {
+      "status": "BLOCKED",
+      "value": null,
+      "detail": "No confirmed multi-seed training fit for this dataset. Synthetic pipeline evidence.",
+      "evidence": []
+    },
+    "AC2": {
+      "status": "BLOCKED",
+      "value": null,
+      "detail": "Two alternatives with distinct parameter vectors and multi-seed KPI1 confirmation on the selected dataset are required.",
+      "evidence": []
+    },
+    "AC3": {
+      "status": "BLOCKED",
+      "value": null,
+      "detail": "The synthetic dataset has no empirical holdout.",
+      "evidence": []
+    },
+    "AC4": {
+      "status": "PASS",
+      "value": null,
+      "detail": "All five scripted negative tests must pass.",
+      "evidence": [
+        "reports\\sumo_example\\negative_tests.log",
+        "reports\\sumo_example\\negative_tests.xml"
+      ]
+    },
+    "KPI1": {
+      "status": "BLOCKED",
+      "value": null,
+      "detail": "No confirmed multi-seed training fit for this dataset. Synthetic pipeline evidence.",
+      "evidence": [
+        "reports\\sumo_example\\kpi1_evidence.json"
+      ]
+    },
+    "KPI2": {
+      "status": "BLOCKED",
+      "value": null,
+      "detail": "The complete frozen rubric, including the safety rate, is unavailable.",
+      "evidence": [
+        "reports\\sumo_example\\kpi2_evidence.json"
+      ]
+    },
+    "KPI3": {
+      "status": "BLOCKED",
+      "value": null,
+      "detail": "The synthetic dataset has no empirical holdout.",
+      "evidence": [
+        "reports\\sumo_example\\kpi3_evidence.json"
+      ]
+    },
+    "KPI4": {
+      "status": "BLOCKED",
+      "value": null,
+      "detail": "Measured 0% and AV fault responses with complete telemetry are required.",
+      "evidence": [
+        "reports\\sumo_example\\kpi4_evidence.json"
+      ]
+    },
+    "KPI5": {
+      "status": "BLOCKED",
+      "value": null,
+      "detail": "Complete collision, TTC, braking, headway and mileage evidence is required.",
+      "evidence": [
+        "reports\\sumo_example\\kpi5_evidence.json"
+      ]
+    },
+    "NT1": {
+      "status": "PASS",
+      "value": null,
+      "detail": "Underdetermined calibration was flagged.",
+      "evidence": [
+        "reports\\sumo_example\\negative_tests.log",
+        "reports\\sumo_example\\negative_tests.xml"
+      ]
+    },
+    "NT2": {
+      "status": "PASS",
+      "value": null,
+      "detail": "Opposite AV effects produced an explicit warning.",
+      "evidence": [
+        "reports\\sumo_example\\negative_tests.log",
+        "reports\\sumo_example\\negative_tests.xml"
+      ]
+    },
+    "NT3": {
+      "status": "PASS",
+      "value": null,
+      "detail": "Matching flow did not mask the speed distribution failure.",
+      "evidence": [
+        "reports\\sumo_example\\negative_tests.log",
+        "reports\\sumo_example\\negative_tests.xml"
+      ]
+    },
+    "NT4": {
+      "status": "PASS",
+      "value": null,
+      "detail": "The missing interval reduced confidence and produced a warning.",
+      "evidence": [
+        "reports\\sumo_example\\negative_tests.log",
+        "reports\\sumo_example\\negative_tests.xml"
+      ]
+    },
+    "NT5": {
+      "status": "PASS",
+      "value": null,
+      "detail": "SUMO telemetry exposed unsafe headway in the disabled-dynamics fixture.",
+      "evidence": [
+        "reports\\sumo_example\\negative_tests.log",
+        "reports\\sumo_example\\negative_tests.xml"
+      ]
+    },
+    "Leakage": {
+      "status": "PASS",
+      "value": null,
+      "detail": "Instrumented readers rejected forbidden parquet access.",
+      "evidence": [
+        "reports\\sumo_example\\leakage.log",
+        "reports\\sumo_example\\leakage.xml"
+      ]
+    }
+  },
+  "context": {}
+}

@@ -1,0 +1,19 @@
+C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main simulation validate-assets --dataset ngsim_i80
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\src\cli\main.py", line 1400, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\src\cli\main.py", line 1392, in main
+    return args.func(args)
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\src\cli\main.py", line 532, in cmd_simulation_validate_assets
+    from src.network.validate_assets import validate_assets
+  File "C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\src\network\validate_assets.py", line 18, in <module>
+    from src.data.registry import load_dataset_config
+  File "C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\src\data\registry.py", line 12, in <module>
+    from src.data.schema import DatasetConfig
+  File "C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\src\data\schema.py", line 9, in <module>
+    from pydantic import BaseModel, Field, field_validator
+ModuleNotFoundError: No module named 'pydantic'

@@ -1,0 +1,41 @@
+============================================================
+ROBO-28 Frozen Definition Verifier
+============================================================
+
+Verifying integrity...
+  [PASS] kpi_definitions.md: MATCH
+  [PASS] rubrics.md: MATCH
+  [PASS] split_definition.md: MATCH
+  [PASS] baseline_variability.json: MATCH
+  [PASS] ../calibration/alternative_rules.md: MATCH
+
+============================================================
+[PASS] VERIFICATION PASSED: All frozen files intact
+============================================================
+sumo_example: ['validate', 'prepare', 'validate_assets', 'baseline', 'sensitivity', 'calibration', 'alternatives', 'av_matrix', 'evaluation', 'report']
+Estimated seconds including retries: 958. Estimated storage: 2786 MB.
+Running simulation: sumo_example_baseline_seed1_20261122_123133_175325
+  Dataset: sumo_example
+  Scenario: baseline
+  Seed: 1
+  Duration: 650s (warmup: 300.0s)
+  Output: results\sumo_example\sumo_example_baseline_seed1_20261122_123133_175325
+
+[OK] Output validation passed
+  Trips completed: 266
+
+[OK] Simulation completed successfully
+  Run ID: sumo_example_baseline_seed1_20261122_123133_175325
+  Duration: 1.2s
+  Manifest: results\sumo_example\sumo_example_baseline_seed1_20261122_123133_175325\manifest.json
+  validate: COMPLETE
+  prepare: COMPLETE
+  validate_assets: COMPLETE
+  baseline: COMPLETE
+  sensitivity: FAILED
+  calibration: BLOCKED
+  alternatives: BLOCKED
+  av_matrix: BLOCKED
+  evaluation: BLOCKED
+  report: FAILED
+Pipeline status: FAILED

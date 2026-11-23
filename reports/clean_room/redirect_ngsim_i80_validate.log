@@ -1,0 +1,19 @@
+
+Dataset Validation: ngsim_i80
+======================================================================
+
+  [OK] Configuration loaded for 'ngsim_i80'
+  [OK] SUMO network file valid: datasets\ngsim_i80\sumo\i80.net.xml
+  [OK] SUMO routes file valid: datasets\ngsim_i80\sumo\i80.rou.xml
+  [OK] SUMO config file valid: datasets\ngsim_i80\sumo\i80.sumocfg
+  [OK] SUMO additional file valid: datasets\ngsim_i80\sumo\i80.add.xml
+  [OK] Raw data directory contains 2 data file(s)
+  [OK] Total raw data size: 497.68 MB
+  [OK] 3 observation type(s) defined
+  [OK] All observations have required fields
+  -> Status: READY_FOR_SMOKE_TEST (empirical observations with a schematic pilot network)
+
+Status: READY_FOR_SMOKE_TEST
+Checked at: 2026-11-22T12:40:49.101797
+
+[OK] Dataset is ready for use

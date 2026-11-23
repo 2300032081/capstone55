@@ -1,0 +1,25 @@
+Approach,AV (%),Metric,Threshold,Result,Qualifying flips
+CACC,25,delay,0.4799783218739986,no_flip,0
+CACC,25,throughput,15.295605759679987,no_flip,0
+CACC,25,violation_rate,4.060917739689961,no_flip,0
+CACC,50,delay,0.4799783218739986,no_flip,0
+CACC,50,throughput,15.295605759679987,no_flip,0
+CACC,50,violation_rate,4.060917739689961,no_flip,0
+CACC,75,delay,0.4799783218739986,no_flip,0
+CACC,75,throughput,15.295605759679987,no_flip,0
+CACC,75,violation_rate,4.060917739689961,no_flip,0
+CACC,100,delay,0.4799783218739986,no_flip,0
+CACC,100,throughput,15.295605759679987,no_flip,0
+CACC,100,violation_rate,4.060917739689961,no_flip,0
+TraCI ACC,25,delay,0.4799783218739986,no_flip,0
+TraCI ACC,25,throughput,15.295605759679987,no_flip,0
+TraCI ACC,25,violation_rate,4.060917739689961,no_flip,0
+TraCI ACC,50,delay,0.4799783218739986,no_flip,0
+TraCI ACC,50,throughput,15.295605759679987,no_flip,0
+TraCI ACC,50,violation_rate,4.060917739689961,no_flip,0
+TraCI ACC,75,delay,0.4799783218739986,no_flip,0
+TraCI ACC,75,throughput,15.295605759679987,no_flip,0
+TraCI ACC,75,violation_rate,4.060917739689961,no_flip,0
+TraCI ACC,100,delay,0.4799783218739986,no_flip,0
+TraCI ACC,100,throughput,15.295605759679987,no_flip,0
+TraCI ACC,100,violation_rate,4.060917739689961,no_flip,0

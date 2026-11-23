@@ -1,0 +1,4 @@
+Check	Exit	Command
+sumo_example_validate	0	"C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -c ""import runpy,sys; sys.path.insert(0,sys.argv.pop(1)); runpy.run_module(\""src.cli.main\"",run_name=\""__main__\"")"" D:\ROBO-28-v2 datasets validate --dataset sumo_example"
+ngsim_i80_validate	0	"C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -c ""import runpy,sys; sys.path.insert(0,sys.argv.pop(1)); runpy.run_module(\""src.cli.main\"",run_name=\""__main__\"")"" D:\ROBO-28-v2 datasets validate --dataset ngsim_i80"
+pems_validate	1	"C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -c ""import runpy,sys; sys.path.insert(0,sys.argv.pop(1)); runpy.run_module(\""src.cli.main\"",run_name=\""__main__\"")"" D:\ROBO-28-v2 datasets validate --dataset pems"

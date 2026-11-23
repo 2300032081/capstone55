@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<edges>
+  <edge id="approach" from="upstream" to="join" numLanes="6" speed="29.06" width="3.66" priority="2" />
+  <edge id="merge_zone" from="join" to="taper" numLanes="7" speed="29.06" width="3.66" priority="2" />
+  <edge id="downstream" from="taper" to="exit" numLanes="6" speed="29.06" width="3.66" priority="2" />
+  <edge id="powell_ramp" from="powell" to="join" numLanes="1" speed="15.65" width="3.66" priority="1" />
+</edges>

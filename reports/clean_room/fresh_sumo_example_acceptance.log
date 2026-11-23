@@ -1,0 +1,16 @@
+C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main evaluation acceptance --dataset sumo_example
+============================================================
+ROBO-28 Frozen Definition Verifier
+============================================================
+
+Verifying integrity...
+  [PASS] kpi_definitions.md: MATCH
+  [PASS] rubrics.md: MATCH
+  [PASS] split_definition.md: MATCH
+  [PASS] baseline_variability.json: MATCH
+  [PASS] ../calibration/alternative_rules.md: MATCH
+
+============================================================
+[PASS] VERIFICATION PASSED: All frozen files intact
+============================================================
+SYNTHETIC acceptance: BLOCKED. Reports in reports/sumo_example/.

@@ -1,0 +1,7 @@
+C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main data prepare --dataset sumo_example
+
+Preparing dataset: sumo_example
+Kind: synthetic
+======================================================================
+
+[OK] Synthetic dataset ready: datasets\sumo_example\processed

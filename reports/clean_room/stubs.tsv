@@ -1,0 +1,10 @@
+Check	Exit	Command	Output
+simulation_validate	2	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main simulation validate audit	NOT IMPLEMENTED (phase 6)
+calibration_evaluate	2	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main calibration evaluate audit	NOT IMPLEMENTED (phase 7)
+calibration_compare	2	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main calibration compare	"usage: robo28 calibration compare [-h] calibration_ids [calibration_ids ...]
+robo28 calibration compare: error: the following arguments are required: calibration_ids"
+experiments_status	2	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main experiments status audit	NOT IMPLEMENTED (phase 9)
+evaluation_stability	2	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main evaluation stability audit	NOT IMPLEMENTED (phase 11)
+evaluation_sensitivity	2	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main evaluation sensitivity audit	NOT IMPLEMENTED (phase 11)
+pipeline_baseline	2	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main pipeline baseline --config configs/experiments/pipeline_sumo_example.yaml	NOT IMPLEMENTED (phase 6)
+pipeline_full	2	C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main pipeline full --config configs/experiments/pipeline_sumo_example.yaml	NOT IMPLEMENTED (phase 13)

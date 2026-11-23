@@ -1,0 +1,1320 @@
+{
+  "schema_version": 1,
+  "files": {
+    "datasets/ngsim_i80/processed/aggregates.csv": {
+      "sha256": "da11025f28d30fffce0eca937f84bf5638875af8210b5ac66d4e860a5e1cdb52",
+      "size_bytes": 8089,
+      "producing_command": "python -m src.cli.main data prepare --dataset ngsim_i80"
+    },
+    "datasets/ngsim_i80/processed/provenance.json": {
+      "sha256": "bc95fb314c1452867473ed69edfe2a22a3a5b2a7f53435b39f54252ce14989fd",
+      "size_bytes": 2550,
+      "producing_command": "python -m src.cli.main data prepare --dataset ngsim_i80"
+    },
+    "datasets/ngsim_i80/processed/split_manifest.json": {
+      "sha256": "53299c591e22992aa891738acc5b49b36af1e1d2ac160e8ba47b03acef9fda70",
+      "size_bytes": 71951750,
+      "producing_command": "python -m src.cli.main data prepare --dataset ngsim_i80"
+    },
+    "datasets/ngsim_i80/processed/trajectories.parquet": {
+      "sha256": "54f9386876ab85eb37ec9ea542f591d6c0326e09a87a3d350898dcf1be873c3d",
+      "size_bytes": 155232584,
+      "producing_command": "python -m src.cli.main data prepare --dataset ngsim_i80"
+    },
+    "datasets/ngsim_i80/raw/ngsim_i80_source.json": {
+      "sha256": "2d58610a853d1a851d4067ea10b47eea7290f8ed7fee1b5b98e59ad7512294ed",
+      "size_bytes": 497,
+      "producing_command": "python scripts/download_ngsim_i80.py"
+    },
+    "datasets/ngsim_i80/raw/ngsim_i80_usdot.csv": {
+      "sha256": "2cadd9a29c080ee3045c6bcf6a978449e94da30b483667bec3ae30bd180f3d91",
+      "size_bytes": 521857318,
+      "producing_command": "python scripts/download_ngsim_i80.py"
+    },
+    "datasets/ngsim_us101/raw/ngsim_us101_source.json": {
+      "sha256": "36f5c30f856245c771362cf4fff0df394e0afcc01004866aa2e41a6b1b2192be",
+      "size_bytes": 501,
+      "producing_command": "Official USDOT NGSIM US-101 query recorded in ngsim_us101_source.json"
+    },
+    "datasets/ngsim_us101/raw/ngsim_us101_usdot.csv": {
+      "sha256": "0a58056cf5947ee7e88247e4e1018f96053534ed9681778718e3db92b7a3c8f7",
+      "size_bytes": 549714728,
+      "producing_command": "Official USDOT NGSIM US-101 query recorded in ngsim_us101_source.json"
+    },
+    "docs/00_requirements/status_register.csv": {
+      "sha256": "a1d9ef21ebb3c6281f3261d80c8325e5de75d4d032b2f56d448e1b57b3fefc7b",
+      "size_bytes": 4089,
+      "producing_command": "Updated from the archived findings and clean-room audit"
+    },
+    "reports/FINAL_ACCEPTANCE.md": {
+      "sha256": "39e7097a0e07eb1f10e85e9535b9a3fe74b8c615da80cbf81170b393b874a87b",
+      "size_bytes": 9746,
+      "producing_command": "Prepared manually from the clean-room log and acceptance reports"
+    },
+    "reports/clean_room/candidate_checks.tsv": {
+      "sha256": "f1442405fbdc34b1969d0b371ce81aa5504dd6ab97de37c301704b2b82ebf3b4",
+      "size_bytes": 5362,
+      "producing_command": "Clean-room command audit recorded by the verification runner"
+    },
+    "reports/clean_room/candidate_greenlet_install.log": {
+      "sha256": "9375f8f9432a8585fb240bfb609e1471589ab1e098142d1ed0a1d0da2cfc3603",
+      "size_bytes": 4193,
+      "producing_command": "python -m pip install -r requirements.txt (candidate retry)"
+    },
+    "reports/clean_room/candidate_install.log": {
+      "sha256": "32d5ebe722e7d7b467cf971c735cb732703083f3b18201f9da987f696b6c4fc6",
+      "size_bytes": 5290,
+      "producing_command": "python -m pip install -r requirements.txt (candidate retry)"
+    },
+    "reports/clean_room/candidate_pip_check.log": {
+      "sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+      "size_bytes": 31,
+      "producing_command": "python -m pip check"
+    },
+    "reports/clean_room/candidate_pytest.log": {
+      "sha256": "ed60502d717c510007d8ed680385e93acd4a0c032151a67278c6f3b370dcdd04",
+      "size_bytes": 12686,
+      "producing_command": "python -m pytest -q -rs --junitxml candidate_pytest.xml"
+    },
+    "reports/clean_room/candidate_pytest.xml": {
+      "sha256": "d08454ac14acd40caaa3ec878edbaca665d52ac7c20e3c016df0ed4f078eb127",
+      "size_bytes": 42793,
+      "producing_command": "python -m pytest -q -rs --junitxml candidate_pytest.xml"
+    },
+    "reports/clean_room/candidate_resolved_install.log": {
+      "sha256": "a6b094bf3458cfc68c6a8e0198ba04b926075f088e53aaa4c49468abb4fb6ddb",
+      "size_bytes": 8333,
+      "producing_command": "python -m pip install -r requirements.txt (candidate retry)"
+    },
+    "reports/clean_room/checkout.log": {
+      "sha256": "6f4e302ed2abb4da970994cf99e21d42ce57a31d629f6fb99fe570e554f2b14d",
+      "size_bytes": 3709,
+      "producing_command": "git rev-parse HEAD; git ls-files; git status --short"
+    },
+    "reports/clean_room/cli_calibration_compare.log": {
+      "sha256": "87dd3478c5e1650e4d878543b930eff285a1145443befbfa8f1a6b8b8c6a26c6",
+      "size_bytes": 290,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main calibration compare"
+    },
+    "reports/clean_room/cli_calibration_evaluate.log": {
+      "sha256": "54341cdbd7a65527fe36435bfb43386da59878dc9610e1db60a2d57f3a6b0a20",
+      "size_bytes": 344,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main calibration evaluate --calibration-id audit"
+    },
+    "reports/clean_room/cli_calibration_status.log": {
+      "sha256": "b24b34a2da1a23270b2f100d93d92cd77c3da1947d62b8dc63b5dc73c4933796",
+      "size_bytes": 541,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main calibration status"
+    },
+    "reports/clean_room/cli_datasets_register.log": {
+      "sha256": "4acc990830d373da55c534d2eec9cf2c5dc95cf617ee9158e49713e5ebe1e782",
+      "size_bytes": 294,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main datasets register"
+    },
+    "reports/clean_room/cli_evaluation_compute-kpis.log": {
+      "sha256": "29fd665cc5c2da794b130430e5ae15529c1790d579324af855f4f3ec0125f740",
+      "size_bytes": 560,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main evaluation compute-kpis"
+    },
+    "reports/clean_room/cli_evaluation_report.log": {
+      "sha256": "a072ff5f7351f76a783ba0848509d36d8c84cedee2b5dfa579489060e9562d8e",
+      "size_bytes": 548,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main evaluation report"
+    },
+    "reports/clean_room/cli_evaluation_sensitivity.log": {
+      "sha256": "6b725111b932d216df6f2f247932177d27c4d6e9a894db26aa8a27516902eab8",
+      "size_bytes": 339,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main evaluation sensitivity --dataset sumo_example"
+    },
+    "reports/clean_room/cli_evaluation_stability.log": {
+      "sha256": "ac32985badfa4936bd61a29a3778aef0bac25042fea6c353618c4058646eabfe",
+      "size_bytes": 337,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main evaluation stability --dataset sumo_example"
+    },
+    "reports/clean_room/cli_experiments_generate.log": {
+      "sha256": "bc4a5a4e78d5028e8225ec6c69ddf5be150b96b829a84533b47437ec43044634",
+      "size_bytes": 287,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main experiments generate"
+    },
+    "reports/clean_room/cli_experiments_status.log": {
+      "sha256": "92ad1186ed540db5d977c249c22779d84e42fed379bcc603dda3f101460db334",
+      "size_bytes": 261,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main experiments status"
+    },
+    "reports/clean_room/cli_pipeline_baseline.log": {
+      "sha256": "5316f91a6b983e45852b6efc70e1fc57953191a8a5ef07348397513f21d034b3",
+      "size_bytes": 255,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main pipeline baseline"
+    },
+    "reports/clean_room/cli_pipeline_full.log": {
+      "sha256": "ef7266270506d29a2f46485b6a964a6a71a5f02db338506c342e43228a3b0852",
+      "size_bytes": 243,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main pipeline full"
+    },
+    "reports/clean_room/cli_portability_pytest.log": {
+      "sha256": "8d989b2962fa181730719f777fb5379ea06192ca6a9939771a45b404974de559",
+      "size_bytes": 1681,
+      "producing_command": "python -m pytest tests/unit/test_cli.py -q -rs (first portability retry)"
+    },
+    "reports/clean_room/cli_simulation_batch.log": {
+      "sha256": "8ae16b9970b6a881d7eb29eb7f60365788e44a7ae96226a71adf8538b65105c3",
+      "size_bytes": 378,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main simulation batch"
+    },
+    "reports/clean_room/cli_simulation_validate.log": {
+      "sha256": "d08e0a40fedfe3799340dd5458cf5cf7bd452d5de891b41bfe7d697372d69f0d",
+      "size_bytes": 327,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main simulation validate --run-id audit"
+    },
+    "reports/clean_room/dataset_list.log": {
+      "sha256": "53695d77366d8c4737caf15c2039fa3d50a99b2e36c2e16595908ef31779f30c",
+      "size_bytes": 1136,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main datasets list"
+    },
+    "reports/clean_room/environment.log": {
+      "sha256": "f96ffbb8e70668b5a7a8e005c14f4c137f7cc78f39fa8e65312273bb2e0fbf24",
+      "size_bytes": 2312,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe scripts/verify_environment.py"
+    },
+    "reports/clean_room/example_sumocfg.log": {
+      "sha256": "9f06a0fa4bd110ed663bb3fa09e6d596bba0bdd2a759724bcbff4467ba510130",
+      "size_bytes": 88,
+      "producing_command": "sumo -c datasets\\sumo_example\\sumo\\example.sumocfg --begin 0 --end 5 --no-step-log true"
+    },
+    "reports/clean_room/final_pytest.log": {
+      "sha256": "0b99dda9781b6ca5f0a45a57788a898148976e7f9f7b4d27e5be0e54f378c4de",
+      "size_bytes": 5417,
+      "producing_command": "python -m pytest -q -rs --junitxml final_pytest.xml"
+    },
+    "reports/clean_room/final_pytest.xml": {
+      "sha256": "c3a83d30fe32c70453f88a71a534a9853e24e2a76201be45aac8d5a31ebcbd22",
+      "size_bytes": 39694,
+      "producing_command": "python -m pytest -q -rs --junitxml final_pytest.xml"
+    },
+    "reports/clean_room/fixed_checks.tsv": {
+      "sha256": "832a0742349487e681c04d0bf6a15f91a7c256491456122f6c970f75a9e36e87",
+      "size_bytes": 821,
+      "producing_command": "Clean-room command audit recorded by the verification runner"
+    },
+    "reports/clean_room/fixed_cli_calibration_compare.log": {
+      "sha256": "fd48b4a4e68393f0a3588fbfcc56abd2eedc1df6b1c8b59af11f5df23b87ea6b",
+      "size_bytes": 27,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main calibration compare audit"
+    },
+    "reports/clean_room/fixed_cli_pipeline_status.log": {
+      "sha256": "ec54eebe742b77d9c6abbd2a53488aefecca7df40373b3218cd5cb6bd26f393f",
+      "size_bytes": 166,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main pipeline status --dataset sumo_example"
+    },
+    "reports/clean_room/fixed_datasets.tsv": {
+      "sha256": "c3235e98076556a371118265b91d88c67d3c66c423fec132d7fce8e092adfeda",
+      "size_bytes": 37,
+      "producing_command": "Dataset validation exit codes recorded during the first output-encoding retry"
+    },
+    "reports/clean_room/fixed_ngsim_i80_validate.log": {
+      "sha256": "bec1e37c88ad2d697f757d4746359ce78a546e115a770256a3bc5574642699f6",
+      "size_bytes": 727,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main datasets validate --dataset ngsim_i80"
+    },
+    "reports/clean_room/fixed_pems_validate.log": {
+      "sha256": "53fba0194ca9662f0c45e2e97c7a83a1d2ef69a50b59ab18a5440ebeffc22547",
+      "size_bytes": 760,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main datasets validate --dataset pems"
+    },
+    "reports/clean_room/fixed_sumo_example_validate.log": {
+      "sha256": "8cfadcbfbecbf62157a2a33364744002d152fcf8b6441c50e3c1d7d3f4b134ef",
+      "size_bytes": 729,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main datasets validate --dataset sumo_example"
+    },
+    "reports/clean_room/fresh_checks.tsv": {
+      "sha256": "a902046e6a029cef9b63855058ed8f4b302b88aa0b34ce7a648bc3c9f37e57f3",
+      "size_bytes": 5827,
+      "producing_command": "Clean-room command audit recorded by the verification runner"
+    },
+    "reports/clean_room/fresh_cli_calibration_compare.log": {
+      "sha256": "87dd3478c5e1650e4d878543b930eff285a1145443befbfa8f1a6b8b8c6a26c6",
+      "size_bytes": 290,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main calibration compare"
+    },
+    "reports/clean_room/fresh_cli_calibration_evaluate.log": {
+      "sha256": "54341cdbd7a65527fe36435bfb43386da59878dc9610e1db60a2d57f3a6b0a20",
+      "size_bytes": 344,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main calibration evaluate --calibration-id audit"
+    },
+    "reports/clean_room/fresh_cli_calibration_status.log": {
+      "sha256": "b24b34a2da1a23270b2f100d93d92cd77c3da1947d62b8dc63b5dc73c4933796",
+      "size_bytes": 541,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main calibration status"
+    },
+    "reports/clean_room/fresh_cli_datasets_register.log": {
+      "sha256": "4acc990830d373da55c534d2eec9cf2c5dc95cf617ee9158e49713e5ebe1e782",
+      "size_bytes": 294,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main datasets register"
+    },
+    "reports/clean_room/fresh_cli_evaluation_compute-kpis.log": {
+      "sha256": "29fd665cc5c2da794b130430e5ae15529c1790d579324af855f4f3ec0125f740",
+      "size_bytes": 560,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main evaluation compute-kpis"
+    },
+    "reports/clean_room/fresh_cli_evaluation_report.log": {
+      "sha256": "a072ff5f7351f76a783ba0848509d36d8c84cedee2b5dfa579489060e9562d8e",
+      "size_bytes": 548,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main evaluation report"
+    },
+    "reports/clean_room/fresh_cli_evaluation_sensitivity.log": {
+      "sha256": "6b725111b932d216df6f2f247932177d27c4d6e9a894db26aa8a27516902eab8",
+      "size_bytes": 339,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main evaluation sensitivity --dataset sumo_example"
+    },
+    "reports/clean_room/fresh_cli_evaluation_stability.log": {
+      "sha256": "ac32985badfa4936bd61a29a3778aef0bac25042fea6c353618c4058646eabfe",
+      "size_bytes": 337,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main evaluation stability --dataset sumo_example"
+    },
+    "reports/clean_room/fresh_cli_experiments_generate.log": {
+      "sha256": "bc4a5a4e78d5028e8225ec6c69ddf5be150b96b829a84533b47437ec43044634",
+      "size_bytes": 287,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main experiments generate"
+    },
+    "reports/clean_room/fresh_cli_experiments_status.log": {
+      "sha256": "ea825e6bc98a32bf23213c52806a779a264dc528fba91fcd86d48537b552f710",
+      "size_bytes": 335,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main experiments status --dataset sumo_example"
+    },
+    "reports/clean_room/fresh_cli_pipeline_baseline.log": {
+      "sha256": "5bfd83fc29561920c227cceaeecfc5155df97d7f05e75980ee80231ef7bd151e",
+      "size_bytes": 203,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main pipeline baseline --config configs/experiments/pipeline_sumo_example.yaml"
+    },
+    "reports/clean_room/fresh_cli_pipeline_full.log": {
+      "sha256": "4fecb4b0bc0c8909199747095c6eb2cb354b8d1bc3c4ba6afb1eef1aa9c7a1e8",
+      "size_bytes": 200,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main pipeline full --config configs/experiments/pipeline_sumo_example.yaml"
+    },
+    "reports/clean_room/fresh_cli_pipeline_status.log": {
+      "sha256": "1c31654df692de91c5ac62f988af3dba7b6bf858ef27d908d2ebd52851a674db",
+      "size_bytes": 356,
+      "producing_command": "\"C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe\" -m src.cli.main pipeline status --dataset sumo_example"
+    },
+    "reports/clean_room/fresh_cli_simulation_batch.log": {
+      "sha256": "8ae16b9970b6a881d7eb29eb7f60365788e44a7ae96226a71adf8538b65105c3",
+      "size_bytes": 378,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main simulation batch"
+    },
+    "reports/clean_room/fresh_cli_simulation_validate.log": {
+      "sha256": "d08e0a40fedfe3799340dd5458cf5cf7bd452d5de891b41bfe7d697372d69f0d",
+      "size_bytes": 327,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main simulation validate --run-id audit"
+    },
+    "reports/clean_room/fresh_cli_sumo_example_info.log": {
+      "sha256": "b629c480b9b389a52ad5f5b5feda33cb2778867285c0b7d5c6c4a2b9b8f4e30b",
+      "size_bytes": 878,
+      "producing_command": "\"C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe\" -m src.cli.main datasets info sumo_example"
+    },
+    "reports/clean_room/fresh_dataset_list.log": {
+      "sha256": "74bdc5079841371d3b72ab1dc544b19a7b084402fca6d6df4f9834785d35c809",
+      "size_bytes": 695,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main datasets list"
+    },
+    "reports/clean_room/fresh_environment.log": {
+      "sha256": "7c1005bb684313b5a830a83cd7eab4f2dc5d2a9db4099628a045a4927ad44252",
+      "size_bytes": 2269,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe scripts/verify_environment.py"
+    },
+    "reports/clean_room/fresh_example_sumocfg.log": {
+      "sha256": "9f06a0fa4bd110ed663bb3fa09e6d596bba0bdd2a759724bcbff4467ba510130",
+      "size_bytes": 88,
+      "producing_command": "sumo -c datasets\\sumo_example\\sumo\\example.sumocfg --begin 0 --end 5 --no-step-log true"
+    },
+    "reports/clean_room/fresh_frozen.log": {
+      "sha256": "f20e136192353851571418efce1f009bb7e1e8b545be483da8413f368780a430",
+      "size_bytes": 673,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe scripts/verify_frozen.py"
+    },
+    "reports/clean_room/fresh_gui_help.log": {
+      "sha256": "34c2ea75815103517e5a356e290e0cc346befea7955dc085552eb3f843b7493c",
+      "size_bytes": 781,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main simulation gui --help"
+    },
+    "reports/clean_room/fresh_gui_version.log": {
+      "sha256": "d4eea598f4b6ae52d3502bb0b24c3beecd7b92f9883549028d379a032f7c9731",
+      "size_bytes": 873,
+      "producing_command": "sumo-gui --version"
+    },
+    "reports/clean_room/fresh_i80_sumocfg.log": {
+      "sha256": "53bd5de4191c2ea12d7e05460277f227ff3215659049749ba002b1c3e6c42ae7",
+      "size_bytes": 81,
+      "producing_command": "sumo -c datasets\\ngsim_i80\\sumo\\i80.sumocfg --begin 0 --end 5 --no-step-log true"
+    },
+    "reports/clean_room/fresh_mini_sumocfg.log": {
+      "sha256": "3db481f91483e2dda6e364653b2bc0e4e3d01c5d84bfc0d00e9b8b8acff11de2",
+      "size_bytes": 83,
+      "producing_command": "sumo -c tests\\fixtures\\mini_sumo\\mini.sumocfg --begin 0 --end 5 --no-step-log true"
+    },
+    "reports/clean_room/fresh_ngsim_i80_acceptance.json": {
+      "sha256": "faf667b007812be85353755e3d48ac8e70c5a253f267430962f1163e0ef62f42",
+      "size_bytes": 3996,
+      "producing_command": "Dataset-specific evaluation acceptance commands in fresh_checks.tsv"
+    },
+    "reports/clean_room/fresh_ngsim_i80_acceptance.log": {
+      "sha256": "1c232856b32b86df127a38db8f518660f8c7032d094f34b2aa4df1ea8e8a3a27",
+      "size_bytes": 769,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main evaluation acceptance --dataset ngsim_i80"
+    },
+    "reports/clean_room/fresh_ngsim_i80_prepare.log": {
+      "sha256": "13cada8aafc4b87cf8627bf5266cb69c65223ccb9708d077f38324fee4262fd3",
+      "size_bytes": 1103,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main data prepare --dataset ngsim_i80"
+    },
+    "reports/clean_room/fresh_ngsim_i80_smoke-test.log": {
+      "sha256": "213f8bdc21cec7a7a2006f80c7612e8964b1a384a05962f388fc2e9d7a67309f",
+      "size_bytes": 1136,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main simulation smoke-test --dataset ngsim_i80"
+    },
+    "reports/clean_room/fresh_ngsim_i80_validate-assets.log": {
+      "sha256": "1db833facca21037425028c41d2edb70c49338e1ec16c1e743e93f8fb5dcb7e5",
+      "size_bytes": 967,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main simulation validate-assets --dataset ngsim_i80"
+    },
+    "reports/clean_room/fresh_ngsim_i80_validate.log": {
+      "sha256": "705958d5f5365f5e61108dd240ac1e18a8b440db6c614e043c42f43da0ce2a24",
+      "size_bytes": 1859,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main datasets validate --dataset ngsim_i80"
+    },
+    "reports/clean_room/fresh_pems_acceptance.json": {
+      "sha256": "4005ed0aca9ffd8530a6d9801d6a5e50a84f8cfdc0edd2229ea82bed776d1dee",
+      "size_bytes": 3851,
+      "producing_command": "Dataset-specific evaluation acceptance commands in fresh_checks.tsv"
+    },
+    "reports/clean_room/fresh_pems_acceptance.log": {
+      "sha256": "642e3dd4113f2044ba01a8f83631dfb63cc670ac445efd95bbd1813a3da5e3c8",
+      "size_bytes": 759,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main evaluation acceptance --dataset pems"
+    },
+    "reports/clean_room/fresh_pems_smoke-test.log": {
+      "sha256": "24b997b54423a07e01f0d91f6ceeec584b0d63bbc005ca183c97a4317e67a583",
+      "size_bytes": 2374,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main simulation smoke-test --dataset pems"
+    },
+    "reports/clean_room/fresh_pems_validate-assets.log": {
+      "sha256": "5ee9b369a440dd65bbf492d1d28ebcc218d88211d3d5e23ba85c95f73ecb8a79",
+      "size_bytes": 588,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main simulation validate-assets --dataset pems"
+    },
+    "reports/clean_room/fresh_pems_validate.log": {
+      "sha256": "584e1da37233c3f4baae681d8a781a72a63a17d0993d0dea4e03b6ce1ab3bf16",
+      "size_bytes": 1849,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main datasets validate --dataset pems"
+    },
+    "reports/clean_room/fresh_pytest.log": {
+      "sha256": "a4fa24637b03653f6129775fce808a44d7e1622e5c825e35000da88c219a5e21",
+      "size_bytes": 6879,
+      "producing_command": "python -m pytest -q -rs --junitxml fresh_pytest.xml"
+    },
+    "reports/clean_room/fresh_pytest.xml": {
+      "sha256": "2324c75cdaf0b30123e2a6e46f9c89775d20fd8d09f7766ce492b8f23070ef95",
+      "size_bytes": 41135,
+      "producing_command": "python -m pytest -q -rs --junitxml fresh_pytest.xml"
+    },
+    "reports/clean_room/fresh_sumo_example_acceptance.json": {
+      "sha256": "1f8d7691cb8eb26320c5c6214884665417c623400e5a33a65ab78d70395a72a0",
+      "size_bytes": 4053,
+      "producing_command": "Dataset-specific evaluation acceptance commands in fresh_checks.tsv"
+    },
+    "reports/clean_room/fresh_sumo_example_acceptance.log": {
+      "sha256": "71a189ebf725b2364bf90d5f203b0ed96fd1eea0f45d256672059f0d7b66ee00",
+      "size_bytes": 775,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main evaluation acceptance --dataset sumo_example"
+    },
+    "reports/clean_room/fresh_sumo_example_prepare.log": {
+      "sha256": "b9759bd91bef3d84175e5c7a7a504065e4e39264798965306a99037b82413248",
+      "size_bytes": 327,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main data prepare --dataset sumo_example"
+    },
+    "reports/clean_room/fresh_sumo_example_smoke-test.log": {
+      "sha256": "318118ddec7cd98104018591e4309bcc74d66e9c53988abb7aafb69629ca8442",
+      "size_bytes": 807,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main simulation smoke-test --dataset sumo_example"
+    },
+    "reports/clean_room/fresh_sumo_example_validate-assets.log": {
+      "sha256": "9693624bd4f0e03b7deabea79edb98ab727698d499fa84630df47510ec526a3f",
+      "size_bytes": 1004,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main simulation validate-assets --dataset sumo_example"
+    },
+    "reports/clean_room/fresh_sumo_example_validate.log": {
+      "sha256": "6474eb6b668f61e0a277351f72507ad85c1870095e5d123e5faa4f898b767397",
+      "size_bytes": 1865,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main datasets validate --dataset sumo_example"
+    },
+    "reports/clean_room/frozen.log": {
+      "sha256": "f20e136192353851571418efce1f009bb7e1e8b545be483da8413f368780a430",
+      "size_bytes": 673,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe scripts/verify_frozen.py"
+    },
+    "reports/clean_room/gui_help.log": {
+      "sha256": "34c2ea75815103517e5a356e290e0cc346befea7955dc085552eb3f843b7493c",
+      "size_bytes": 781,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main simulation gui --help"
+    },
+    "reports/clean_room/gui_version.log": {
+      "sha256": "d4eea598f4b6ae52d3502bb0b24c3beecd7b92f9883549028d379a032f7c9731",
+      "size_bytes": 873,
+      "producing_command": "sumo-gui --version"
+    },
+    "reports/clean_room/i80_acceptance_comparison.log": {
+      "sha256": "e6f360b640c2116be08642ac1641c31e937caecd8e62231d12cebd77080404bb",
+      "size_bytes": 98,
+      "producing_command": "Compare archived and replayed acceptance counts, finding statuses and values"
+    },
+    "reports/clean_room/i80_archived_replay.json": {
+      "sha256": "f840b280f8818a033330e61b1e538dac3206a42d2c0b2ba504134db38f5bd58c",
+      "size_bytes": 8699,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset ngsim_i80 (with archived evidence)"
+    },
+    "reports/clean_room/i80_archived_replay.log": {
+      "sha256": "fd5cb941469a759e4fe7ce63f49a0101173a7d120084595f7db788ed546f02f3",
+      "size_bytes": 622,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset ngsim_i80 (with archived evidence)"
+    },
+    "reports/clean_room/i80_archived_replay_incomplete.json": {
+      "sha256": "660087f089c67d886beabdd0705adc5e992770d047bbbd52fdb24b62e3c990c8",
+      "size_bytes": 3991,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset ngsim_i80 (with archived evidence)"
+    },
+    "reports/clean_room/i80_archived_replay_incomplete.log": {
+      "sha256": "380f35f38e0845746fcc1d700290a0faac719a970316dc035e8e1c9072a1a097",
+      "size_bytes": 625,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset ngsim_i80 (with archived evidence)"
+    },
+    "reports/clean_room/i80_archived_replay_missing_recovery.log": {
+      "sha256": "1bdc82211e304fa30178e9e380360fbdf2b59db6f8fcae97a04759977c57d056",
+      "size_bytes": 679,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset ngsim_i80 (with archived evidence)"
+    },
+    "reports/clean_room/i80_archived_replay_missing_telemetry.log": {
+      "sha256": "120c77474f7a893476b9dbfbacc6b738c342de806ff967aa57adc3a1ee5db20a",
+      "size_bytes": 695,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset ngsim_i80 (with archived evidence)"
+    },
+    "reports/clean_room/i80_prepare_hash_compare.log": {
+      "sha256": "d7a4a880b0ee80ae398435ce9bd1f4e36eb69dbdefb24d0b53b2343db2fb08f3",
+      "size_bytes": 658,
+      "producing_command": "SHA-256 and split-manifest comparison against the archived preparation"
+    },
+    "reports/clean_room/i80_sumocfg.log": {
+      "sha256": "53bd5de4191c2ea12d7e05460277f227ff3215659049749ba002b1c3e6c42ae7",
+      "size_bytes": 81,
+      "producing_command": "sumo -c datasets\\ngsim_i80\\sumo\\i80.sumocfg --begin 0 --end 5 --no-step-log true"
+    },
+    "reports/clean_room/mini_sumocfg.log": {
+      "sha256": "3db481f91483e2dda6e364653b2bc0e4e3d01c5d84bfc0d00e9b8b8acff11de2",
+      "size_bytes": 83,
+      "producing_command": "sumo -c tests\\fixtures\\mini_sumo\\mini.sumocfg --begin 0 --end 5 --no-step-log true"
+    },
+    "reports/clean_room/ngsim_i80_acceptance.log": {
+      "sha256": "e1ad3706236b54142446466f725630ef15ac6cf76da28ac39ad22297c7286610",
+      "size_bytes": 1334,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main evaluation acceptance --dataset ngsim_i80"
+    },
+    "reports/clean_room/ngsim_i80_prepare.log": {
+      "sha256": "42fbd506f12c683f2bc212f034722b5d4aabb920320a568beca3a568debce954",
+      "size_bytes": 1149,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main data prepare --dataset ngsim_i80"
+    },
+    "reports/clean_room/ngsim_i80_smoke-test.log": {
+      "sha256": "f00dae17614557f4370f7cba893b8dc3c48a0a4529ad9d49891de134b8e891d6",
+      "size_bytes": 1361,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main simulation smoke-test --dataset ngsim_i80"
+    },
+    "reports/clean_room/ngsim_i80_validate-assets.log": {
+      "sha256": "c3c4c37fe0925fb0e27659a22ebf7adeccca7aedc021bc080a0b2c301f884d52",
+      "size_bytes": 1362,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main simulation validate-assets --dataset ngsim_i80"
+    },
+    "reports/clean_room/ngsim_i80_validate.log": {
+      "sha256": "3e3a77ff77d0bb5ada4da357588d3f41125148fb87331a25a063b492a59ec706",
+      "size_bytes": 1179,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main datasets validate --dataset ngsim_i80"
+    },
+    "reports/clean_room/pems_acceptance.log": {
+      "sha256": "85b7e9b6670f6228ed541248961189cbda4ca89a897a11c3dbd484cf8e9c4494",
+      "size_bytes": 1329,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main evaluation acceptance --dataset pems"
+    },
+    "reports/clean_room/pems_smoke-test.log": {
+      "sha256": "c4b0062623812b9f3df34b6fe2bfdac80775714d87166e8fc6b7a52985224df1",
+      "size_bytes": 1356,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main simulation smoke-test --dataset pems"
+    },
+    "reports/clean_room/pems_validate-assets.log": {
+      "sha256": "b4bc014a0acb2bec8d9238936210d284861af24c2f80a512484191524eea4239",
+      "size_bytes": 1357,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main simulation validate-assets --dataset pems"
+    },
+    "reports/clean_room/pems_validate.log": {
+      "sha256": "e64ccc8f276fc6db5df6518c0632b942a184bdc2570916513d4365e056ebe7ab",
+      "size_bytes": 1174,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main datasets validate --dataset pems"
+    },
+    "reports/clean_room/pipeline_budget_gate.log": {
+      "sha256": "44bea768a2121cfe1283d24f706005f3ce368c8fc5e69d59b67624b9f4ff2c0c",
+      "size_bytes": 853,
+      "producing_command": "python -m src.cli.main pipeline run --dataset sumo_example --config configs/experiments/pipeline_sumo_example.yaml"
+    },
+    "reports/clean_room/pipeline_final_events.jsonl": {
+      "sha256": "4ebedd026b26abef24748548701744c96d62f41b5e12f8b3a9b094fbea211991",
+      "size_bytes": 17328,
+      "producing_command": "python -m src.cli.main pipeline run --dataset sumo_example --config configs/experiments/pipeline_sumo_example.yaml [--resume]"
+    },
+    "reports/clean_room/pipeline_final_resume.log": {
+      "sha256": "71f38015fd79a0311d437e5d888d6f27546756960e22adda065010daab18f986",
+      "size_bytes": 1051,
+      "producing_command": "python -m src.cli.main pipeline run --dataset sumo_example --config configs/experiments/pipeline_sumo_example.yaml --resume"
+    },
+    "reports/clean_room/pipeline_final_resume_state.json": {
+      "sha256": "4c674bbbaddd4c6ee0d2b1d3a6511b608059826ac70524356beef31a7228bf35",
+      "size_bytes": 164157,
+      "producing_command": "python -m src.cli.main pipeline run --dataset sumo_example --config configs/experiments/pipeline_sumo_example.yaml --resume"
+    },
+    "reports/clean_room/pipeline_final_scratch.log": {
+      "sha256": "80bf0b2f2dda03aba9cc9418e11dc43b568164ecfae822d299550acf16c482a6",
+      "size_bytes": 27879,
+      "producing_command": "python -m src.cli.main pipeline run --dataset sumo_example --config configs/experiments/pipeline_sumo_example.yaml"
+    },
+    "reports/clean_room/pipeline_final_scratch_state.json": {
+      "sha256": "4c674bbbaddd4c6ee0d2b1d3a6511b608059826ac70524356beef31a7228bf35",
+      "size_bytes": 164157,
+      "producing_command": "python -m src.cli.main pipeline run --dataset sumo_example --config configs/experiments/pipeline_sumo_example.yaml"
+    },
+    "reports/clean_room/pipeline_fixed_resume.log": {
+      "sha256": "cf7f0570023b58ab7b3280b267da63e332d6293dd9d5e5e23568b4d69e7d0c8b",
+      "size_bytes": 27353,
+      "producing_command": "python -m src.cli.main pipeline run --dataset sumo_example --config configs/experiments/pipeline_sumo_example.yaml --resume"
+    },
+    "reports/clean_room/pipeline_fixed_resume_state.json": {
+      "sha256": "533070d2d3ea7bcddec886a1c76c574359187bf63cf423be6a19b41fe072d616",
+      "size_bytes": 164172,
+      "producing_command": "python -m src.cli.main pipeline run --dataset sumo_example --config configs/experiments/pipeline_sumo_example.yaml --resume"
+    },
+    "reports/clean_room/pipeline_fixed_scratch.log": {
+      "sha256": "7bed91e7414d58298e341d42f551e514d172a88dac233436d12dc83d5121a6ca",
+      "size_bytes": 87489,
+      "producing_command": "python -m src.cli.main pipeline run --dataset sumo_example --config configs/experiments/pipeline_sumo_example.yaml"
+    },
+    "reports/clean_room/pipeline_fixed_scratch_state.json": {
+      "sha256": "a3508fbce46da03f759b7760bf5b10020500eaad80d2f9c47910f2d630999bfb",
+      "size_bytes": 164158,
+      "producing_command": "python -m src.cli.main pipeline run --dataset sumo_example --config configs/experiments/pipeline_sumo_example.yaml"
+    },
+    "reports/clean_room/pipeline_hash_compare.log": {
+      "sha256": "890c676c89dc0b57b438598ebdb1b7fa72f083f20bb678036022b10a22b41e17",
+      "size_bytes": 592,
+      "producing_command": "Compare scratch and resume checkpoint hashes and canonical archived metric digests"
+    },
+    "reports/clean_room/pipeline_scratch.log": {
+      "sha256": "b1d68ba7bcd87d02db242133cad3a681cd0a124c45d283b0c47fe845c4c4abe5",
+      "size_bytes": 1566,
+      "producing_command": "python -m src.cli.main pipeline run --dataset sumo_example --config configs/experiments/pipeline_sumo_example.yaml"
+    },
+    "reports/clean_room/pipeline_scratch_state.json": {
+      "sha256": "2a35d921d74e5a2857a9aaaf77517f6b5137154e737414c0f7a2702899a9379b",
+      "size_bytes": 33365,
+      "producing_command": "python -m src.cli.main pipeline run --dataset sumo_example --config configs/experiments/pipeline_sumo_example.yaml"
+    },
+    "reports/clean_room/raw_hash.log": {
+      "sha256": "5e9d8eff0983af2263f5508b88ce41f66ac43885ea8e11b84232c8514d2aedde",
+      "size_bytes": 316,
+      "producing_command": "Get-FileHash datasets/ngsim_i80/raw/ngsim_i80_usdot.csv"
+    },
+    "reports/clean_room/redirect_checks.tsv": {
+      "sha256": "7e3d7e1ca991869c18d3587fd4b70a9ab85bae62d131b8b0e8f96eae39364604",
+      "size_bytes": 868,
+      "producing_command": "Clean-room command audit recorded by the verification runner"
+    },
+    "reports/clean_room/redirect_ngsim_i80_validate.log": {
+      "sha256": "da610a19d6f5c576e3029a005ace6d5e1ffd2799a0b6dc4acf85d2f06e855616",
+      "size_bytes": 799,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -c \"import runpy,sys; sys.path.insert(0,sys.argv.pop(1)); runpy.run_module(\\\"src.cli.main\\\",run_name=\\\"__main__\\\")\" D:\\ROBO-28-v2 datasets validate --dataset ngsim_i80"
+    },
+    "reports/clean_room/redirect_pems_validate.log": {
+      "sha256": "5da6213f38ad927b1ad0da20cb2f52124007d43ece79c1a88b2dceeaa70c0203",
+      "size_bytes": 802,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -c \"import runpy,sys; sys.path.insert(0,sys.argv.pop(1)); runpy.run_module(\\\"src.cli.main\\\",run_name=\\\"__main__\\\")\" D:\\ROBO-28-v2 datasets validate --dataset pems"
+    },
+    "reports/clean_room/redirect_sumo_example_validate.log": {
+      "sha256": "4f8bce469120f018aa865a810e4748c3b8dbfa0452bb6f10f1da955e4bf3d2a8",
+      "size_bytes": 783,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -c \"import runpy,sys; sys.path.insert(0,sys.argv.pop(1)); runpy.run_module(\\\"src.cli.main\\\",run_name=\\\"__main__\\\")\" D:\\ROBO-28-v2 datasets validate --dataset sumo_example"
+    },
+    "reports/clean_room/setup.log": {
+      "sha256": "8dd0161a7ad49cb58a63f481d675b88c3999274334339c1e01ad9f594ea1a1fe",
+      "size_bytes": 4857,
+      "producing_command": "git clone --no-hardlinks . <temporary checkout>; python -m venv .venv; python -m pip install --upgrade pip; python -m pip install -r requirements.txt"
+    },
+    "reports/clean_room/stubs.tsv": {
+      "sha256": "3adf2c47e742dbf0f3ad0f979614607d11e078a1689e09bd31a26ea724274055",
+      "size_bytes": 1674,
+      "producing_command": "CLI stub invocations recorded in the Command column"
+    },
+    "reports/clean_room/sumo_example_acceptance.log": {
+      "sha256": "1064a450e5c4ba6acb95d08ca1d486d2d31ac1bab30c88d786103a1059056719",
+      "size_bytes": 1337,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main evaluation acceptance --dataset sumo_example"
+    },
+    "reports/clean_room/sumo_example_prepare.log": {
+      "sha256": "b63bf849f7cd8b06b67fe849bfb80dc39416e471ab018e3821d4e746417b49c0",
+      "size_bytes": 1152,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main data prepare --dataset sumo_example"
+    },
+    "reports/clean_room/sumo_example_smoke-test.log": {
+      "sha256": "3cd9aec1cdf30cf6640498e6a568db94e1d6973c1e2487b37ef1339709575aed",
+      "size_bytes": 1364,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main simulation smoke-test --dataset sumo_example"
+    },
+    "reports/clean_room/sumo_example_validate-assets.log": {
+      "sha256": "fe047a1f287fe9df7578af5cc89ebf271756e2aec6dbf1a5feaec3d64d9d0031",
+      "size_bytes": 1365,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main simulation validate-assets --dataset sumo_example"
+    },
+    "reports/clean_room/sumo_example_validate.log": {
+      "sha256": "fa62f27c49d22fda7d360b0877c7782a2a84fa76bf928ec361b12cc9c0ffa532",
+      "size_bytes": 1182,
+      "producing_command": "C:\\Users\\indra\\AppData\\Local\\Temp\\robo28-clean-1795330633911\\.venv\\Scripts\\python.exe -m src.cli.main datasets validate --dataset sumo_example"
+    },
+    "reports/clean_room/synthetic_post_pipeline_acceptance.json": {
+      "sha256": "55fd107b8af527334cf48b3ae6176580fb34bc3bb2741c292d5c44cbc09eb043",
+      "size_bytes": 4053,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset sumo_example"
+    },
+    "reports/clean_room/synthetic_post_pipeline_acceptance.log": {
+      "sha256": "48a0ec9a941cb3dc4c60239ff1c913598f764d5e1e6278f7fd2169225d10aefc",
+      "size_bytes": 628,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset sumo_example"
+    },
+    "reports/figures/i80_av_benefits.pdf": {
+      "sha256": "f76c7371226c2fd4f5ab8aac25c66ddfef72a9ba088ecac357a519c353217f58",
+      "size_bytes": 50363,
+      "producing_command": "python scripts/make_figures.py"
+    },
+    "reports/figures/i80_av_benefits.png": {
+      "sha256": "f4c19d05a73989fce60815a679a1c012887f87efb41035f1f456c738f7b39963",
+      "size_bytes": 845359,
+      "producing_command": "python scripts/make_figures.py"
+    },
+    "reports/figures/i80_conclusion_stability.pdf": {
+      "sha256": "8e0dfd26ba86a4dd683f18b113709d94433c4167745212bfc1fdd2371bbe5036",
+      "size_bytes": 22343,
+      "producing_command": "python scripts/make_figures.py"
+    },
+    "reports/figures/i80_conclusion_stability.png": {
+      "sha256": "fd8184d39ba46b087c8a75b424eb010bd692775f36e2a92da99d6fdbbb123858",
+      "size_bytes": 72416,
+      "producing_command": "python scripts/make_figures.py"
+    },
+    "reports/figures/i80_fit_parameters.pdf": {
+      "sha256": "6bce1f21309806be2cc2bcaf3bc728cf2542658ef3bc75f6867156663a3db09a",
+      "size_bytes": 31427,
+      "producing_command": "python scripts/make_figures.py"
+    },
+    "reports/figures/i80_fit_parameters.png": {
+      "sha256": "8869510bfc2958d9d5edcd8a960fe3e5b4436ba66099d0992818f13fcb1757d3",
+      "size_bytes": 185891,
+      "producing_command": "python scripts/make_figures.py"
+    },
+    "reports/figures/i80_kpi_summary.pdf": {
+      "sha256": "33829482c99a241cf8f7c21d9920151608bd56c83d4726fb377cbf8d6d3649b8",
+      "size_bytes": 23877,
+      "producing_command": "python scripts/make_figures.py"
+    },
+    "reports/figures/i80_kpi_summary.png": {
+      "sha256": "3269a83e65b0db6476ef30c6b36b43027eb3f80a26bdd5daa6686443cefe4571",
+      "size_bytes": 78374,
+      "producing_command": "python scripts/make_figures.py"
+    },
+    "reports/figures/i80_observed_simulated.pdf": {
+      "sha256": "a1ff438fe8b5bae67768c73a6edcac6e7c4f36e72c19df3c6350fb7b77984b15",
+      "size_bytes": 33839,
+      "producing_command": "python scripts/make_figures.py"
+    },
+    "reports/figures/i80_observed_simulated.png": {
+      "sha256": "4f8702e0bf777be8666cf342ed8fa8f6b04ed9f8f8ee4e299adf9224b3472ad7",
+      "size_bytes": 261911,
+      "producing_command": "python scripts/make_figures.py"
+    },
+    "reports/figures/i80_parameter_diversity.pdf": {
+      "sha256": "ec65563543da435bd69baba0fe0385aed1f166d9966fe178a20b7d9a77b93473",
+      "size_bytes": 26054,
+      "producing_command": "python scripts/make_figures.py"
+    },
+    "reports/figures/i80_parameter_diversity.png": {
+      "sha256": "5cb177d7c67357cdf0850e282bf45071d6c74b26465026f6b05732e6e58ce133",
+      "size_bytes": 125411,
+      "producing_command": "python scripts/make_figures.py"
+    },
+    "reports/figures/synthetic_ablation.pdf": {
+      "sha256": "de0e6fefe516ea6a65047075358418fe28de35aeff18923320f9b6db642e856f",
+      "size_bytes": 24537,
+      "producing_command": "python scripts/make_figures.py"
+    },
+    "reports/figures/synthetic_ablation.png": {
+      "sha256": "ce8570d44b01820183d91188e5b8a4f3ba2d7be92c135d38d56def211b103992",
+      "size_bytes": 110559,
+      "producing_command": "python scripts/make_figures.py"
+    },
+    "reports/final_report.md": {
+      "sha256": "265cc7b43b453080a6df06893b999ceacd779dda9d250c258e3975fe37767c2e",
+      "size_bytes": 3058,
+      "producing_command": "python scripts/make_report.py"
+    },
+    "reports/final_report.tex": {
+      "sha256": "3bcec9ad225f33f8f3ae2ea048e46566f0b98ea907f4db954c049e3cfc06bbaf",
+      "size_bytes": 1181,
+      "producing_command": "LaTeX skeleton authored for Prompt 16"
+    },
+    "reports/ngsim_i80/acceptance_report.json": {
+      "sha256": "8d1916dff905a68833a8b1b44445ca0cd6c3370dfdae3b74466eb9590161da34",
+      "size_bytes": 9833,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset ngsim_i80"
+    },
+    "reports/ngsim_i80/acceptance_report.md": {
+      "sha256": "96ebf80e22c95b379756ca1afb823c7d569d3c4d23df20d49c0679282a8b4fdb",
+      "size_bytes": 5477,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset ngsim_i80"
+    },
+    "reports/ngsim_i80/kpi1_evidence.json": {
+      "sha256": "7f9e88639e47f79700ffa19f5e39cbbd62b8e507dd6c781e11be2350f1f86732",
+      "size_bytes": 429,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset ngsim_i80"
+    },
+    "reports/ngsim_i80/kpi2_evidence.json": {
+      "sha256": "c6f8980401313a024d64069c7399c7a38ca8d9bc4427062e5e7e0b16f59063ff",
+      "size_bytes": 852,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset ngsim_i80"
+    },
+    "reports/ngsim_i80/kpi3_evidence.json": {
+      "sha256": "a661362c10aa233bf5748414da600ba953522c1a6301dffce3d9acb187cc3234",
+      "size_bytes": 782,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset ngsim_i80"
+    },
+    "reports/ngsim_i80/kpi4_evidence.json": {
+      "sha256": "d563038e3a5deb9360fefefda8b389fe94260241cfe74325b95de5aaf4977851",
+      "size_bytes": 1620,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset ngsim_i80"
+    },
+    "reports/ngsim_i80/kpi5_evidence.json": {
+      "sha256": "900015710a0bc0673da8fd429145a0ceaf92aef3139dd48e9cd948370bed6e2e",
+      "size_bytes": 614,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset ngsim_i80"
+    },
+    "reports/ngsim_i80/leakage.log": {
+      "sha256": "b3b32390f34307bc9e20fe8e21d032aae723ec709a04d794bf870253ea66799f",
+      "size_bytes": 480,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset ngsim_i80"
+    },
+    "reports/ngsim_i80/leakage.xml": {
+      "sha256": "3cf109fe643fa47cda4dfe43f27b981370aef765298dd2807133ad1116276d74",
+      "size_bytes": 610,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset ngsim_i80"
+    },
+    "reports/ngsim_i80/leakage_audit.json": {
+      "sha256": "ce9010039d25b49ef31dcd070e89f582299d01d5890d4303974e66c8e745a25f",
+      "size_bytes": 2509,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset ngsim_i80"
+    },
+    "reports/ngsim_i80/negative_tests.log": {
+      "sha256": "c60b5af0c3bcb9d954abff14b6a949d1ede7ad1e8f5f4f992df97f6ef6082487",
+      "size_bytes": 480,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset ngsim_i80"
+    },
+    "reports/ngsim_i80/negative_tests.xml": {
+      "sha256": "15315fd9f48dd82e73c8371de53be84b36ab161ff8216cb827f69eb7b06c07ac",
+      "size_bytes": 834,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset ngsim_i80"
+    },
+    "reports/ngsim_i80_calibrated_replay.gif": {
+      "sha256": "94e82c3e00a7fffff182b80cd8ac61164b23446f668178e7ff0cc8ca6bcec02b",
+      "size_bytes": 913405,
+      "producing_command": "python scripts/render_ngsim_replay.py"
+    },
+    "reports/ngsim_i80_demo_verification.json": {
+      "sha256": "577f76dcebbcbcabdfdcdafcc230b929632b9c5a36268b219dbee78eb8092c11",
+      "size_bytes": 645,
+      "producing_command": "python scripts/verify_ngsim_replay.py <replay directory recorded in report>"
+    },
+    "reports/number_trace.tsv": {
+      "sha256": "5011bcfa28701b851c0dfb3afc0df51f0c6b1c37e090c8fd0266b3f06133195c",
+      "size_bytes": 2326,
+      "producing_command": "python scripts/check_report_numbers.py"
+    },
+    "reports/review_packet/README.md": {
+      "sha256": "aee0508ea8b4a452674c51bc61b5f2a07e9d4027c38926bf7b50ec9a505593af",
+      "size_bytes": 2357,
+      "producing_command": "Prepared manually for independent review"
+    },
+    "reports/review_packet/limitations.md": {
+      "sha256": "28cf942eab8610e6f023522cdca1201263f471a620630f935cb3113ef738eb41",
+      "size_bytes": 1729,
+      "producing_command": "Prepared manually for independent review"
+    },
+    "reports/review_packet/sign_off.md": {
+      "sha256": "8d436ee3a449f8cee27ddbd5f21050ea0c647e98e207ec58813f646024b78cc9",
+      "size_bytes": 299,
+      "producing_command": "Prepared manually for independent review"
+    },
+    "reports/sumo_example/acceptance_report.json": {
+      "sha256": "4bc3517b8d2c5f5c74cb3dda6d32e1379797cd0e31cb21ead012208ebdabf1b6",
+      "size_bytes": 4236,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset sumo_example"
+    },
+    "reports/sumo_example/acceptance_report.md": {
+      "sha256": "57a4c0266bc2f7af370056d82f15cb52deaecd2f83f3ccbdc4be7f0824f264da",
+      "size_bytes": 2462,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset sumo_example"
+    },
+    "reports/sumo_example/kpi1_evidence.json": {
+      "sha256": "48b08d6bae1c4bf009fcec2874d68750e64bdf38f8fe54e561e6a646fefcf4bc",
+      "size_bytes": 446,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset sumo_example"
+    },
+    "reports/sumo_example/kpi2_evidence.json": {
+      "sha256": "2a5e0354f2752af50132e8e6dfc97560b44026f89c5663dfa2744b2b601ce024",
+      "size_bytes": 433,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset sumo_example"
+    },
+    "reports/sumo_example/kpi3_evidence.json": {
+      "sha256": "f66db078b9d7370bbefc2c91d8160222633fbab15ca22b85e80636b2ac0b8a0c",
+      "size_bytes": 221,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset sumo_example"
+    },
+    "reports/sumo_example/kpi4_evidence.json": {
+      "sha256": "0597e0fad4e0425d1cf00ec226e0dd6f8a0022bee604f0e3f88d55929382603a",
+      "size_bytes": 238,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset sumo_example"
+    },
+    "reports/sumo_example/kpi5_evidence.json": {
+      "sha256": "1bfbb3fa6fdc279cfa9c0f89798f659fe0ad95f4d050276b65816e7e4fc806f4",
+      "size_bytes": 254,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset sumo_example"
+    },
+    "reports/sumo_example/leakage.log": {
+      "sha256": "a353a6e741eb7d901478599241129ce9fb653626c7b1418120afac233595ca0a",
+      "size_bytes": 480,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset sumo_example"
+    },
+    "reports/sumo_example/leakage.xml": {
+      "sha256": "6a80390882da265031726bfb01ca30f547ce6cd22a54c3ad1210b1f0accaefb1",
+      "size_bytes": 610,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset sumo_example"
+    },
+    "reports/sumo_example/negative_tests.log": {
+      "sha256": "b2c01fdd7fa54fcade2586788fb4eae60ef6dcf8ddda7e9b6933a147185b8ba3",
+      "size_bytes": 480,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset sumo_example"
+    },
+    "reports/sumo_example/negative_tests.xml": {
+      "sha256": "6f5999b877634c3db48059d83c0182298ab6453d86c30955b8bac0d2706c3981",
+      "size_bytes": 834,
+      "producing_command": "python -m src.cli.main evaluation acceptance --dataset sumo_example"
+    },
+    "reports/tables/i80_av_effects.csv": {
+      "sha256": "7b5602014679532c145723d9bb97b7cbbba5810e5c055c99697befd6bdef66b1",
+      "size_bytes": 10247,
+      "producing_command": "python scripts/make_tables.py"
+    },
+    "reports/tables/i80_calibrations.csv": {
+      "sha256": "820d5e6be7c29515b6803489b2e7b67db33be332ad13afc379391d7ab50cb396",
+      "size_bytes": 265,
+      "producing_command": "python scripts/make_tables.py"
+    },
+    "reports/tables/i80_calibrations.md": {
+      "sha256": "3c771692ef267a2b4d78fe9f3c1ceab6110a5ea95f083b4211f754379e7bcfc4",
+      "size_bytes": 424,
+      "producing_command": "python scripts/make_tables.py"
+    },
+    "reports/tables/i80_calibrations.tex": {
+      "sha256": "679c40fba13181d93438d6305416c0d9713154355f4ab982a7af2d16febb8be7",
+      "size_bytes": 432,
+      "producing_command": "python scripts/make_tables.py"
+    },
+    "reports/tables/i80_flip_results.csv": {
+      "sha256": "8c68755949afd29c10da87511669d0ced03c0c935db6439dfa3f1e21aca7664b",
+      "size_bytes": 1284,
+      "producing_command": "python scripts/make_tables.py"
+    },
+    "reports/tables/i80_kpis.csv": {
+      "sha256": "b5343f8287b7d6eb3f6f5e94466f0770c846ed0b60c9aa657836dc414270c19c",
+      "size_bytes": 425,
+      "producing_command": "python scripts/make_tables.py"
+    },
+    "reports/tables/i80_kpis.md": {
+      "sha256": "6ba340c8bd48ba3a5c39b3ffb2bffdd89b19c284fb5eecf0d0183c17ade235cc",
+      "size_bytes": 546,
+      "producing_command": "python scripts/make_tables.py"
+    },
+    "reports/tables/i80_kpis.tex": {
+      "sha256": "171d40afedb536ae47a66c354422f7f4cc5ac03b61835d56afa06f5e0c3fb4e1",
+      "size_bytes": 570,
+      "producing_command": "python scripts/make_tables.py"
+    },
+    "reports/tables/i80_negative_tests.csv": {
+      "sha256": "ee8cfe67deaf6a23c4285f0b20253cd0b19b46580da5f44e76d47ee7fc5ffb9d",
+      "size_bytes": 437,
+      "producing_command": "python scripts/make_tables.py"
+    },
+    "reports/tables/i80_negative_tests.md": {
+      "sha256": "a356d72f3833c594a1913d3231da92b0e6bb938293bc61cdfe5ce540aaebf6a0",
+      "size_bytes": 514,
+      "producing_command": "python scripts/make_tables.py"
+    },
+    "reports/tables/i80_negative_tests.tex": {
+      "sha256": "13fe60bc1e1694b804b95ec05406af75a841261713182e9f8dc92b23da8f08c3",
+      "size_bytes": 545,
+      "producing_command": "python scripts/make_tables.py"
+    },
+    "results/calibration/sumo_example_ablation.json": {
+      "sha256": "032648b1ed87255bc60d958ce6471881461726989f9965b391d707bd3fa14271",
+      "size_bytes": 236488,
+      "producing_command": "python -m src.cli.main evaluation ablation --dataset sumo_example --confirm"
+    },
+    "results/ngsim_i80/av_stability/empirical_baseline.json": {
+      "sha256": "d6dacf3c096c2e30e8b9683da0a2ea769a1c849dfec27d0ec44cdd9e3b97170b",
+      "size_bytes": 1361,
+      "producing_command": "python -m src.evaluation.ngsim_av_stability --workers 8"
+    },
+    "results/ngsim_i80/av_stability/protocol.json": {
+      "sha256": "f694dbea5c058507ed6cb711b3f4634919e5ff801d7d418c89e7716ff27f7c71",
+      "size_bytes": 4395,
+      "producing_command": "python -m src.evaluation.ngsim_av_stability --workers 8"
+    },
+    "results/ngsim_i80/av_stability/report.json": {
+      "sha256": "16f79af6f4bc7004491d70db80477b654a2c7bc11b12fe7d5ff39784638dabee",
+      "size_bytes": 295748,
+      "producing_command": "python -m src.evaluation.ngsim_av_stability --workers 8"
+    },
+    "results/ngsim_i80/av_stability/variance_by_metric.json": {
+      "sha256": "3ca6530bd9a81e83c33930866fb1dcd48b249c6eadc57030a55633a886e232fc",
+      "size_bytes": 3334,
+      "producing_command": "Decompose the archived variance score by metric using the frozen formula"
+    },
+    "results/ngsim_i80/boundary_calibration/b7d2899906f5/report.json": {
+      "sha256": "09eda1537c99a98b2a363e73ed262fde43bef52e0460dea3356c81dd02e6af02",
+      "size_bytes": 46290,
+      "producing_command": "python -m src.calibration.ngsim_boundary --hov --budget 12"
+    },
+    "results/ngsim_i80/braking_headway_screen.log": {
+      "sha256": "97db4c69d170fa3ddd5848f4e527beff00e130aff74d8e6c87b7a78f96dcae5c",
+      "size_bytes": 3914,
+      "producing_command": "python -m src.evaluation.ngsim_braking_revision --headway-screen --workers 6"
+    },
+    "results/ngsim_i80/braking_revision/entry_screen/observation_access.jsonl": {
+      "sha256": "29955f40ab76c7095a8845c68f751f11bfbf397c06f79093d605f553b2e104d9",
+      "size_bytes": 1168,
+      "producing_command": "python -m src.evaluation.ngsim_braking_revision --entry-screen --workers 6"
+    },
+    "results/ngsim_i80/braking_revision/entry_screen/protocol.json": {
+      "sha256": "b58a77853db329cd1197ac923bb736ce4e660a395e579915ef101f205a74024e",
+      "size_bytes": 803,
+      "producing_command": "python -m src.evaluation.ngsim_braking_revision --entry-screen --workers 6"
+    },
+    "results/ngsim_i80/braking_revision/entry_screen/report.json": {
+      "sha256": "8c808ada04ad77d13c88e9d58cf46cb5612d056d690c85a6eef6420995726f1c",
+      "size_bytes": 22704,
+      "producing_command": "python -m src.evaluation.ngsim_braking_revision --entry-screen --workers 6"
+    },
+    "results/ngsim_i80/braking_revision/geometry_screen/observation_access.jsonl": {
+      "sha256": "30cac49f68e05030d838ff7b54588d0d8fdfdc55a991bdd26d0808d53c9e546a",
+      "size_bytes": 1168,
+      "producing_command": "python -m src.evaluation.ngsim_braking_revision --geometry-screen --workers 6"
+    },
+    "results/ngsim_i80/braking_revision/geometry_screen/protocol.json": {
+      "sha256": "b050b3cb6cba41b2dab136c55c7a4f61de93b61ebb359fb9162d7a376d60b5e2",
+      "size_bytes": 942,
+      "producing_command": "python -m src.evaluation.ngsim_braking_revision --geometry-screen --workers 6"
+    },
+    "results/ngsim_i80/braking_revision/geometry_screen/report.json": {
+      "sha256": "3302d8663be2eb57dd42f7f48295c155ec997fe59089ef1c9b9e803c0adbbaa0",
+      "size_bytes": 38618,
+      "producing_command": "python -m src.evaluation.ngsim_braking_revision --geometry-screen --workers 6"
+    },
+    "results/ngsim_i80/braking_revision/headway_screen/observation_access.jsonl": {
+      "sha256": "468e05efbd5952d4d52b46de723b63b04ddd677cf98576820f85d87b337bc3f9",
+      "size_bytes": 1168,
+      "producing_command": "python -m src.evaluation.ngsim_braking_revision --headway-screen --workers 6"
+    },
+    "results/ngsim_i80/braking_revision/headway_screen/protocol.json": {
+      "sha256": "461d21f1e9448ac2b4a4d3603e93d090a25cc60346fe85ee316e0ef15b858333",
+      "size_bytes": 943,
+      "producing_command": "python -m src.evaluation.ngsim_braking_revision --headway-screen --workers 6"
+    },
+    "results/ngsim_i80/braking_revision/headway_screen/report.json": {
+      "sha256": "29729fd7164a92131fc2c892f3fa4a885118d5bf5fac8435e75b5a65f4768ce4",
+      "size_bytes": 20674,
+      "producing_command": "python -m src.evaluation.ngsim_braking_revision --headway-screen --workers 6"
+    },
+    "results/ngsim_i80/braking_revision/idm_screen/observation_access.jsonl": {
+      "sha256": "e1f573f4a60cb7b01a519b4f6372d49adf2b2b48df061920113ebf44c2eb3f93",
+      "size_bytes": 1168,
+      "producing_command": "python -m src.evaluation.ngsim_braking_revision --idm-screen --workers 6"
+    },
+    "results/ngsim_i80/braking_revision/idm_screen/protocol.json": {
+      "sha256": "09a1acfe37cf7f7a94a82155ef22c39ad712e67cbd98b95e52022750f1d010a2",
+      "size_bytes": 760,
+      "producing_command": "python -m src.evaluation.ngsim_braking_revision --idm-screen --workers 6"
+    },
+    "results/ngsim_i80/braking_revision/idm_screen/report.json": {
+      "sha256": "823682f4b5b0eff7b8a4d0f2d6916f4750fa36a8d749c099004ce5822a6ba83b",
+      "size_bytes": 237611,
+      "producing_command": "python -m src.evaluation.ngsim_braking_revision --idm-screen --workers 6"
+    },
+    "results/ngsim_i80/empirical_alternatives/observation_access.jsonl": {
+      "sha256": "e4f2a37de8389577f88a980eb6e15c7e4dedd1efb77ffa5deec169a8e1eaa82f",
+      "size_bytes": 906,
+      "producing_command": "python -m src.evaluation.ngsim_i80_alternatives"
+    },
+    "results/ngsim_i80/empirical_alternatives/plan.json": {
+      "sha256": "08c71a791592776097a000cc8ae2b6bca17656fa04a84ff54636167290b80d1e",
+      "size_bytes": 2033,
+      "producing_command": "python -m src.evaluation.ngsim_i80_alternatives"
+    },
+    "results/ngsim_i80/empirical_alternatives/report.json": {
+      "sha256": "6a33d0a821c9954b413002430fc0ad8bab0e2fc9c18be1c98a63dcd6fd88b44f",
+      "size_bytes": 84014,
+      "producing_command": "python -m src.evaluation.ngsim_i80_alternatives"
+    },
+    "results/ngsim_i80/recovery/communication_loss_45_av/telemetry.json": {
+      "sha256": "eff6e5920656d7c275a7c8fd5340c18e057c8ce9c3c886be5e5d43087306ca3e",
+      "size_bytes": 40921,
+      "producing_command": "python -m src.evaluation.ngsim_recovery --workers 4"
+    },
+    "results/ngsim_i80/recovery/communication_loss_45_baseline/telemetry.json": {
+      "sha256": "7e0dbc4417a78aba024b663ffc1785cde1fbe33c9de12d440a34e208f3a7bc71",
+      "size_bytes": 19081,
+      "producing_command": "python -m src.evaluation.ngsim_recovery --workers 4"
+    },
+    "results/ngsim_i80/recovery/communication_loss_46_av/telemetry.json": {
+      "sha256": "67c9bf658fd50ff38bc7157cae393d58a6a968a108673e94678890f4a702100a",
+      "size_bytes": 41553,
+      "producing_command": "python -m src.evaluation.ngsim_recovery --workers 4"
+    },
+    "results/ngsim_i80/recovery/communication_loss_46_baseline/telemetry.json": {
+      "sha256": "828feb1c9449f4148c6289869bfa8c3bf2167999e4b54f0818d3dfa1a1fafe55",
+      "size_bytes": 18720,
+      "producing_command": "python -m src.evaluation.ngsim_recovery --workers 4"
+    },
+    "results/ngsim_i80/recovery/communication_loss_47_av/telemetry.json": {
+      "sha256": "f616053e0503c097b69030ebb306fd6e7c349b7d24bf36adb3c32ddeee0db687",
+      "size_bytes": 40848,
+      "producing_command": "python -m src.evaluation.ngsim_recovery --workers 4"
+    },
+    "results/ngsim_i80/recovery/communication_loss_47_baseline/telemetry.json": {
+      "sha256": "bd7695e46c65912e267a9cb19eae502e4d47e60386d61e06b90cbeaad9cf2394",
+      "size_bytes": 18609,
+      "producing_command": "python -m src.evaluation.ngsim_recovery --workers 4"
+    },
+    "results/ngsim_i80/recovery/localization_error_45_av/telemetry.json": {
+      "sha256": "6aef7fcbd91aca10430ee6dd24d6c5c48e9c5b5a3a7d09ed76a02c3f0271202d",
+      "size_bytes": 40737,
+      "producing_command": "python -m src.evaluation.ngsim_recovery --workers 4"
+    },
+    "results/ngsim_i80/recovery/localization_error_45_baseline/telemetry.json": {
+      "sha256": "94f6ba46e6ce0263f4a3a7e1e08eac561d77535c0b94ca614d33d7f6eeadbfab",
+      "size_bytes": 19753,
+      "producing_command": "python -m src.evaluation.ngsim_recovery --workers 4"
+    },
+    "results/ngsim_i80/recovery/localization_error_46_av/telemetry.json": {
+      "sha256": "f67253046e16cbac7baeca05e05d69f06ec2d4695dfdbc365c8c45911b785e51",
+      "size_bytes": 41086,
+      "producing_command": "python -m src.evaluation.ngsim_recovery --workers 4"
+    },
+    "results/ngsim_i80/recovery/localization_error_46_baseline/telemetry.json": {
+      "sha256": "27b492cd06f02057df8f7d4c8123aba530d5c62abd0cd150ae6d13ab1c0f6b2d",
+      "size_bytes": 19014,
+      "producing_command": "python -m src.evaluation.ngsim_recovery --workers 4"
+    },
+    "results/ngsim_i80/recovery/localization_error_47_av/telemetry.json": {
+      "sha256": "98423b40728368c27c4d490426abc64a1b1d86d2d08f142b2347421cedc19ebf",
+      "size_bytes": 40281,
+      "producing_command": "python -m src.evaluation.ngsim_recovery --workers 4"
+    },
+    "results/ngsim_i80/recovery/localization_error_47_baseline/telemetry.json": {
+      "sha256": "75791ee45874d883f00daaeed404e42779252e00fafdfd8cbdae07e557f47e1a",
+      "size_bytes": 18708,
+      "producing_command": "python -m src.evaluation.ngsim_recovery --workers 4"
+    },
+    "results/ngsim_i80/recovery/protocol.json": {
+      "sha256": "a199dd67c580d995d8f497fd55615ec7a85236abcab0db64aa0f86fc82ee9363",
+      "size_bytes": 1438,
+      "producing_command": "python -m src.evaluation.ngsim_recovery --workers 4"
+    },
+    "results/ngsim_i80/recovery/report.json": {
+      "sha256": "1ea4f547159577ea93163b0905c2c15646e0fae0c133f4a21edc4a669aa2a9a5",
+      "size_bytes": 17240,
+      "producing_command": "python -m src.evaluation.ngsim_recovery --workers 4"
+    },
+    "results/ngsim_i80/recovery/sensor_dropout_45_av/telemetry.json": {
+      "sha256": "61e6407b1f2db0b0facb70fe3c5db5c9aaf431b4a865837a0f39f975ec3f5ff7",
+      "size_bytes": 39590,
+      "producing_command": "python -m src.evaluation.ngsim_recovery --workers 4"
+    },
+    "results/ngsim_i80/recovery/sensor_dropout_45_baseline/telemetry.json": {
+      "sha256": "5df792e4a3ad8ede080ab412ef794ea05811d5f267cb6e8fa911f201366e8c03",
+      "size_bytes": 19619,
+      "producing_command": "python -m src.evaluation.ngsim_recovery --workers 4"
+    },
+    "results/ngsim_i80/recovery/sensor_dropout_46_av/telemetry.json": {
+      "sha256": "4732c7fbc8ba56047a30cb570d91c69f238cba53cfabee33d2b71cff313b27af",
+      "size_bytes": 40118,
+      "producing_command": "python -m src.evaluation.ngsim_recovery --workers 4"
+    },
+    "results/ngsim_i80/recovery/sensor_dropout_46_baseline/telemetry.json": {
+      "sha256": "5ebfc87f632f4f87eee8177193995063cecf4ccd70cd7bec427beabd788d1093",
+      "size_bytes": 19567,
+      "producing_command": "python -m src.evaluation.ngsim_recovery --workers 4"
+    },
+    "results/ngsim_i80/recovery/sensor_dropout_47_av/telemetry.json": {
+      "sha256": "f17e5522e025eca90108086d76cc56cef18e9eb63196817314fe2f1c780aecb2",
+      "size_bytes": 39885,
+      "producing_command": "python -m src.evaluation.ngsim_recovery --workers 4"
+    },
+    "results/ngsim_i80/recovery/sensor_dropout_47_baseline/telemetry.json": {
+      "sha256": "19d91b7fc8625c6a545e24acb4a9a024fa37743510ab65abc8effa9d058c3f9d",
+      "size_bytes": 19120,
+      "producing_command": "python -m src.evaluation.ngsim_recovery --workers 4"
+    },
+    "results/ngsim_i80/safety_audit.json": {
+      "sha256": "3229221a6d1c141ed5eae19935d983f68591059bf5e6100903e1de57477186d4",
+      "size_bytes": 19404,
+      "producing_command": "python -m src.evaluation.ngsim_safety"
+    },
+    "results/ngsim_i80/validation/calibration_closure.json": {
+      "sha256": "9e21eb8fc0026a2284dc389f7cbdb1b1e6d0017250afc9f44dc67221d7bc5e8c",
+      "size_bytes": 1970,
+      "producing_command": "python -m src.cli.main evaluation validate --dataset ngsim_i80 --calibration best"
+    },
+    "results/ngsim_i80/validation/faf80600fb2f/calibrated_45/run_20261122_012433_fcd.xml": {
+      "sha256": "27a8a5003b3a9a575b52ad398ed2a04e185b75949437d67d73452f9c9e2f8bd9",
+      "size_bytes": 82799286,
+      "producing_command": "python -m src.cli.main evaluation validate --dataset ngsim_i80 --calibration best"
+    },
+    "results/ngsim_i80/validation/faf80600fb2f/calibrated_46/run_20261122_012440_fcd.xml": {
+      "sha256": "dfb0fae7ba80222cb6aef1e5cdf06e9d749524e82aac21f941fb55c71e8440a2",
+      "size_bytes": 82451098,
+      "producing_command": "python -m src.cli.main evaluation validate --dataset ngsim_i80 --calibration best"
+    },
+    "results/ngsim_i80/validation/faf80600fb2f/calibrated_47/run_20261122_012448_fcd.xml": {
+      "sha256": "4ff74a2826a9591527f9a70983e73ec23eac4eb9d63074bfa307304207f8213d",
+      "size_bytes": 82459021,
+      "producing_command": "python -m src.cli.main evaluation validate --dataset ngsim_i80 --calibration best"
+    },
+    "results/ngsim_i80/validation/faf80600fb2f/validation_report_reviewed.json": {
+      "sha256": "ebbf6feef09fbb7f1ee4fb9644364702242a33f963eefaa78c6d44aa659a27c8",
+      "size_bytes": 23899,
+      "producing_command": "python -m src.cli.main evaluation validate --dataset ngsim_i80 --calibration best; reviewed finding"
+    },
+    "results/ngsim_i80/validation/heldout_access.jsonl": {
+      "sha256": "d111e27047c7164aa1292544700711f104752a9054f311901cfe418732fc73ae",
+      "size_bytes": 844,
+      "producing_command": "python -m src.cli.main evaluation validate --dataset ngsim_i80 --calibration best"
+    },
+    "results/ngsim_us101/cross_site/model_freeze.json": {
+      "sha256": "a5b7add4543fe42b270686a0831cd6ea93f7938ff1ba3251530fc58b146307f3",
+      "size_bytes": 1034,
+      "producing_command": "python -m src.evaluation.ngsim_us101"
+    },
+    "results/ngsim_us101/cross_site/protocol.json": {
+      "sha256": "e2138dfad7faad81800c828067da547d0456e0b5c70537940017241c483826af",
+      "size_bytes": 1061,
+      "producing_command": "python -m src.evaluation.ngsim_us101"
+    },
+    "results/ngsim_us101/cross_site/report.json": {
+      "sha256": "b37c5c32b13b2f610c88fc6845fd64324edb5069264072a93213a5cf28c165ea",
+      "size_bytes": 26382,
+      "producing_command": "python -m src.evaluation.ngsim_us101"
+    },
+    "results/ngsim_us101/independent_replication/baseline_45/run_20261122_125018_fcd.xml": {
+      "sha256": "24d00576bd954815b8005ce7ee7b8679aa682177f41c79721e1c72cb5e2384ee",
+      "size_bytes": 26721760,
+      "producing_command": "python -m src.evaluation.ngsim_us101 --replicate"
+    },
+    "results/ngsim_us101/independent_replication/baseline_45/us101.sumocfg": {
+      "sha256": "5ef10a19eb8bb8182205e024873fae8d9699969f3a89c938dea0701c3944b397",
+      "size_bytes": 385,
+      "producing_command": "python -m src.evaluation.ngsim_us101 --replicate"
+    },
+    "results/ngsim_us101/independent_replication/baseline_46/run_20261122_125025_fcd.xml": {
+      "sha256": "39b4d52bcd04cac0f6cdcfb74ef4b33e87c68bcac975e25304e41a650570d12a",
+      "size_bytes": 26497652,
+      "producing_command": "python -m src.evaluation.ngsim_us101 --replicate"
+    },
+    "results/ngsim_us101/independent_replication/baseline_46/us101.sumocfg": {
+      "sha256": "5ef10a19eb8bb8182205e024873fae8d9699969f3a89c938dea0701c3944b397",
+      "size_bytes": 385,
+      "producing_command": "python -m src.evaluation.ngsim_us101 --replicate"
+    },
+    "results/ngsim_us101/independent_replication/baseline_47/run_20261122_125030_fcd.xml": {
+      "sha256": "a0c8b07ae9438014ddaca029625a70316be895ab7b1b42a6c0a22ae03b990852",
+      "size_bytes": 26481867,
+      "producing_command": "python -m src.evaluation.ngsim_us101 --replicate"
+    },
+    "results/ngsim_us101/independent_replication/baseline_47/us101.sumocfg": {
+      "sha256": "5ef10a19eb8bb8182205e024873fae8d9699969f3a89c938dea0701c3944b397",
+      "size_bytes": 385,
+      "producing_command": "python -m src.evaluation.ngsim_us101 --replicate"
+    },
+    "results/ngsim_us101/independent_replication/calibrated_45/run_20261122_125035_fcd.xml": {
+      "sha256": "ea0e3f6f54e1f2e7586d5ce8674797a8d2c0fe439cd2f468b7f334cd5cdc07ab",
+      "size_bytes": 62891768,
+      "producing_command": "python -m src.evaluation.ngsim_us101 --replicate"
+    },
+    "results/ngsim_us101/independent_replication/calibrated_45/us101.sumocfg": {
+      "sha256": "5ef10a19eb8bb8182205e024873fae8d9699969f3a89c938dea0701c3944b397",
+      "size_bytes": 385,
+      "producing_command": "python -m src.evaluation.ngsim_us101 --replicate"
+    },
+    "results/ngsim_us101/independent_replication/calibrated_46/run_20261122_125043_fcd.xml": {
+      "sha256": "3b4941a7d639844988c60153c012a56ebd5d43acbc9ab1c2896b57f3132cedad",
+      "size_bytes": 61943221,
+      "producing_command": "python -m src.evaluation.ngsim_us101 --replicate"
+    },
+    "results/ngsim_us101/independent_replication/calibrated_46/us101.sumocfg": {
+      "sha256": "5ef10a19eb8bb8182205e024873fae8d9699969f3a89c938dea0701c3944b397",
+      "size_bytes": 385,
+      "producing_command": "python -m src.evaluation.ngsim_us101 --replicate"
+    },
+    "results/ngsim_us101/independent_replication/calibrated_47/run_20261122_125050_fcd.xml": {
+      "sha256": "ce83a67b3d27f6d9f5b9db02d19ef298cb67bfbdd7ca941625cf1ae6c062733d",
+      "size_bytes": 62314144,
+      "producing_command": "python -m src.evaluation.ngsim_us101 --replicate"
+    },
+    "results/ngsim_us101/independent_replication/calibrated_47/us101.sumocfg": {
+      "sha256": "5ef10a19eb8bb8182205e024873fae8d9699969f3a89c938dea0701c3944b397",
+      "size_bytes": 385,
+      "producing_command": "python -m src.evaluation.ngsim_us101 --replicate"
+    },
+    "results/ngsim_us101/independent_replication/observation_access.jsonl": {
+      "sha256": "f8c2ea5ffc98905e82299fffbb65e31407d1e1e580b9c3a3407ef0c80e50df05",
+      "size_bytes": 292,
+      "producing_command": "python -m src.evaluation.ngsim_us101 --replicate"
+    },
+    "results/ngsim_us101/independent_replication/protocol.json": {
+      "sha256": "e4a2105e76520792a73fbdd2f4574faf54c8bc2082075ceec4eea790c040a1bb",
+      "size_bytes": 1218,
+      "producing_command": "python -m src.evaluation.ngsim_us101 --replicate"
+    },
+    "results/ngsim_us101/independent_replication/report.json": {
+      "sha256": "65a45023f8cfb10611c21523668e5b1f66db512465c87cf4a0db9468169ec447",
+      "size_bytes": 26862,
+      "producing_command": "python -m src.evaluation.ngsim_us101 --replicate"
+    },
+    "results/ngsim_us101/independent_replication/segment.net.xml": {
+      "sha256": "739cce3a2bf433b095f591e932c6f7b8cfb91dbb1942eee4091dc56fec10ae75",
+      "size_bytes": 1922,
+      "producing_command": "python -m src.evaluation.ngsim_us101 --replicate"
+    },
+    "results/ngsim_us101/replication.log": {
+      "sha256": "fc5f9e7b5578c7a7dc6f75bfbec19d1901ce3d27cbb95f3e00a119592ad7136e",
+      "size_bytes": 889,
+      "producing_command": "python -m src.evaluation.ngsim_us101 --replicate"
+    }
+  }
+}

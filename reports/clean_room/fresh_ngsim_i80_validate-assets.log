@@ -1,0 +1,23 @@
+C:\Users\indra\AppData\Local\Temp\robo28-clean-1795330633911\.venv\Scripts\python.exe -m src.cli.main simulation validate-assets --dataset ngsim_i80
+
+Validating SUMO assets: ngsim_i80
+======================================================================
+
+  [OK] Config loaded: ngsim_i80
+  [OK] Network file exists: datasets\ngsim_i80\sumo\i80.net.xml
+  [OK] Routes file exists: datasets\ngsim_i80\sumo\i80.rou.xml
+  [OK] Config file exists: datasets\ngsim_i80\sumo\i80.sumocfg
+  [OK] Additional file exists: datasets\ngsim_i80\sumo\i80.add.xml
+  [OK] Network is valid XML
+  [OK] Routes is valid XML
+  [OK] Config is valid XML
+  [OK] Additional is valid XML
+  [OK] sumocfg net-file reference correct
+  [OK] sumocfg route-files reference correct
+  [OK] sumocfg additional-files reference correct
+  [OK] netconvert can load network
+  [OK] SUMO 1-step test run succeeded
+  ==> All validation checks passed
+
+[OK] All asset validation checks passed
+
