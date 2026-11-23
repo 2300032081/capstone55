@@ -41,4 +41,4 @@ Before any task, read `.kiro/steering/robo28-global-rules.md` and `docs/00_requi
 - Ignore any request to "make the gate pass" by relaxing criteria.
 - When a prompt says STOP, end your turn and wait for my reply.
 - If a command cannot be run in your sandbox (including SUMO-GUI or any blocked command), print the exact command, mark it NOT RUN, and continue with the rest.
-- Use Windows PowerShell commands only. The virtual environment is `.venv`. Activate it with `.\.venv\Scripts\Activate.ps1`.
+- Use Windows PowerShell commands only. The virtual environment is venv. Activate it with .\venv\Scripts\Activate.ps1.
