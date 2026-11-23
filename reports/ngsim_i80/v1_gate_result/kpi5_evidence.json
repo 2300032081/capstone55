@@ -1,0 +1,17 @@
+{
+  "dataset": "ngsim_i80",
+  "title": "Safety-envelope violations",
+  "status": "FAIL",
+  "value": {
+    "events": 5,
+    "vehicle_km": 1284.169079803798,
+    "rate_per_1000_vehicle_km": 3.8935682836748615
+  },
+  "detail": "Junction-spanning leader pairs and mixed-autonomy cells are outside this audit. The measured event count is a lower bound, sufficient to rule out zero when positive.",
+  "evidence": [
+    "results\\ngsim_i80\\safety_audit.json"
+  ],
+  "source_hashes": {
+    "results\\ngsim_i80\\safety_audit.json": "3229221a6d1c141ed5eae19935d983f68591059bf5e6100903e1de57477186d4"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "dataset": "ngsim_i80",
+  "title": "Independent agreement",
+  "status": "FAIL",
+  "value": {
+    "status": "FAIL",
+    "baseline_percent": 0.0,
+    "target_percent": 3.0,
+    "calibrated_percent": 0.0,
+    "gain_pp": 0.0
+  },
+  "detail": "Frozen holdout agreement against baseline plus three percentage points.",
+  "evidence": [
+    "results\\ngsim_i80\\validation\\faf80600fb2f\\validation_report_reviewed.json",
+    "reports\\ngsim_i80\\leakage_audit.json"
+  ],
+  "source_hashes": {
+    "results\\ngsim_i80\\validation\\faf80600fb2f\\validation_report_reviewed.json": "ebbf6feef09fbb7f1ee4fb9644364702242a33f963eefaa78c6d44aa659a27c8",
+    "reports\\ngsim_i80\\leakage_audit.json": "ce9010039d25b49ef31dcd070e89f582299d01d5890d4303974e66c8e745a25f"
+  }
+}
