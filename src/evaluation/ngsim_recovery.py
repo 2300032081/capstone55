@@ -5,8 +5,6 @@ from itertools import product
 from pathlib import Path
 from random import Random
 
-import libsumo as api  # Load SUMO's native libraries before pandas loads Arrow.
-
 from src.calibration.engine import study_lock
 from src.common.errors import SimulationError
 from src.evaluation.kpis import safe_recovery
@@ -26,7 +24,7 @@ PENETRATION = 25
 HORIZON = 10
 
 
-def fault_inputs(vehicle_id, kind, age):
+def fault_inputs(api, vehicle_id, kind, age):
     return {"range_sensor_available": kind != "sensor_dropout",
             "heartbeat_age_seconds": float(age) if kind == "communication_loss" else 0.0,
             "reported_lane": "outside_route" if kind == "localization_error" else api.vehicle.getLaneID(vehicle_id)}
@@ -42,7 +40,7 @@ def identify_fault(signals, actual_lane):
     return None
 
 
-def gap_and_ttc(car, speed):
+def gap_and_ttc(api, car, speed):
     leader = api.vehicle.getLeader(car, 150.0)
     if not leader or not leader[0]:
         return None, None, None
@@ -52,14 +50,14 @@ def gap_and_ttc(car, speed):
     return lead, gap, max(0, gap) / closing if closing > 0 else None
 
 
-def choose_target(assignment, params):
+def choose_target(api, assignment, params):
     vehicle = api.vehicle
     for car in sorted(vehicle.getIDList()):
         if (assignment.get(car) != "AV" or vehicle.getRoadID(car) != "approach"
                 or vehicle.getLanePosition(car) > 60):
             continue
         speed = vehicle.getSpeed(car)
-        lead, gap, ttc = gap_and_ttc(car, speed)
+        lead, gap, ttc = gap_and_ttc(api, car, speed)
         min_gap = minimum_safe_following_distance(speed, params).value
         if (speed >= 5 and lead and assignment.get(lead) == "HV" and api.vehicle.getSpeed(lead) >= 3
                 and gap >= min_gap and (ttc is None or ttc > 3)):
@@ -68,7 +66,7 @@ def choose_target(assignment, params):
     return None
 
 
-def activate_current(model):
+def activate_current(api, model):
     cars = api.vehicle
     for car in sorted(cars.getIDList()):
         if model.assignment[car] == "AV":
@@ -90,6 +88,8 @@ def pair(job):
 
 
 def simulate(source, params, kind, seed, group):
+    import traci as api
+
     level = PENETRATION if group == "av" else 0
     folder = ROOT / f"{kind}_{seed}_{group}"
     model = prepare_case(folder, source, "b", level, seed)
@@ -109,7 +109,7 @@ def simulate(source, params, kind, seed, group):
         while api.simulation.getTime() < earliest + 15:
             api.simulationStep()
             if api.simulation.getTime() >= earliest:
-                initial = choose_target(cohort, params)
+                initial = choose_target(api, cohort, params)
                 if initial is not None:
                     break
         if initial is not None:
@@ -117,7 +117,7 @@ def simulate(source, params, kind, seed, group):
             # Apply exactly the same physical lead-vehicle stimulus in the matched run.
             api.vehicle.slowDown(initial["leader"], max(0, initial["leader_speed"] - 3), 2.0)
             if level:
-                activate_current(model)
+                activate_current(api, model)
                 model.active.discard(car)
             for frame in range(HORIZON * 10 + 1):
                 seconds = api.simulation.getTime()
@@ -128,12 +128,12 @@ def simulate(source, params, kind, seed, group):
                     lost = car in api.simulation.getStartingTeleportIDList()
                     break
                 speed = api.vehicle.getSpeed(car)
-                _, gap, ttc = gap_and_ttc(car, speed)
+                _, gap, ttc = gap_and_ttc(api, car, speed)
                 trace.append({"time": seconds, "speed": speed, "gap_m": gap, "ttc_seconds": ttc,
                               "safe_gap_m": minimum_safe_following_distance(speed, params).value})
                 if level:
                     age = seconds - initial["time"]
-                    signals = fault_inputs(car, kind, age)
+                    signals = fault_inputs(api, car, kind, age)
                     detected = identify_fault(signals, api.vehicle.getLaneID(car))
                     trace[-1]["signals"] = signals
                     trace[-1]["detected_fault"] = detected

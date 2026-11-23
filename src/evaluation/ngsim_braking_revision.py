@@ -10,11 +10,6 @@ import subprocess
 import sys
 from xml.etree import ElementTree as ET
 
-# The two Windows DLL bundles cannot read Parquet and run libsumo in one process.
-if "--prepare-only" not in sys.argv:
-    import libsumo as api
-    from src.evaluation.ngsim_av_stability import SafetyMonitor
-
 import numpy as np
 
 from src.calibration.engine import study_lock
@@ -130,6 +125,10 @@ def prepare_inputs(folder, config_assets, episode, closure, speeds, variant):
 
 
 def screen_case(job):
+    import traci as api
+
+    from src.evaluation.ngsim_av_stability import SafetyMonitor
+
     folder, config_assets, episode, closure, speeds, variant, seed = job
     prepare_inputs(folder, config_assets, episode, closure, speeds, variant)
     fcd = folder / "trajectory.xml"

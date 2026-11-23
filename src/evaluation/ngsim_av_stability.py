@@ -7,8 +7,6 @@ import shutil
 from statistics import mean, stdev
 from xml.etree import ElementTree as ET
 
-import libsumo as api  # Load SUMO's native libraries before pandas loads Arrow.
-
 from src.calibration.engine import study_lock
 from src.calibration.ngsim_pilot import DURATION, WARMUP, _xml
 from src.common.errors import SimulationError
@@ -92,6 +90,8 @@ def prepare_case(folder, inputs, approach, penetration, seed):
 
 
 def simulate_cell(job):
+    import traci as api
+
     profile, source, approach, penetration, seed = job
     case_id = f"{profile}_{approach}_{penetration}_{seed}"
     folder = ROOT / "runs" / case_id
