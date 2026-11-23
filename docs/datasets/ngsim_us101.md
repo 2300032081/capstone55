@@ -32,8 +32,8 @@ It leaves the original I‑80 result intact.
 
 **Pass.** Across three matched seeds per model, the baseline agreed in
 zero of two scoring windows and the transferred model agreed in both.
-The gain was **100 percentage points** against the **+3** target. Each
-window met all eight requirements for the transferred model. All six
+The gain was **100 percentage points** against the **+3** target. The disjoint
+replication gain was **0 percentage points**. Each original transfer window met all eight requirements for the transferred model. All six
 SUMO runs completed 6,600 steps.
 
 The episode contained 1,055,488 distinct trajectory rows and scheduled

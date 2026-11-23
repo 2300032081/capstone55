@@ -21,6 +21,7 @@ D4,Experiment Matrix,COMPLETE,2026-11-22,results/ngsim_i80/av_stability/report.j
 D5,Sensitivity Analysis Report,COMPLETE,2026-11-22,reports/ngsim_i80/acceptance_report.md; AC3 failed
 D6,Validation Results,COMPLETE,2026-11-22,Held-out results available; I-80 agreement failed and review sign-off is pending
 D7,Final Report,COMPLETE,2026-11-22,reports/final_report.md and docs/reproducibility.md
+V2_EXPLORATORY,Exploratory NGSIM US-101 transfer,BLOCKED,2026-11-23,Proposed window cannot be certified unread; no simulation ran; see docs/remediation/v2_outcome.md
 GATE1,Dataset & Baseline,COMPLETE,2026-11-22,I-80 source and SUMO baseline available
 GATE2,Calibration Operational,COMPLETE,2026-11-22,I-80 calibration and alternative confirmations available
 GATE3,AV Modeling Complete,COMPLETE,2026-11-22,CACC and TraCI ACC tested in SUMO on I-80 demand
