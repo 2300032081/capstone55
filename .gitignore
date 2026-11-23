@@ -42,6 +42,7 @@ datasets/*/processed/
 # SUMO outputs
 *.xml.gz
 *.log
+!reports/clean_room/*.log
 *.tripinfo.xml
 *.summary.xml
 *.emissions.xml

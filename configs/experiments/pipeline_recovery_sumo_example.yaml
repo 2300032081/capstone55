@@ -1,0 +1,14 @@
+dataset: sumo_example
+budget: {max_seconds: 800, max_storage_mb: 4000}
+retry: {attempts: 2, backoff_seconds: 1}
+stages:
+  - {name: validate}
+  - {name: prepare, needs: [validate]}
+  - name: baseline
+    needs: [prepare]
+    options: {seed: 1, duration_seconds: 320}
+  - {name: sensitivity, needs: [baseline], options: {refresh_if_stale: true}}
+  - name: calibration
+    needs: [sensitivity]
+    options: {seed: 901, budget: 1, timeout_seconds: 120}
+  - {name: report}

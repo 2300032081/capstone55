@@ -266,6 +266,10 @@ def _determine_status(
         if not observations_ok:
             findings.append("→ Status: BLOCKED_INSUFFICIENT_OBSERVATIONS")
             return DatasetStatus.BLOCKED_INSUFFICIENT_OBSERVATIONS
+
+        if (config.get_sumo_config_path().parent / "pilot_model.json").is_file():
+            findings.append("→ Status: READY_FOR_SMOKE_TEST (empirical observations with a schematic pilot network)")
+            return DatasetStatus.READY_FOR_SMOKE_TEST
         
         # Check if validation split is defined
         if config.validation_split:

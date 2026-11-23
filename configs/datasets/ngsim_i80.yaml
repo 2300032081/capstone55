@@ -89,7 +89,7 @@ sumo:
 
 # Simulation parameters
 simulation:
-  duration_seconds: 900  # 15 minutes placeholder, to be updated from actual data
+  duration_seconds: 960  # First published 15-minute period plus 60 s observed warm-up
   warmup_seconds: 60
   step_length: 0.1
 

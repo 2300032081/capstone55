@@ -254,11 +254,12 @@ class TestCrashAndTimeoutHandling:
                 timeout_s=10
             )
     
-    def test_blocked_dataset_fails_gracefully(self):
+    def test_blocked_dataset_fails_gracefully(self, tmp_path, monkeypatch):
         """Blocked dataset (no network) fails with clear error"""
         from src.common.errors import DatasetNotReadyError
+        from src.data.schema import DatasetConfig
         
-        # ngsim_i80 has no network yet
+        monkeypatch.setattr(DatasetConfig, "get_sumo_network_path", lambda self: tmp_path / "missing.net.xml")
         with pytest.raises(DatasetNotReadyError):
             run_dataset_scenario(
                 dataset_id='ngsim_i80',

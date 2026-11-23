@@ -1,0 +1,43 @@
+# Prompt 9 synthetic, flow-only multistart studies. Unspecified vehicle parameters
+# take the documented defaults in each group's bounds file. Each budget includes
+# the listed starting points and one additional seeded optimizer proposal.
+objective: flow_only
+study_timeout_seconds: 300
+groups:
+  standard:
+    bounds: configs/calibration/parameter_bounds.yaml
+    objective_probe:
+      parameter: emergencyDecel
+      values: [7.5, 10.5]
+      seed: 85001
+    studies:
+      - seed: 901
+        budget: 3
+        starts: [{}, {lcStrategic: 0.6}]
+      - seed: 902
+        budget: 3
+        starts: [{lcStrategic: 1.8}, {lcSpeedGain: 0.4}]
+      - seed: 903
+        budget: 3
+        starts: [{lcSpeedGain: 1.8}, {lcCooperative: 0.5}]
+  nt1:
+    bounds: configs/calibration/parameter_bounds_unconstrained.yaml
+    studies:
+      - seed: 911
+        budget: 2
+        starts: [{}]
+      - seed: 912
+        budget: 2
+        starts: [{lcStrategic: 3.0, lcSpeedGain: 3.0}]
+  pilot:
+    bounds: configs/calibration/parameter_bounds.yaml
+    # Only the synthetic observation generator and post-fit recovery assessment
+    # receive this profile. The optimizer uses its own starts and proposal seeds.
+    truth: {tau: 1.18, accel: 2.85, sigma: 0.40, lcStrategic: 1.4}
+    studies:
+      - seed: 921
+        budget: 3
+        starts: [{}, {tau: 1.25, sigma: 0.60}]
+      - seed: 922
+        budget: 3
+        starts: [{tau: 1.5, minGap: 2.0}, {accel: 3.0, lcStrategic: 1.5}]

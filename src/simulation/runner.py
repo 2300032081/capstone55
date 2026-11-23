@@ -9,10 +9,11 @@ import sys
 import time
 import subprocess
 from pathlib import Path
-from typing import Optional, List
+from typing import Callable, Optional, List
 from dataclasses import dataclass
 from datetime import datetime
 import logging
+from uuid import uuid4
 
 from src.common.errors import SimulationError, SumoNotFoundError
 
@@ -43,6 +44,8 @@ def run_sumo(
     collect_fcd: bool = False,
     routes_file: Optional[Path] = None,
     detector_config: Optional[Path] = None,
+    after_step: Optional[Callable] = None,
+    gui_settings_file: Optional[Path] = None,
 ) -> SimulationResult:
     """
     Run SUMO simulation via TraCI.
@@ -113,7 +116,9 @@ def run_sumo(
         sumo_cmd.extend(["--additional-files", str(detector_config.resolve()),
                          "--lanechange-output", str(output_dir / "lanechanges.xml")])
     if use_gui:
-        sumo_cmd.append("--start")
+        sumo_cmd.extend(["--start", "--quit-on-end"])
+        if gui_settings_file is not None:
+            sumo_cmd.extend(["--gui-settings-file", str(gui_settings_file)])
     if collect_fcd:
         sumo_cmd.extend(["--fcd-output", str(output_dir / f"{run_id}_fcd.xml"),
                          "--precision", "6"])
@@ -137,6 +142,7 @@ def run_sumo(
     arrived_vehicles = 0
     success = False
     error_message = None
+    connection = None
     
     try:
         # Start SUMO process
@@ -151,7 +157,9 @@ def run_sumo(
         log_fh.flush()
         
         # Start TraCI connection
-        traci.start(sumo_cmd, stdout=log_fh)
+        label = f"robo28_{uuid4().hex}"
+        traci.start(sumo_cmd, stdout=log_fh, label=label, doSwitch=False)
+        connection = traci.getConnection(label)
         
         # Run simulation
         max_steps = duration if duration is not None else float('inf')
@@ -168,18 +176,20 @@ def run_sumo(
                 )
             
             # Check if simulation ended
-            if traci.simulation.getMinExpectedNumber() == 0 or (
-                end_time is not None and traci.simulation.getTime() >= end_time
+            if connection.simulation.getMinExpectedNumber() == 0 or (
+                end_time is not None and connection.simulation.getTime() >= end_time
             ):
                 break
             
             # Step simulation
-            traci.simulationStep()
+            connection.simulationStep()
             steps_completed += 1
+            if after_step is not None:
+                after_step(connection)
             
             # Accumulate statistics (these return counts per step)
-            total_departed += traci.simulation.getDepartedNumber()
-            total_arrived += traci.simulation.getArrivedNumber()
+            total_departed += connection.simulation.getDepartedNumber()
+            total_arrived += connection.simulation.getArrivedNumber()
             
             # Log progress every 50 steps
             if steps_completed % 50 == 0:
@@ -187,7 +197,7 @@ def run_sumo(
                     f"Step {steps_completed}: "
                     f"departed={total_departed}, "
                     f"arrived={total_arrived}, "
-                    f"active={traci.simulation.getMinExpectedNumber()}\n"
+                    f"active={connection.simulation.getMinExpectedNumber()}\n"
                 )
                 log_fh.flush()
         
@@ -205,11 +215,16 @@ def run_sumo(
     
     finally:
         # Always close TraCI connection
-        try:
-            traci.close()
-            log_fh.write("\nTraCI connection closed\n")
-        except Exception as e:
-            log_fh.write(f"\nWarning: Error closing TraCI: {e}\n")
+        if connection is not None:
+            try:
+                try:
+                    connection.close()
+                except traci.exceptions.FatalTraCIError:
+                    # The first close clears a dead socket. Finish deregistering it.
+                    connection.close()
+                log_fh.write("\nTraCI connection closed\n")
+            except Exception as e:
+                log_fh.write(f"\nWarning: Error closing TraCI: {e}\n")
         
         # Record end time
         duration_seconds = time.time() - start_time

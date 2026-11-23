@@ -1,0 +1,7 @@
+dataset: pems
+budget: {max_seconds: 300, max_storage_mb: 3500}
+retry: {attempts: 1, backoff_seconds: 0}
+stages:
+  - {name: validate}
+  - {name: prepare, run_if_blocked: true}
+  - {name: report}

@@ -32,8 +32,11 @@ class TestValidateAssets:
         assert len(result.findings) > 0
         assert any("All validation checks passed" in f for f in result.findings)
     
-    def test_validate_ngsim_fails_missing_files(self):
+    def test_validate_ngsim_fails_missing_files(self, tmp_path, monkeypatch):
         """ngsim_i80 should fail due to missing network files"""
+        from src.data.schema import DatasetConfig
+
+        monkeypatch.setattr(DatasetConfig, "get_sumo_network_path", lambda self: tmp_path / "missing.net.xml")
         result = validate_assets("ngsim_i80")
         
         assert result.success is False
@@ -229,8 +232,11 @@ class TestDeliberatelyBrokenConfigs:
 class TestValidationFindings:
     """Test that validation produces useful findings"""
     
-    def test_findings_are_actionable(self):
+    def test_findings_are_actionable(self, tmp_path, monkeypatch):
         """Validation findings should be clear and actionable"""
+        from src.data.schema import DatasetConfig
+
+        monkeypatch.setattr(DatasetConfig, "get_sumo_network_path", lambda self: tmp_path / "missing.net.xml")
         result = validate_assets("ngsim_i80")
         
         # Should have findings

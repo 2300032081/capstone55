@@ -51,12 +51,11 @@ class TestSumoAssetValidation:
         assert "Routes" in findings_text
         assert "Config" in findings_text
     
-    def test_blocked_datasets_fail_validation(self):
+    def test_blocked_datasets_fail_validation(self, tmp_path, monkeypatch):
         """Datasets without assets should fail validation"""
-        # ngsim_i80 - no network yet
-        result_ngsim = validate_assets("ngsim_i80")
-        assert result_ngsim.success is False
-        assert any("not found" in f for f in result_ngsim.findings)
+        from src.data.schema import DatasetConfig
+
+        monkeypatch.setattr(DatasetConfig, "get_sumo_network_path", lambda self: tmp_path / "missing.net.xml")
         
         # pems - no network yet
         result_pems = validate_assets("pems")
@@ -123,7 +122,7 @@ class TestCLIValidateAssets:
             [
                 sys.executable, "-m", "src.cli.main",
                 "simulation", "validate-assets",
-                "--dataset", "ngsim_i80"
+                "--dataset", "pems"
             ],
             capture_output=True,
             text=True

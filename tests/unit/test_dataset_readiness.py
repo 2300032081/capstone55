@@ -29,8 +29,11 @@ class TestDatasetReadiness:
         assert "✓" in findings_text
         assert "SUMO network file valid" in findings_text
     
-    def test_ngsim_i80_blocked_missing_network(self):
+    def test_ngsim_i80_blocked_missing_network(self, tmp_path, monkeypatch):
         """Test NGSIM I-80 is blocked due to missing SUMO files."""
+        from src.data.schema import DatasetConfig
+
+        monkeypatch.setattr(DatasetConfig, "get_sumo_network_path", lambda self: tmp_path / "missing.net.xml")
         result = check_readiness("ngsim_i80")
         
         assert result.dataset_id == "ngsim_i80"

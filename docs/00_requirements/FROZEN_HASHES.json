@@ -3,6 +3,7 @@
   "frozen_date": "2026-10-25",
   "tag": "kpi-rubric-frozen-v1",
   "hashes": {
+    "../remediation/v2_proposal.md": "b6a79ebcc67770399fc77f085a22d2b1426ac774bdf44dd1880586a81e0b4787",
     "kpi_definitions.md": "abf7e3a07681da0317e61bc2b1d393a2d2de3353ef1531005ec12bf19a092e5d",
     "rubrics.md": "fcc9f62c9d1a7cd6acbee1c7f3f858df9859901b8841369b65f21785e4ebfb33",
     "split_definition.md": "69587ea139d0b8cd029afd4c1edcd09fe411acebec98661495d16d80281455cf",

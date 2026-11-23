@@ -7,6 +7,7 @@ warm-up periods, instrumentation, and result manifest generation.
 
 import json
 import hashlib
+from contextlib import nullcontext
 from pathlib import Path
 from typing import Optional, Dict, Any
 from datetime import datetime
@@ -17,6 +18,7 @@ from src.simulation.runner import run_sumo, SimulationResult
 from src.simulation.output_validation import validate_simulation_outputs
 from src.data.registry import load_dataset_config
 from src.common.errors import SimulationError, DatasetNotReadyError
+from src.simulation.av.scenario import AVScenario, calibration_profile, scenario_options
 
 
 @dataclass
@@ -58,6 +60,8 @@ class SimulationManifest:
     # Status
     success: bool
     error_message: Optional[str]
+    av: Optional[Dict[str, Any]] = None
+    inspection: Optional[Dict[str, Any]] = None
 
 
 def compute_config_hash(config_dict: Dict[str, Any]) -> str:
@@ -128,6 +132,8 @@ def run_dataset_scenario(
     tau: Optional[float] = None,
     vehicle_parameters: Optional[Dict[str, float]] = None,
     detector_interval_seconds: Optional[int] = None,
+    duration_override_seconds: Optional[int] = None,
+    inspector_factory=None,
 ) -> SimulationManifest:
     """
     Run a simulation scenario for a dataset.
@@ -176,6 +182,11 @@ def run_dataset_scenario(
     duration_seconds = config.simulation.duration_seconds
     warmup_seconds = config.simulation.warmup_seconds
     step_length = config.simulation.step_length
+    options = scenario_options(scenario)
+    if duration_override_seconds is not None:
+        if not warmup_seconds < duration_override_seconds <= duration_seconds:
+            raise SimulationError(f"Duration must be greater than warmup ({warmup_seconds}s) and at most {duration_seconds}s")
+        duration_seconds = duration_override_seconds
     
     # Set timeout if not specified
     if timeout_s is None:
@@ -190,12 +201,18 @@ def run_dataset_scenario(
     else:
         config_dict = config.__dict__
     overrides = dict(vehicle_parameters or {})
+    if options and calibration_id and vehicle_parameters is None:
+        overrides = calibration_profile(config.id, calibration_id)
     if tau is not None:
         overrides["tau"] = tau
     if overrides:
         config_dict["vehicle_parameters"] = overrides
     if detector_interval_seconds is not None:
         config_dict["detector_interval_seconds"] = detector_interval_seconds
+    if duration_override_seconds is not None:
+        config_dict["duration_override_seconds"] = duration_override_seconds
+    if options:
+        config_dict["av"] = {"scenario": scenario, "settings": options[2], "seed": seed}
     config_hash = compute_config_hash(config_dict)
     
     # Get software versions
@@ -245,15 +262,23 @@ def run_dataset_scenario(
             detector_tree.write(detector_config, encoding="utf-8", xml_declaration=True)
 
         routes_file = None
-        if overrides:
+        av = None
+        if overrides or options:
             routes = ET.parse(config.get_sumo_routes_path())
-            passenger_car = routes.find("./vType[@id='car']")
-            if passenger_car is None:
-                raise SimulationError("Parameter overrides require a vehicle type with id 'car'")
-            for name, value in overrides.items():
-                passenger_car.set(name, str(value))
-            routes_file = output_dir / "vehicle_override.rou.xml"
-            routes.write(routes_file, encoding="utf-8", xml_declaration=True)
+            if overrides:
+                passenger_car = routes.find("./vType[@id='car']")
+                if passenger_car is None:
+                    raise SimulationError("Parameter overrides require a vehicle type with id 'car'")
+                for name, value in overrides.items():
+                    passenger_car.set(name, str(value))
+            if options:
+                av = AVScenario(routes.getroot(), options, seed)
+                manifest.av = {"approach": options[0], "penetration_percent": av.penetration,
+                               "assignment": av.assignment, "settings": options[2],
+                               "demand_sha256": hashlib.sha256(config.get_sumo_routes_path().read_bytes()).hexdigest()}
+            if overrides or (av and av.penetration):
+                routes_file = output_dir / "vehicle_override.rou.xml"
+                routes.write(routes_file, encoding="utf-8", xml_declaration=True)
 
         print(f"Running simulation: {run_id}")
         print(f"  Dataset: {dataset_id}")
@@ -263,17 +288,34 @@ def run_dataset_scenario(
         print(f"  Output: {output_dir}")
         print()
         
-        result = run_sumo(
-            sumocfg=sumocfg_file,
-            seed=seed,
-            end_time=duration_seconds,
-            use_gui=use_gui,
-            timeout_s=timeout_s,
-            output_dir=output_dir,
-            collect_fcd=True,
-            routes_file=routes_file,
-            detector_config=detector_config,
-        )
+        gui_settings = sumocfg_file.with_name("gui-settings.xml")
+        with inspector_factory(output_dir) if inspector_factory else nullcontext() as inspector:
+            def after_step(traci):
+                if av:
+                    av.after_step(traci)
+                if inspector:
+                    inspector.after_step(traci)
+
+            result = run_sumo(
+                sumocfg=sumocfg_file,
+                seed=seed,
+                end_time=duration_seconds,
+                use_gui=use_gui,
+                timeout_s=timeout_s,
+                output_dir=output_dir,
+                collect_fcd=True,
+                routes_file=routes_file,
+                detector_config=detector_config,
+                after_step=after_step if av or inspector else None,
+                gui_settings_file=gui_settings if inspector and use_gui and gui_settings.is_file() else None,
+            )
+            if inspector:
+                manifest.inspection = inspector.summary()
+        if av:
+            manifest.av.update(applied_av_ids=av.applied, human_departed=av.human_departed,
+                               speed_commands=av.commands)
+            if av.sumo_version:
+                manifest.sumo_version = av.sumo_version
         
         # Fill in result details
         end_time = datetime.now()

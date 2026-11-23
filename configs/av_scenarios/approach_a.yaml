@@ -1,0 +1,9 @@
+vehicle_type:
+  carFollowModel: CACC
+  tau: 1.2
+  accel: 2.0
+  decel: 4.5
+  emergencyDecel: 9.0
+  sigma: 0.0
+  speedFactor: 1.0
+  speedDev: 0.0

@@ -164,7 +164,7 @@ class NgsimAdapter(DatasetAdapter):
             split_manifest
         )
         
-        print(f"✓ Processing complete: {processed_path}")
+        print(f"[OK] Processing complete: {processed_path}")
         return processed_path
     
     def _read_raw_files(self) -> pd.DataFrame:
@@ -258,11 +258,11 @@ class NgsimAdapter(DatasetAdapter):
         if "Local_X" in df.columns:
             properties["x_min_m"] = float(df["Local_X"].min())
             properties["x_max_m"] = float(df["Local_X"].max())
-            properties["corridor_length_m"] = properties["x_max_m"] - properties["x_min_m"]
         
         if "Local_Y" in df.columns:
             properties["y_min_m"] = float(df["Local_Y"].min())
             properties["y_max_m"] = float(df["Local_Y"].max())
+            properties["corridor_length_m"] = properties["y_max_m"] - properties["y_min_m"]
         
         # Lane information
         if "Lane_ID" in df.columns:
@@ -316,9 +316,9 @@ class NgsimAdapter(DatasetAdapter):
         
         # Check for position jumps (large changes between consecutive frames)
         position_jumps = 0
-        if "Local_X" in df.columns and "v_Vel" in df.columns:
+        if "Local_Y" in df.columns and "v_Vel" in df.columns:
             for veh_id, group in df.groupby("Vehicle_ID"):
-                pos_diff = group["Local_X"].diff().abs()
+                pos_diff = group["Local_Y"].diff().abs()
                 vel_max = group["v_Vel"].abs().max()
                 # Allow for 2x expected displacement (generous threshold)
                 expected_max_displacement = vel_max * 0.2  # 0.2s at max speed
@@ -429,7 +429,7 @@ class NgsimAdapter(DatasetAdapter):
         file_hashes = {}
         for file_path in raw_files:
             with open(file_path, 'rb') as f:
-                file_hash = hashlib.sha256(f.read()).hexdigest()
+                file_hash = hashlib.file_digest(f, "sha256").hexdigest()
             file_hashes[file_path.name] = file_hash
         
         provenance = {

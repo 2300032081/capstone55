@@ -134,8 +134,9 @@ def cmd_datasets_validate(args):
         print("=" * 70)
         print()
         
+        status_symbols = str.maketrans({"✓": "[OK]", "✗": "[ERROR]", "⚠": "[WARN]", "→": "->"})
         for finding in result.findings:
-            print(f"  {finding}")
+            print(f"  {finding.translate(status_symbols)}")
         
         print()
         print(f"Status: {result.status}")
@@ -144,10 +145,10 @@ def cmd_datasets_validate(args):
         
         # Exit code: 0 for READY, 1 for BLOCKED
         if result.is_ready():
-            print("✓ Dataset is ready for use")
+            print("[OK] Dataset is ready for use")
             return 0
         elif result.is_blocked():
-            print("✗ Dataset is blocked (see findings above)")
+            print("[BLOCKED] Dataset is blocked (see findings above)")
             return 1
         else:
             print("? Dataset status unknown")
@@ -155,12 +156,12 @@ def cmd_datasets_validate(args):
     
     except ConfigError as e:
         print()
-        print(f"✗ Configuration Error: {e}")
+        print(f"[ERROR] Configuration Error: {e}")
         print()
         return 1
     except Exception as e:
         print()
-        print(f"✗ Validation Error: {e}")
+        print(f"[ERROR] Validation Error: {e}")
         print()
         return 1
 
@@ -199,17 +200,17 @@ def cmd_data_prepare(args):
             if (data_dir / "metadata.json").exists():
                 shutil.copy(data_dir / "metadata.json", processed_path / "metadata.json")
             
-            print(f"✓ Synthetic dataset ready: {processed_path}")
+            print(f"[OK] Synthetic dataset ready: {processed_path}")
             return 0
         else:
-            print(f"✗ Unknown dataset kind: {config.kind}")
+            print(f"[!] Unknown dataset kind: {config.kind}")
             return 1
         
         # Prepare data
         output_dir = adapter.prepare(force=args.force)
         
         print()
-        print(f"✓ Dataset prepared successfully")
+        print("[OK] Dataset prepared successfully")
         print(f"  Output directory: {output_dir}")
         print()
         
@@ -217,7 +218,7 @@ def cmd_data_prepare(args):
     
     except DatasetNotReadyError as e:
         print()
-        print(f"✗ Dataset Not Ready: {e}")
+        print(f"[!] Dataset Not Ready: {e}")
         print()
         print("See docs/datasets/DATA_ACQUISITION.md for procurement instructions.")
         print()
@@ -225,13 +226,13 @@ def cmd_data_prepare(args):
     
     except ConfigError as e:
         print()
-        print(f"✗ Configuration Error: {e}")
+        print(f"[!] Configuration Error: {e}")
         print()
         return 1
     
     except Exception as e:
         print()
-        print(f"✗ Processing Error: {e}")
+        print(f"[!] Processing Error: {e}")
         import traceback
         traceback.print_exc()
         print()
@@ -376,8 +377,9 @@ def cmd_simulation_run(args):
             scenario=args.scenario,
             seed=args.seed,
             calibration_id=getattr(args, 'calibration', None),
-            use_gui=False,
-            timeout_s=None
+            use_gui=args.gui,
+            timeout_s=None,
+            duration_override_seconds=args.duration,
         )
         
         if not manifest.success:
@@ -394,8 +396,8 @@ def cmd_simulation_run(args):
         
         metrics = compute_metrics(
             tripinfo_file=tripinfo_file,
-            warmup_seconds=config.simulation.warmup_seconds,
-            simulation_duration=config.simulation.duration_seconds,
+            warmup_seconds=manifest.warmup_sim_seconds,
+            simulation_duration=manifest.duration_sim_seconds,
             network_file=config.get_sumo_network_path(),
         )
         
@@ -449,6 +451,9 @@ def cmd_simulation_run(args):
 
 def cmd_simulation_gui(args):
     """Launch sumo-gui with dataset configuration"""
+    if args.scenario is not None or args.reference is not None or args.no_gui or args.duration is not None:
+        return cmd_simulation_inspect(args)
+
     from src.data.registry import load_dataset_config
     from src.common.errors import ConfigError
     import subprocess
@@ -488,6 +493,34 @@ def cmd_simulation_gui(args):
     except FileNotFoundError:
         print("[!] sumo-gui not found. Is SUMO installed and in PATH?")
         return 1
+
+
+def cmd_simulation_inspect(args):
+    from src.common.errors import Robo28Error
+    from src.simulation.dataset_runner import run_dataset_scenario
+    from src.visualization.inspector import Inspector
+
+    scenario = args.scenario or "baseline"
+    reference = args.reference or "first_hv"
+    try:
+        manifest = run_dataset_scenario(
+            args.dataset, scenario, seed=args.seed if args.seed is not None else 1,
+            use_gui=not args.no_gui, duration_override_seconds=args.duration,
+            inspector_factory=lambda path: Inspector(path, args.dataset, scenario, reference, gui=not args.no_gui),
+        )
+    except (OSError, Robo28Error) as error:
+        print(f"[!] {error}")
+        return 1
+    evidence = manifest.inspection
+    print(f"Inspector CSV: {evidence['csv']}")
+    print(f"Samples with reference: {evidence['samples_with_reference']}")
+    print(f"Screenshot: {evidence['screenshot'] or evidence['screenshot_status']}")
+    for warning in evidence["gui_warnings"]:
+        print(f"[!] {warning}")
+    if not evidence["samples_with_reference"]:
+        print(f"[!] No live vehicle matched {reference!r}")
+        return 2
+    return 0 if manifest.success else 1
 
 
 def cmd_simulation_validate(args):
@@ -713,6 +746,44 @@ def cmd_calibration_show(args):
     return 0
 
 
+def cmd_calibration_alternatives(args):
+    from src.calibration.alternatives import print_parameter_report, report_path, run_alternatives
+    from src.common.errors import Robo28Error
+
+    try:
+        report = run_alternatives(args.dataset, args.config, confirm=args.confirm)
+    except (OSError, ValueError, Robo28Error) as error:
+        print(f"[!] {error}")
+        return 1
+    print_parameter_report(report)
+    print(f"Evidence: {report_path(args.dataset)}")
+    return 0 if report["status"] == "COMPLETE" else 2
+
+
+def cmd_evaluation_parameter_report(args):
+    import json
+
+    from src.calibration.alternatives import print_parameter_report, report_path
+    from src.data.registry import load_dataset_config
+    from src.common.errors import Robo28Error
+
+    try:
+        dataset = load_dataset_config(args.dataset)
+        path = report_path(dataset.id)
+        if not path.is_file():
+            print(f"[!] No alternatives report for {dataset.id}. Run calibration alternatives first.")
+            return 1
+        report = json.loads(path.read_bytes())
+        if report["dataset"] != dataset.id:
+            raise ValueError("Report dataset does not match the requested dataset")
+        print_parameter_report(report)
+    except (OSError, ValueError, KeyError, Robo28Error) as error:
+        print(f"[!] {error}")
+        return 1
+    print(f"Evidence: {path}")
+    return 0
+
+
 def cmd_calibration_evaluate(args):
     """Evaluate calibration fit quality"""
     not_implemented(7)
@@ -874,7 +945,15 @@ def cmd_calibration_oracle_test(args):
 
 def cmd_experiments_run(args):
     """Run AV experiment matrix"""
-    not_implemented(9)
+    from src.common.errors import Robo28Error
+    from src.experiments.matrix import run_matrix
+
+    try:
+        report = run_matrix(args.dataset, args.config, smoke=args.smoke, confirm=args.confirm)
+    except (Robo28Error, OSError, ValueError, KeyError) as error:
+        print(f"[!] {error}")
+        return 1
+    return 0 if report["status"] == "COMPLETE" else 2
 
 
 def cmd_experiments_status(args):
@@ -926,6 +1005,57 @@ def cmd_evaluation_baseline_variability(args):
         return 1
 
 
+def cmd_evaluation_compare(args):
+    """Export the saved calibration and AV benefit comparison."""
+    from src.common.errors import Robo28Error
+    from src.evaluation.explorer import export_comparison
+
+    try:
+        output, report = export_comparison(args.dataset, args.candidates)
+    except (OSError, ValueError, KeyError, Robo28Error) as error:
+        print(f"[!] {error}")
+        return 1
+    print(f"{args.dataset} {'SYNTHETIC' if report['is_synthetic'] else 'EMPIRICAL'}: {report['status']}")
+    print(f"Explorer exports: {output}")
+    return 0
+
+
+def cmd_evaluation_flip_report(args):
+    """Save the frozen-rule flip report."""
+    from pathlib import Path
+
+    from src.common.errors import Robo28Error
+    from src.data.registry import load_dataset_config
+    from src.evaluation.explorer import flip_report
+    from src.experiments.matrix import write_json
+
+    try:
+        report = flip_report(args.dataset)
+        output = Path(load_dataset_config(args.dataset).output_base_dir) / "explorer" / "flip_report.json"
+        output.parent.mkdir(parents=True, exist_ok=True)
+        write_json(output, report)
+    except (OSError, ValueError, KeyError, Robo28Error) as error:
+        print(f"[!] {error}")
+        return 1
+    print(f"{args.dataset} {'SYNTHETIC' if report['is_synthetic'] else 'EMPIRICAL'}: {report['status']}")
+    print(f"Flip report: {output}")
+    return 0
+
+
+def cmd_evaluation_ablation(args):
+    """Run the matched objective ablation."""
+    from src.common.errors import Robo28Error
+    from src.evaluation.ablation import ablation_path, run_ablation
+
+    try:
+        report = run_ablation(args.dataset, args.config, confirm=args.confirm)
+    except (OSError, ValueError, KeyError, Robo28Error) as error:
+        print(f"[!] {error}")
+        return 1
+    print(f"Ablation report: {ablation_path(args.dataset)}")
+    return 0 if report["status"] == "COMPLETE" else 2
+
+
 def cmd_evaluation_stability(args):
     """Compute conclusion stability metrics"""
     not_implemented(11)
@@ -937,8 +1067,33 @@ def cmd_evaluation_sensitivity(args):
 
 
 def cmd_evaluation_validate(args):
-    """Run held-out validation"""
-    not_implemented(12)
+    """Run held-out NGSIM I-80 validation with a closed calibration."""
+    from src.common.errors import Robo28Error
+    from src.evaluation.ngsim_validation import DATASET, run
+
+    if args.dataset != DATASET:
+        print("[!] Held-out validation is implemented for ngsim_i80")
+        return 2
+    try:
+        result = run(args.calibration)
+    except (Robo28Error, OSError, ValueError, KeyError) as error:
+        print(f"[!] {error}")
+        return 1
+    return 0 if result["status"] == "PASS" else 2
+
+
+def cmd_evaluation_acceptance(args):
+    """Run the scripted checks and publish the dataset acceptance report."""
+    from src.common.errors import Robo28Error
+    from src.evaluation.acceptance import run
+
+    try:
+        result = run(args.dataset)
+    except (Robo28Error, OSError, ValueError, KeyError) as error:
+        print(f"[!] {error}")
+        return 1
+    print(f"{result['scope']} acceptance: {result['status']}. Reports in reports/{args.dataset}/.")
+    return 0 if result["status"] == "PASS" else 2
 
 
 # ==================== PIPELINE COMMANDS ====================
@@ -951,6 +1106,41 @@ def cmd_pipeline_baseline(args):
 def cmd_pipeline_full(args):
     """Run full experiment pipeline"""
     not_implemented(13)
+
+
+def cmd_pipeline_run(args):
+    from src.common.errors import Robo28Error
+    from src.experiments.pipeline import run_pipeline
+
+    try:
+        result = run_pipeline(args.dataset, args.config, resume=args.resume, dry_run=args.dry_run,
+                              confirm=args.confirm, fault=args.fault)
+    except (OSError, ValueError, KeyError, Robo28Error) as error:
+        print(f"[!] {error}")
+        return 1
+    for name, row in result.get("stages", {}).items():
+        print(f"  {name}: {row['status']}")
+    print(f"Pipeline status: {result['status']}")
+    return {"COMPLETE": 0, "DRY_RUN": 0, "INTERRUPTED": 130, "FAILED": 1}.get(result["status"], 2)
+
+
+def cmd_pipeline_status(args):
+    from src.common.errors import Robo28Error
+    from src.experiments.pipeline import pipeline_root, read_state
+
+    try:
+        folder = pipeline_root(args.dataset)
+        if args.fault:
+            folder = folder / "faults" / args.fault
+        result = read_state(folder)
+    except (OSError, ValueError, KeyError, Robo28Error) as error:
+        print(f"[!] {error}")
+        return 1
+    print(f"{result['dataset']} {result['status']} ({result['run_id']})")
+    for name, row in result["stages"].items():
+        print(f"  {name}: {row['status']}")
+    print(f"Checkpoint: {folder / 'state.json'}")
+    return 0
 
 
 # ==================== MAIN ====================
@@ -1016,14 +1206,20 @@ def create_parser():
     
     simulation_run = simulation_sub.add_parser("run", help="Run simulation")
     simulation_run.add_argument("--dataset", required=True, help="Dataset identifier")
-    simulation_run.add_argument("--scenario", required=True, help="Scenario (baseline, av_25, av_50, av_75, av_100)")
+    simulation_run.add_argument("--scenario", required=True, help="baseline or av_a_N / av_b_N, where N is 0, 25, 50, 75 or 100")
     simulation_run.add_argument("--seed", type=int, required=True, help="Random seed")
-    simulation_run.add_argument("--calibration", help="Calibration ID (optional)")
+    simulation_run.add_argument("--calibration", help="Selected standard calibration ID[:trial] for an AV scenario")
+    simulation_run.add_argument("--duration", type=int, help="Shorten the simulation horizon in seconds")
+    simulation_run.add_argument("--gui", action="store_true", help="Open the run in SUMO-GUI")
     simulation_run.set_defaults(func=cmd_simulation_run)
     
     simulation_gui = simulation_sub.add_parser("gui", help="Launch sumo-gui")
     simulation_gui.add_argument("--dataset", required=True, help="Dataset identifier")
     simulation_gui.add_argument("--seed", type=int, help="Random seed (optional)")
+    simulation_gui.add_argument("--scenario", help="Scenario for live inspection")
+    simulation_gui.add_argument("--reference", help="first_av, first_hv, or a specific SUMO vehicle ID")
+    simulation_gui.add_argument("--no-gui", action="store_true", help="Record inspector values without GUI windows")
+    simulation_gui.add_argument("--duration", type=int, help="Shorten the simulation horizon in seconds")
     simulation_gui.set_defaults(func=cmd_simulation_gui)
     
     simulation_validate = simulation_sub.add_parser("validate", help="Validate outputs")
@@ -1037,6 +1233,12 @@ def create_parser():
     # ==================== CALIBRATION ====================
     calibration_parser = subparsers.add_parser("calibration", help="Parameter calibration")
     calibration_sub = calibration_parser.add_subparsers(dest="calibration_command")
+
+    alternatives = calibration_sub.add_parser("alternatives", help="Search for distinct calibrated parameter sets")
+    alternatives.add_argument("--dataset", required=True)
+    alternatives.add_argument("--config", default="configs/calibration/alternatives.yaml")
+    alternatives.add_argument("--confirm", action="store_true", help="Authorize an estimate over the configured limit")
+    alternatives.set_defaults(func=cmd_calibration_alternatives)
     
     calibration_run = calibration_sub.add_parser("run", help="Run calibration")
     calibration_run.add_argument("--dataset", required=True, help="Dataset ID")
@@ -1090,7 +1292,10 @@ def create_parser():
     experiments_sub = experiments_parser.add_subparsers(dest="experiments_command")
     
     experiments_run = experiments_sub.add_parser("run", help="Run experiment matrix")
-    experiments_run.add_argument("--config", required=True, help="Experiment config")
+    experiments_run.add_argument("--dataset", required=True)
+    experiments_run.add_argument("--config", default="configs/experiments/matrix.yaml")
+    experiments_run.add_argument("--smoke", action="store_true", help="Run the two-cell smoke check")
+    experiments_run.add_argument("--confirm", action="store_true", help="Authorize the estimate and full matrix")
     experiments_run.set_defaults(func=cmd_experiments_run)
     
     experiments_status = experiments_sub.add_parser("status", help="Check status")
@@ -1100,6 +1305,25 @@ def create_parser():
     # ==================== EVALUATION ====================
     evaluation_parser = subparsers.add_parser("evaluation", help="Results evaluation")
     evaluation_sub = evaluation_parser.add_subparsers(dest="evaluation_command")
+
+    evaluation_compare = evaluation_sub.add_parser("compare", help="Export calibration and AV benefit comparisons")
+    evaluation_compare.add_argument("--dataset", required=True)
+    evaluation_compare.add_argument("--candidates", nargs="+", help="Calibration ID:trial selections")
+    evaluation_compare.set_defaults(func=cmd_evaluation_compare)
+
+    evaluation_flip = evaluation_sub.add_parser("flip-report", help="Apply the frozen conclusion-flip rule")
+    evaluation_flip.add_argument("--dataset", required=True)
+    evaluation_flip.set_defaults(func=cmd_evaluation_flip_report)
+
+    evaluation_ablation = evaluation_sub.add_parser("ablation", help="Compare flow-only and multi-metric objectives")
+    evaluation_ablation.add_argument("--dataset", required=True)
+    evaluation_ablation.add_argument("--config", default="configs/calibration/ablation.yaml")
+    evaluation_ablation.add_argument("--confirm", action="store_true")
+    evaluation_ablation.set_defaults(func=cmd_evaluation_ablation)
+
+    parameter_report = evaluation_sub.add_parser("parameter-report", help="Show the stored alternative calibration analysis")
+    parameter_report.add_argument("--dataset", required=True)
+    parameter_report.set_defaults(func=cmd_evaluation_parameter_report)
     
     evaluation_baseline_variability = evaluation_sub.add_parser("baseline-variability", help="Run baseline variability study")
     evaluation_baseline_variability.add_argument("--dataset", required=True, help="Dataset identifier")
@@ -1116,8 +1340,13 @@ def create_parser():
     evaluation_sensitivity.set_defaults(func=cmd_evaluation_sensitivity)
     
     evaluation_validate = evaluation_sub.add_parser("validate", help="Held-out validation")
+    evaluation_validate.add_argument("--dataset", default="ngsim_i80")
     evaluation_validate.add_argument("--calibration", required=True, help="Calibration ID")
     evaluation_validate.set_defaults(func=cmd_evaluation_validate)
+
+    evaluation_acceptance = evaluation_sub.add_parser("acceptance", help="Run Prompt 15 acceptance checks")
+    evaluation_acceptance.add_argument("--dataset", required=True, choices=("ngsim_i80", "pems", "sumo_example"))
+    evaluation_acceptance.set_defaults(func=cmd_evaluation_acceptance)
     
     # ==================== PIPELINE ====================
     pipeline_parser = subparsers.add_parser("pipeline", help="End-to-end pipelines")
@@ -1130,6 +1359,21 @@ def create_parser():
     pipeline_full = pipeline_sub.add_parser("full", help="Full experiment pipeline")
     pipeline_full.add_argument("--config", required=True, help="Pipeline config")
     pipeline_full.set_defaults(func=cmd_pipeline_full)
+
+    pipeline_run = pipeline_sub.add_parser("run", help="Execute the configured stage plan")
+    pipeline_run.add_argument("--dataset", required=True)
+    pipeline_run.add_argument("--config", help="Dataset pipeline YAML")
+    pipeline_run.add_argument("--resume", action="store_true")
+    pipeline_run.add_argument("--dry-run", action="store_true")
+    pipeline_run.add_argument("--confirm", action="store_true", help="Authorize an estimate above the plan budget")
+    pipeline_run.add_argument("--fault", choices=["kill_sumo", "non_convergence", "corrupt_output"],
+                              help="Run an isolated recovery demonstration")
+    pipeline_run.set_defaults(func=cmd_pipeline_run)
+
+    pipeline_status = pipeline_sub.add_parser("status", help="Read the stage checkpoint")
+    pipeline_status.add_argument("--dataset", required=True)
+    pipeline_status.add_argument("--fault", choices=["kill_sumo", "non_convergence", "corrupt_output"])
+    pipeline_status.set_defaults(func=cmd_pipeline_status)
     
     return parser
 

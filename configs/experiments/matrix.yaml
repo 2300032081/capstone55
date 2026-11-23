@@ -1,0 +1,6 @@
+seeds: [1, 2, 3]
+smoke_duration_seconds: 650
+limits:
+  simulation_attempts: 200
+  wall_seconds: 7200
+  storage_mb: 10000

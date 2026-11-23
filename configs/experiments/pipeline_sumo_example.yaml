@@ -1,0 +1,27 @@
+dataset: sumo_example
+budget: {max_seconds: 1600, max_storage_mb: 6500}
+retry: {attempts: 2, backoff_seconds: 1}
+stages:
+  - {name: validate}
+  - {name: prepare, needs: [validate]}
+  - {name: validate_assets, needs: [validate]}
+  - name: baseline
+    needs: [prepare, validate_assets]
+    options: {seed: 1, duration_seconds: 650}
+  - {name: sensitivity, needs: [baseline], options: {refresh_if_stale: true}}
+  - name: calibration
+    needs: [sensitivity]
+    options: {seed: 901, budget: 2, timeout_seconds: 150}
+  - name: alternatives
+    needs: [sensitivity, calibration]
+    options: {seeds: [902, 903], budget: 2, timeout_seconds: 150}
+  - name: av_matrix
+    needs: [alternatives]
+    options:
+      seeds: [1, 2]
+      approaches: [a]
+      penetrations: [0, 25, 50, 75, 100]
+      max_profiles: 2
+      duration_seconds: 650
+  - {name: evaluation, needs: [av_matrix]}
+  - {name: report}

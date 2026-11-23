@@ -1,0 +1,9 @@
+controller:
+  time_gap: 1.5
+  standstill_gap: 3.0
+  speed_gain: 0.6
+  gap_gain: 0.3
+  relative_speed_gain: 0.6
+  max_accel: 1.5
+  max_decel: 3.0
+  lookahead: 100.0

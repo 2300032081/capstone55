@@ -1,0 +1,4 @@
+# Both objectives receive the same starts, seeds, and six evaluations per study.
+trials_per_study: 6
+study_timeout_seconds: 300
+starts_config: configs/calibration/alternatives.yaml
