@@ -60,6 +60,7 @@ The committed checkout, the isolated working-tree candidate, and the earlier arc
 | PeMS preparation, assets, smoke test and acceptance | Raw detector data and validated network, route and configuration files are absent. The project scope uses NGSIM for empirical work. [PeMS validation](clean_room/fresh_pems_validate-assets.log), [PeMS acceptance](clean_room/fresh_pems_acceptance.json) |
 | Fresh I-80 acceptance evidence | The fresh harness ran, but the isolated checkout lacked the archived calibration, validation and AV evidence. The earlier archived I-80 findings remain the measured result. [Fresh harness](clean_room/fresh_ngsim_i80_acceptance.json) |
 | Fresh synthetic acceptance evidence | The harness ran and identified missing acceptance inputs. The synthetic network serves pipeline verification. [Fresh harness](clean_room/fresh_sumo_example_acceptance.json) |
+| Exploratory US-101 v2 | **BLOCKED** before any SUMO run. The historical reader decoded the full CSV before filtering, so the proposed window cannot be certified unread. The lane-speed hypothesis remains untested. The v1 gate failure stands. [V2 outcome](../docs/remediation/v2_outcome.md) |
 
 ## Not run
 
@@ -74,6 +75,8 @@ The committed checkout, the isolated working-tree candidate, and the earlier arc
 The following commands are registered stubs and are reported as **NOT IMPLEMENTED**. `simulation validate`, `calibration evaluate`, `calibration compare`, `experiments status`, `evaluation stability`, `evaluation sensitivity`, `pipeline baseline` and `pipeline full`. Legacy documentation also lists the unregistered names `datasets register`, `datasets prepare`, `simulation batch`, `calibration status`, `experiments generate`, `evaluation compute-kpis` and `evaluation report`. The available workflows include `data prepare`, `calibration list` and `evaluation acceptance`. [Command results](clean_room/fresh_checks.tsv) · [Stub output](clean_room/stubs.tsv)
 
 ## Separate remediation
+
+The historical US-101 transfer gain was 100 percentage points and the disjoint replication gain was 0 percentage points. [Transfer](../results/ngsim_us101/cross_site/report.json) · [Replication](../results/ngsim_us101/independent_replication/report.json)
 
 - Replaced incompatible supporting package pins, removed the unused greenlet pin and added PyArrow for NGSIM preparation. The model, datasets and frozen scientific definitions were kept intact.
 - Enabled the synthetic pipeline plans to regenerate the sensitivity gate and accounted for the estimated cost of that stage in the plans' budgets.

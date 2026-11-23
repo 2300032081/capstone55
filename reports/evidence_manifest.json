@@ -42,13 +42,23 @@
       "producing_command": "Official USDOT NGSIM US-101 query recorded in ngsim_us101_source.json"
     },
     "docs/00_requirements/status_register.csv": {
-      "sha256": "a1d9ef21ebb3c6281f3261d80c8325e5de75d4d032b2f56d448e1b57b3fefc7b",
-      "size_bytes": 4089,
+      "sha256": "76a572193f0f912f57082594816c0e13a2a16a572e6c22e99a2110dbbba2711b",
+      "size_bytes": 4212,
       "producing_command": "Updated from the archived findings and clean-room audit"
     },
+    "docs/limitations.md": {
+      "sha256": "d8000884196254217f59c72589838a043a91da5dc49987ecf3af4dc5d72c76c5",
+      "size_bytes": 2486,
+      "producing_command": "Updated from the archived findings and recorded eligibility outcome"
+    },
+    "docs/remediation/v2_outcome.md": {
+      "sha256": "03a1777da1ba65f092813ff8683ca5b4e2d97f4c1e5e1a982efe52db1f746bf2",
+      "size_bytes": 1988,
+      "producing_command": "Outcome record from python -m src.evaluation.ngsim_v2_eligibility"
+    },
     "reports/FINAL_ACCEPTANCE.md": {
-      "sha256": "39e7097a0e07eb1f10e85e9535b9a3fe74b8c615da80cbf81170b393b874a87b",
-      "size_bytes": 9746,
+      "sha256": "de8f37a1e224888e600a4395f82e8da2b18ed221945b9b75c5bdda9741412fea",
+      "size_bytes": 10296,
       "producing_command": "Prepared manually from the clean-room log and acceptance reports"
     },
     "reports/clean_room/candidate_checks.tsv": {
@@ -762,13 +772,13 @@
       "producing_command": "python scripts/make_figures.py"
     },
     "reports/final_report.md": {
-      "sha256": "265cc7b43b453080a6df06893b999ceacd779dda9d250c258e3975fe37767c2e",
-      "size_bytes": 3058,
+      "sha256": "bad9618470ccf3c737fda101d0dc72ebce21aafc957d3f333ea03211f8febb0e",
+      "size_bytes": 3240,
       "producing_command": "python scripts/make_report.py"
     },
     "reports/final_report.tex": {
-      "sha256": "3bcec9ad225f33f8f3ae2ea048e46566f0b98ea907f4db954c049e3cfc06bbaf",
-      "size_bytes": 1181,
+      "sha256": "bb99a3fb8204821b2034c7fc2cc39b326f05050d02663d00a833f59caa7c9a8f",
+      "size_bytes": 1514,
       "producing_command": "LaTeX skeleton authored for Prompt 16"
     },
     "reports/ngsim_i80/acceptance_report.json": {

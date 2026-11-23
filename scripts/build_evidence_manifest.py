@@ -23,6 +23,8 @@ COMMANDS = {
     "reports/number_trace.tsv": "python scripts/check_report_numbers.py",
     "reports/review_packet/*": "Prepared manually for independent review",
     "reports/FINAL_ACCEPTANCE.md": "Prepared manually from the clean-room log and acceptance reports",
+    "docs/remediation/v2_outcome.md": "Outcome record from python -m src.evaluation.ngsim_v2_eligibility",
+    "docs/limitations.md": "Updated from the archived findings and recorded eligibility outcome",
     "docs/00_requirements/status_register.csv": "Updated from the archived findings and clean-room audit",
     "reports/clean_room/setup.log": "git clone --no-hardlinks . <temporary checkout>; python -m venv .venv; python -m pip install --upgrade pip; python -m pip install -r requirements.txt",
     "reports/clean_room/checkout.log": "git rev-parse HEAD; git ls-files; git status --short",

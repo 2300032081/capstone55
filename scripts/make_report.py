@@ -61,7 +61,9 @@ Under simulated fault injection, the matched human runs recovered at **{human}%*
 
 ## NGSIM US-101 transfer
 
-The transferred calibration improved agreement by **{transfer} percentage points** on **{transfer_windows}** scoring windows in the original transfer episode. The separately selected earlier episode yielded a gain of **{replication_gain} percentage points** and failed the same agreement test. [Transfer report](../{TRANSFER.as_posix()}) · [Replication](../{replication.as_posix()})
+The original transfer gained **{transfer} percentage points** across **{transfer_windows}** scoring windows, and the disjoint replication gained **{replication_gain} percentage points**. [Transfer report](../{TRANSFER.as_posix()}) · [Replication](../{replication.as_posix()})
+
+The exploratory follow-up is **BLOCKED** before any SUMO run. The historical reader decoded the full CSV before filtering, so the proposed window cannot be certified unread. The lane-speed hypothesis remains untested. The original NGSIM I-80 gate failure stands. [V2 outcome](../docs/remediation/v2_outcome.md)
 
 ## Synthetic pipeline verification
 
