@@ -1,0 +1,18 @@
+{
+  "scope": "Functional reproduction of calibrated NGSIM I-80 demonstration",
+  "status": "PASS",
+  "checks": {
+    "original_ngsim_source": true,
+    "confirmed_fit": true,
+    "every_trip_attribute_matches": true,
+    "all_trajectory_timesteps_match": true,
+    "complete_telemetry": true,
+    "animation_has_motion": true
+  },
+  "mean_fit": 84.8820734373344,
+  "trip_count": 1990,
+  "telemetry_samples": 9600,
+  "animation_frames": 200,
+  "source_sha256": "2cadd9a29c080ee3045c6bcf6a978449e94da30b483667bec3ae30bd180f3d91",
+  "replay": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_03\\preview_d291dbfc"
+}

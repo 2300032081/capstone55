@@ -1,0 +1,11 @@
+{
+  "seed": 45,
+  "av_percent": 25,
+  "sumo_version": "1.27.1",
+  "warmup_seconds": 60,
+  "duration_seconds": 960,
+  "configuration_sha256": {
+    "configs/av_scenarios/approach_b.yaml": "f127076fc81b4efd53192bd23cf07254dd05dfe8518a198bb36dba7c058e234d",
+    "configs/av_scenarios/penetration.yaml": "e12256a92f325879d22e49464a7dc9584fa89bad43bd61069a2b5fe4bb0e1a1c"
+  }
+}

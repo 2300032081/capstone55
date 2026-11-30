@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='utf-8'?>
+<net xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+  <location netOffset="0.00,0.00" convBoundary="0.00,-5.50,503.00,0.00" origBoundary="0.00,-5.50,503.00,0.00" projParameter="!" />
+  <edge id=":join_0" function="internal">
+    <lane id=":join_0_0" index="0" speed="22.36" length="21.95" width="3.66" shape="126.25,-2.05 129.32,-23.79" />
+  </edge>
+  <edge id=":join_1" function="internal">
+    <lane id=":join_1_0" index="0" speed="29.06" length="3.04" width="3.66" shape="126.31,-20.13 129.32,-20.13" />
+    <lane id=":join_1_1" index="1" speed="29.06" length="3.04" width="3.66" shape="126.30,-16.47 129.32,-16.47" />
+    <lane id=":join_1_2" index="2" speed="29.06" length="3.04" width="3.66" shape="126.29,-12.81 129.32,-12.81" />
+    <lane id=":join_1_3" index="3" speed="29.06" length="3.04" width="3.66" shape="126.27,-9.15 129.32,-9.15" />
+    <lane id=":join_1_4" index="4" speed="29.06" length="3.04" width="3.66" shape="126.26,-5.49 129.32,-5.49" />
+    <lane id=":join_1_5" index="5" speed="29.06" length="3.04" width="3.66" shape="126.25,-1.83 129.32,-1.83" />
+  </edge>
+  <edge id=":taper_0" function="internal">
+    <lane id=":taper_0_0" index="0" speed="29.06" length="8.15" width="3.66" shape="201.00,-23.79 203.49,-23.22 205.00,-21.96 206.51,-20.70 209.00,-20.13" />
+    <lane id=":taper_0_1" index="1" speed="29.06" length="8.15" width="3.66" shape="201.00,-20.13 209.00,-20.13" />
+    <lane id=":taper_0_2" index="2" speed="29.06" length="8.15" width="3.66" shape="201.00,-16.47 209.00,-16.47" />
+    <lane id=":taper_0_3" index="3" speed="29.06" length="8.15" width="3.66" shape="201.00,-12.81 209.00,-12.81" />
+    <lane id=":taper_0_4" index="4" speed="29.06" length="8.15" width="3.66" shape="201.00,-9.15 209.00,-9.15" />
+    <lane id=":taper_0_5" index="5" speed="29.06" length="8.15" width="3.66" shape="201.00,-5.49 209.00,-5.49" />
+    <lane id=":taper_0_6" index="6" speed="29.06" length="8.15" width="3.66" shape="201.00,-1.83 209.00,-1.83" />
+  </edge>
+  <edge id="approach" from="upstream" to="join" priority="2">
+    <lane id="approach_0" index="0" speed="29.06" length="126.28" width="3.66" shape="-0.00,-20.13 126.31,-20.13" />
+    <lane id="approach_1" index="1" speed="29.06" length="126.28" width="3.66" shape="-0.00,-16.47 126.30,-16.47" />
+    <lane id="approach_2" index="2" speed="29.06" length="126.28" width="3.66" shape="-0.00,-12.81 126.29,-12.81" />
+    <lane id="approach_3" index="3" speed="29.06" length="126.28" width="3.66" shape="-0.00,-9.15 126.27,-9.15" />
+    <lane id="approach_4" index="4" speed="29.06" length="126.28" width="3.66" shape="-0.00,-5.49 126.26,-5.49" />
+    <lane id="approach_5" index="5" speed="29.06" length="126.28" width="3.66" shape="-0.00,-1.83 126.25,-1.83" allow="hov" />
+  </edge>
+  <edge id="downstream" from="taper" to="exit" priority="2">
+    <lane id="downstream_0" index="0" speed="29.06" length="294.00" width="3.66" shape="209.00,-20.13 503.00,-20.13" />
+    <lane id="downstream_1" index="1" speed="29.06" length="294.00" width="3.66" shape="209.00,-16.47 503.00,-16.47" />
+    <lane id="downstream_2" index="2" speed="29.06" length="294.00" width="3.66" shape="209.00,-12.81 503.00,-12.81" />
+    <lane id="downstream_3" index="3" speed="29.06" length="294.00" width="3.66" shape="209.00,-9.15 503.00,-9.15" />
+    <lane id="downstream_4" index="4" speed="29.06" length="294.00" width="3.66" shape="209.00,-5.49 503.00,-5.49" />
+    <lane id="downstream_5" index="5" speed="29.06" length="294.00" width="3.66" shape="209.00,-1.83 503.00,-1.83" allow="hov" />
+  </edge>
+  <edge id="merge_zone" from="join" to="taper" priority="2">
+    <lane id="merge_zone_0" index="0" speed="29.06" length="71.68" width="3.66" acceleration="1" shape="129.32,-23.79 201.00,-23.79" />
+    <lane id="merge_zone_1" index="1" speed="29.06" length="71.68" width="3.66" shape="129.32,-20.13 201.00,-20.13" />
+    <lane id="merge_zone_2" index="2" speed="29.06" length="71.68" width="3.66" shape="129.32,-16.47 201.00,-16.47" />
+    <lane id="merge_zone_3" index="3" speed="29.06" length="71.68" width="3.66" shape="129.32,-12.81 201.00,-12.81" />
+    <lane id="merge_zone_4" index="4" speed="29.06" length="71.68" width="3.66" shape="129.32,-9.15 201.00,-9.15" />
+    <lane id="merge_zone_5" index="5" speed="29.06" length="71.68" width="3.66" shape="129.32,-5.49 201.00,-5.49" />
+    <lane id="merge_zone_6" index="6" speed="29.06" length="71.68" width="3.66" shape="129.32,-1.83 201.00,-1.83" allow="hov" />
+  </edge>
+  <edge id="powell_ramp" from="powell" to="join" priority="1">
+    <lane id="powell_ramp_0" index="0" speed="15.65" length="44.35" width="3.66" shape="82.22,-7.32 126.25,-2.05" />
+  </edge>
+  <junction id="exit" type="dead_end" x="503.00" y="0.00" incLanes="downstream_0 downstream_1 downstream_2 downstream_3 downstream_4 downstream_5" intLanes="" shape="503.00,-21.96 503.00,0.00" />
+  <junction id="join" type="priority" x="128.00" y="0.00" incLanes="powell_ramp_0 approach_0 approach_1 approach_2 approach_3 approach_4 approach_5" intLanes=":join_0_0 :join_1_0 :join_1_1 :join_1_2 :join_1_3 :join_1_4 :join_1_5" shape="129.32,0.00 129.32,-25.62 126.26,-3.89 126.24,0.00">
+    <request index="0" response="0000000" foes="0000000" cont="0" />
+    <request index="1" response="0000000" foes="0000000" cont="0" />
+    <request index="2" response="0000000" foes="0000000" cont="0" />
+    <request index="3" response="0000000" foes="0000000" cont="0" />
+    <request index="4" response="0000000" foes="0000000" cont="0" />
+    <request index="5" response="0000000" foes="0000000" cont="0" />
+    <request index="6" response="0000000" foes="0000000" cont="0" />
+  </junction>
+  <junction id="powell" type="dead_end" x="82.00" y="-5.50" incLanes="" intLanes="" shape="82.00,-5.50 82.43,-9.13" />
+  <junction id="taper" type="priority" x="205.00" y="0.00" incLanes="merge_zone_0 merge_zone_1 merge_zone_2 merge_zone_3 merge_zone_4 merge_zone_5 merge_zone_6" intLanes=":taper_0_0 :taper_0_1 :taper_0_2 :taper_0_3 :taper_0_4 :taper_0_5 :taper_0_6" shape="209.00,0.00 209.00,-21.96 205.95,-22.91 204.05,-24.67 202.81,-25.35 201.00,-25.62 201.00,0.00">
+    <request index="0" response="0000010" foes="0000010" cont="0" />
+    <request index="1" response="0000000" foes="0000001" cont="0" />
+    <request index="2" response="0000000" foes="0000000" cont="0" />
+    <request index="3" response="0000000" foes="0000000" cont="0" />
+    <request index="4" response="0000000" foes="0000000" cont="0" />
+    <request index="5" response="0000000" foes="0000000" cont="0" />
+    <request index="6" response="0000000" foes="0000000" cont="0" />
+  </junction>
+  <junction id="upstream" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="-0.00,0.00 -0.00,-21.96" />
+  <connection from="approach" to="merge_zone" fromLane="0" toLane="1" via=":join_1_0" dir="s" state="M" />
+  <connection from="approach" to="merge_zone" fromLane="1" toLane="2" via=":join_1_1" dir="s" state="M" />
+  <connection from="approach" to="merge_zone" fromLane="2" toLane="3" via=":join_1_2" dir="s" state="M" />
+  <connection from="approach" to="merge_zone" fromLane="3" toLane="4" via=":join_1_3" dir="s" state="M" />
+  <connection from="approach" to="merge_zone" fromLane="4" toLane="5" via=":join_1_4" dir="s" state="M" />
+  <connection from="approach" to="merge_zone" fromLane="5" toLane="6" via=":join_1_5" dir="s" state="M" />
+  <connection from="merge_zone" to="downstream" fromLane="0" toLane="0" via=":taper_0_0" dir="s" state="m" />
+  <connection from="merge_zone" to="downstream" fromLane="1" toLane="0" keepClear="0" via=":taper_0_1" dir="s" state="M" />
+  <connection from="merge_zone" to="downstream" fromLane="2" toLane="1" keepClear="0" via=":taper_0_2" dir="s" state="M" />
+  <connection from="merge_zone" to="downstream" fromLane="3" toLane="2" keepClear="0" via=":taper_0_3" dir="s" state="M" />
+  <connection from="merge_zone" to="downstream" fromLane="4" toLane="3" keepClear="0" via=":taper_0_4" dir="s" state="M" />
+  <connection from="merge_zone" to="downstream" fromLane="5" toLane="4" keepClear="0" via=":taper_0_5" dir="s" state="M" />
+  <connection from="merge_zone" to="downstream" fromLane="6" toLane="5" keepClear="0" via=":taper_0_6" dir="s" state="M" />
+  <connection from="powell_ramp" to="merge_zone" fromLane="0" toLane="0" via=":join_0_0" dir="s" state="M" />
+  <connection from=":join_0" to="merge_zone" fromLane="0" toLane="0" dir="s" state="M" />
+  <connection from=":join_1" to="merge_zone" fromLane="0" toLane="1" dir="s" state="M" />
+  <connection from=":join_1" to="merge_zone" fromLane="1" toLane="2" dir="s" state="M" />
+  <connection from=":join_1" to="merge_zone" fromLane="2" toLane="3" dir="s" state="M" />
+  <connection from=":join_1" to="merge_zone" fromLane="3" toLane="4" dir="s" state="M" />
+  <connection from=":join_1" to="merge_zone" fromLane="4" toLane="5" dir="s" state="M" />
+  <connection from=":join_1" to="merge_zone" fromLane="5" toLane="6" dir="s" state="M" />
+  <connection from=":taper_0" to="downstream" fromLane="0" toLane="0" dir="s" state="M" />
+  <connection from=":taper_0" to="downstream" fromLane="1" toLane="0" dir="s" state="M" />
+  <connection from=":taper_0" to="downstream" fromLane="2" toLane="1" dir="s" state="M" />
+  <connection from=":taper_0" to="downstream" fromLane="3" toLane="2" dir="s" state="M" />
+  <connection from=":taper_0" to="downstream" fromLane="4" toLane="3" dir="s" state="M" />
+  <connection from=":taper_0" to="downstream" fromLane="5" toLane="4" dir="s" state="M" />
+  <connection from=":taper_0" to="downstream" fromLane="6" toLane="5" dir="s" state="M" />
+</net>

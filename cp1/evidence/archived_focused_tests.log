@@ -1,0 +1,11 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.1.1, pluggy-1.7.0
+rootdir: D:\ROBO-28-v2
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 30 items
+
+tests\unit\test_av_models.py ............................                [ 93%]
+tests\unit\test_ngsim_boundary.py ..                                     [100%]
+
+============================= 30 passed in 1.67s ==============================

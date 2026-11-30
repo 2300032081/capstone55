@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<configuration>
+  <input>
+    <net-file value="D:\ROBO-28-v2\results\ngsim_i80\boundary_calibration\b7d2899906f5\trial_03\network.net.xml" />
+    <route-files value="routes.rou.xml" />
+    <additional-files value="boundary.add.xml" />
+  </input>
+  <time>
+    <begin value="0" />
+    <end value="960" />
+    <step-length value="0.1" />
+  </time>
+  <processing>
+    <time-to-teleport value="-1" />
+  </processing>
+</configuration>

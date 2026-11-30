@@ -1,0 +1,11 @@
+{
+  "dataset": "ngsim_i80",
+  "source": "https://data.transportation.gov/Automobiles/Next-Generation-Simulation-NGSIM-Vehicle-Trajector/8ect-6jqj",
+  "endpoint": "https://data.transportation.gov/resource/8ect-6jqj",
+  "selection": "location='i-80'",
+  "rows": 4566387,
+  "first_global_time_ms": 1113433135300,
+  "last_global_time_ms": 1113438734000,
+  "downloaded_at": "2026-11-21T19:30:35.226262+00:00",
+  "sha256": "2cadd9a29c080ee3045c6bcf6a978449e94da30b483667bec3ae30bd180f3d91"
+}

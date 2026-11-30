@@ -1,0 +1,4 @@
+flow_weight: 0.40
+speed_weight: 0.30
+speed_variance_weight: 0.20
+headway_weight: 0.10

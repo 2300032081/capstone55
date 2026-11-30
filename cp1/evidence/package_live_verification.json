@@ -1,0 +1,48 @@
+{
+  "scope": "fixed CP1 mixed-autonomy reproduction",
+  "status": "PASS",
+  "checks": {
+    "assignments": true,
+    "steps": true,
+    "trip_attributes": true,
+    "traffic_metrics": true,
+    "safety_telemetry": true
+  },
+  "started_at": "2026-11-27T11:39:52.982324+00:00",
+  "completed_at": "2026-11-27T11:45:30.846266+00:00",
+  "elapsed_seconds": 337.8640229,
+  "finished_trips": 1993,
+  "result_directory": "results\\cp1\\20261127T113952982324Z\\runs\\reference_b_25_45",
+  "actual": {
+    "id": "reference_b_25_45",
+    "dataset": "ngsim_i80",
+    "status": "COMPLETE",
+    "calibration": "reference",
+    "approach": "b",
+    "penetration": 25,
+    "seed": 45,
+    "steps": 9600,
+    "sumo_version": "SUMO 1.27.1",
+    "vehicles_av": 513,
+    "vehicles_human": 1539,
+    "metrics": {
+      "traffic": {
+        "throughput": {
+          "value": 7920.0
+        },
+        "delay": {
+          "value": 9.382449494949494
+        },
+        "violation_rate": {
+          "value": 10.504794463634525
+        }
+      }
+    },
+    "output_hashes": {
+      "results\\cp1\\20261127T113952982324Z\\runs\\reference_b_25_45\\tripinfo.xml": "90824619cb9dfb8707fde644b5519353e59de7ad59611d948e2b2c675b581795",
+      "results\\cp1\\20261127T113952982324Z\\runs\\reference_b_25_45\\collisions.xml": "4de21e2dbffaade9191536b8dd9b857c1389ec826768d8a97bc69b1e47962d14",
+      "results\\cp1\\20261127T113952982324Z\\runs\\reference_b_25_45\\sumo.log": "16df514f351e1288edb30f05a8e92e88bf4e921320f9e47500c02c927df9308e",
+      "results\\cp1\\20261127T113952982324Z\\runs\\reference_b_25_45\\safety_events.json": "fe62669ac617775acfc298935163f54d9e136941a3044fbb16a598e98da36716"
+    }
+  }
+}

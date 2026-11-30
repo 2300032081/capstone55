@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-11-22T12:03:53.412258+05:30 by Eclipse SUMO libsumo 1.27.1
+<libsumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/libsumoConfiguration.xsd">
+
+    <input>
+        <net-file value="results\ngsim_i80\av_stability\runs\reference_b_25_45\network.net.xml"/>
+        <route-files value="results\ngsim_i80\av_stability\runs\reference_b_25_45\routes.rou.xml"/>
+        <additional-files value="results\ngsim_i80\av_stability\runs\reference_b_25_45\boundary.add.xml"/>
+    </input>
+
+    <output>
+        <tripinfo-output value="D:\ROBO-28-v2\results\ngsim_i80\av_stability\runs\reference_b_25_45\tripinfo.xml"/>
+        <collision-output value="D:\ROBO-28-v2\results\ngsim_i80\av_stability\runs\reference_b_25_45\collisions.xml"/>
+    </output>
+
+    <time>
+        <begin value="0"/>
+        <end value="960"/>
+        <step-length value="0.1"/>
+    </time>
+
+    <processing>
+        <time-to-teleport value="-1"/>
+    </processing>
+
+    <report>
+        <log value="D:\ROBO-28-v2\results\ngsim_i80\av_stability\runs\reference_b_25_45\sumo.log"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <random_number>
+        <seed value="45"/>
+    </random_number>
+
+</libsumoConfiguration>
+-->
+
+<collisions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/collision_file.xsd">
+</collisions>

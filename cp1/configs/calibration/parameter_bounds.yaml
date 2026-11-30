@@ -1,0 +1,186 @@
+# Parameter Bounds for Calibration
+# Krauss car-following model and lane-change parameters with physical justification
+
+# FROZEN BEFORE CALIBRATION: These bounds must not be changed after seeing any results.
+# Bounds set based on physical plausibility and domain knowledge only.
+
+bounds_version: "1.0"
+created: "2026-10-25"
+car_following_model: "Krauss"
+
+# Scientific justification for bounds
+justification: |
+  All bounds set based on physical constraints and empirical literature,
+  NOT tuned based on calibration outcomes. Sources:
+  - Treiber & Kesting (2013) "Traffic Flow Dynamics"
+  - Brackstone & McDonald (1999) "Car-following: a historical review"
+  - SUMO Documentation (https://sumo.dlr.de/docs/)
+  - Physical constraints (human reaction time, vehicle dynamics)
+
+parameters:
+  # Desired time headway (tau)
+  - name: "tau"
+    description: "Desired time headway in car-following model"
+    units: "seconds"
+    bounds: [0.5, 3.0]
+    default: 1.0
+    justification: |
+      Physical basis: Human reaction time + safety margin
+      - Lower bound 0.5s: Minimum safe reaction time (aggressive driving)
+      - Upper bound 3.0s: Conservative cautious drivers
+      - Typical highway: 1.0-1.5s
+      - Urban: 0.8-1.2s
+      Source: Brackstone & McDonald (1999), Treiber & Kesting (2013)
+  
+  # Maximum acceleration
+  - name: "accel"
+    description: "Maximum comfortable acceleration"
+    units: "m/s²"
+    bounds: [1.5, 4.0]
+    default: 2.6
+    justification: |
+      Physical basis: Vehicle power and driver comfort
+      - Lower bound 1.5 m/s²: Conservative/heavy vehicles
+      - Upper bound 4.0 m/s²: Aggressive/high-performance vehicles
+      - Typical passenger car: 2.0-3.0 m/s²
+      - Above 4.0 m/s²: Uncomfortable for passengers
+      Source: Vehicle dynamics literature, SUMO defaults
+  
+  # Maximum deceleration
+  - name: "decel"
+    description: "Maximum comfortable deceleration"
+    units: "m/s²"
+    bounds: [3.0, 6.0]
+    default: 4.5
+    justification: |
+      Physical basis: Braking system and driver comfort
+      - Lower bound 3.0 m/s²: Comfortable deceleration limit
+      - Upper bound 6.0 m/s²: Hard braking (uncomfortable but not emergency)
+      - Above 6.0 m/s²: Emergency braking (separate parameter)
+      - Typical: 4.0-5.0 m/s²
+      Source: Braking dynamics, driver comfort studies
+  
+  # Emergency deceleration
+  - name: "emergencyDecel"
+    description: "Maximum emergency deceleration"
+    units: "m/s²"
+    bounds: [7.0, 11.0]
+    default: 9.0
+    justification: |
+      Physical basis: Maximum tire-road friction and ABS limits
+      - Lower bound 7.0 m/s²: Wet/poor road conditions
+      - Upper bound 11.0 m/s²: Dry pavement with ABS (0.9-1.1g)
+      - Theoretical maximum ~9.8 m/s² (1g) for dry road
+      - Should be > decel (emergency vs comfortable)
+      Source: Vehicle dynamics, friction coefficients (μ ≈ 0.7-1.0)
+  
+  # Minimum gap
+  - name: "minGap"
+    description: "Minimum standing gap between vehicles"
+    units: "meters"
+    bounds: [1.0, 4.0]
+    default: 2.5
+    justification: |
+      Physical basis: Vehicle length buffer and safety
+      - Lower bound 1.0m: Tight urban traffic, bumper-to-bumper
+      - Upper bound 4.0m: Conservative safety buffer
+      - Typical: 2.0-3.0m
+      - At standstill, gap = minGap (independent of speed)
+      Source: Traffic observation studies, SUMO documentation
+  
+  # Driver imperfection (sigma)
+  - name: "sigma"
+    description: "Driver imperfection parameter (stochasticity)"
+    units: "dimensionless"
+    bounds: [0.0, 1.0]
+    default: 0.5
+    justification: |
+      Physical basis: Human perception and reaction variability
+      - Lower bound 0.0: Perfect, deterministic driver (unrealistic but useful for testing)
+      - Upper bound 1.0: Maximum stochasticity in Krauss model
+      - Typical: 0.3-0.7 for realistic traffic
+      - 0.0 = deterministic, 1.0 = maximum variability
+      Source: Krauss et al. (1997), SUMO Krauss model definition
+  
+  # Strategic lane change urgency
+  - name: "lcStrategic"
+    description: "Strategic lane change urgency factor"
+    units: "dimensionless"
+    bounds: [0.5, 2.0]
+    default: 1.0
+    justification: |
+      Physical basis: Planning horizon for required lane changes
+      - Lower bound 0.5: Late lane changes (relaxed, risky)
+      - Upper bound 2.0: Very early lane changes (conservative)
+      - 1.0 = default SUMO behavior
+      - Higher values = earlier lane changes for route compliance
+      Source: SUMO lane-change model documentation
+  
+  # Cooperative lane change
+  - name: "lcCooperative"
+    description: "Cooperative lane change willingness"
+    units: "dimensionless"
+    bounds: [0.0, 1.0]
+    default: 1.0
+    justification: |
+      Physical basis: Driver courtesy and cooperation
+      - 0.0 = No cooperation (aggressive, never yield)
+      - 1.0 = Full cooperation (always help others merge)
+      - Typical: 0.5-1.0 depending on traffic culture
+      Source: SUMO SL2015 lane-change model
+  
+  # Speed gain lane change
+  - name: "lcSpeedGain"
+    description: "Speed gain threshold for opportunistic lane change"
+    units: "dimensionless"
+    bounds: [0.0, 2.0]
+    default: 1.0
+    justification: |
+      Physical basis: Threshold for changing lanes to go faster
+      - 0.0 = No opportunistic lane changes
+      - 1.0 = Default threshold
+      - 2.0 = Aggressive lane changing for speed advantage
+      - Higher values = more likely to change lanes for small speed gains
+      Source: SUMO lane-change model documentation
+
+# Physical constraints (enforced automatically)
+constraints:
+  - condition: "emergencyDecel > decel"
+    justification: "Emergency braking must be stronger than comfortable braking"
+  - condition: "decel > accel"
+    justification: "Braking typically stronger than acceleration (asymmetry)"
+  - condition: "tau > 0"
+    justification: "Time headway must be positive (cannot have negative reaction time)"
+  - condition: "minGap >= 0"
+    justification: "Minimum gap cannot be negative (no vehicle overlap)"
+
+# Notes on model applicability
+notes: |
+  These bounds apply to the Krauss car-following model as implemented in SUMO.
+  
+  For IDM (Intelligent Driver Model), equivalent parameters would be:
+  - IDM v0 ↔ Krauss maxSpeed
+  - IDM T ↔ Krauss tau (approximately equivalent)
+  - IDM a ↔ Krauss accel
+  - IDM b ↔ Krauss decel
+  - IDM s0 ↔ Krauss minGap
+  - IDM delta ↔ No direct Krauss equivalent (acceleration exponent)
+  
+  Lane-change parameters (lcStrategic, lcCooperative, lcSpeedGain) apply to
+  SUMO's SL2015 lane-change model, which is the default.
+
+# Calibration strategy notes
+calibration_strategy: |
+  Start with default values, then optimize within bounds.
+  
+  Order of importance (based on sensitivity analysis literature):
+  1. tau (time headway) - most sensitive parameter
+  2. decel - affects capacity and queue discharge
+  3. sigma - affects variability and realism
+  4. accel - affects acceleration from standstill
+  5. minGap - affects jam density
+  6. Lane-change parameters - secondary effects
+  
+  Do NOT adjust bounds based on calibration results.
+  If calibration fails to achieve acceptable fit within bounds,
+  document the failure rather than widening bounds post-hoc.

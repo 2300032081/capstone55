@@ -1,0 +1,7 @@
+# Preserve archived byte-level hashes across Git checkouts.
+evidence/** -text
+fixtures/** -text
+*.pdf binary
+*.docx binary
+*.gif binary
+configs/** -text

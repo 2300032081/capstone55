@@ -1,0 +1,8 @@
+{
+  "dataset_id": "ngsim_i80",
+  "split_method": "temporal",
+  "calibration_rows": 3424685,
+  "validation_rows": 1141702,
+  "time_cutoff_ms": "1113438022600",
+  "original_split_manifest_sha256": "53299c591e22992aa891738acc5b49b36af1e1d2ac160e8ba47b03acef9fda70"
+}

@@ -1,0 +1,1535 @@
+{
+  "dataset": "ngsim_i80",
+  "is_synthetic": false,
+  "status": "PASS",
+  "observation": {
+    "dataset": "ngsim_i80",
+    "partition": "calibration",
+    "rows": 1250770,
+    "start_ms": 1113433140000,
+    "end_exclusive_ms": 1113434100000,
+    "cutoff_ms": 1113438022600,
+    "processed_source": "datasets\\ngsim_i80\\processed\\trajectories.parquet",
+    "split_sha256": "53299c591e22992aa891738acc5b49b36af1e1d2ac160e8ba47b03acef9fda70",
+    "processed_sha256": "54f9386876ab85eb37ec9ea542f591d6c0326e09a87a3d350898dcf1be873c3d",
+    "time": "2026-11-21T19:46:49.476151+00:00"
+  },
+  "hov": true,
+  "search_objective": "frozen_rubric_score",
+  "hov_access": "Proxy from the observed starting lane",
+  "boundary": {
+    "station_range_m": [
+      500,
+      null
+    ],
+    "interval_seconds": 60,
+    "quantity": "observed lane speed quantile extended to the upstream corridor",
+    "fallback": "lane-wide boundary quantile",
+    "quantile_bounds": [
+      0.5,
+      0.95
+    ]
+  },
+  "fit_cutoff": 80.0,
+  "trials": [
+    {
+      "number": 0,
+      "status": "COMPLETE",
+      "dataset": "ngsim_i80",
+      "is_synthetic": false,
+      "scope": "boundary_conditioned_calibration",
+      "hov": true,
+      "time": "2026-11-21T19:47:04.465825+00:00",
+      "sumo_version": "1.27.1",
+      "seed": 42,
+      "parameters": {
+        "tau": 1.0,
+        "accel": 2.6,
+        "decel": 4.5,
+        "emergencyDecel": 9.0,
+        "minGap": 2.5,
+        "sigma": 0.5,
+        "lcStrategic": 1.0,
+        "lcCooperative": 1.0,
+        "lcSpeedGain": 1.0
+      },
+      "vector": {
+        "tau": 1.0,
+        "sigma": 0.5,
+        "minGap": 2.5,
+        "lcSpeedGain": 1.0,
+        "lcCooperative": 1.0,
+        "boundary_quantile": 0.75
+      },
+      "objective": 0.2439382762995056,
+      "objective_components": {
+        "flow": 0.174399421667091,
+        "speed": 0.0984396176780094,
+        "speed_variance": 0.6111111111111112,
+        "headway": 0.22424400107044096
+      },
+      "fit_score": 79.27912940402784,
+      "fit_components": {
+        "speed_distribution": 76.17942645169076,
+        "flow_accuracy": 82.5600578332909,
+        "headway_distribution": 75.48606807851237,
+        "lane_change_frequency": 71.25382262996942,
+        "temporal_correlation": 99.99999999999999
+      },
+      "simulation": {
+        "station_flow": [
+          [
+            108,
+            117,
+            126
+          ],
+          [
+            116,
+            135,
+            123
+          ],
+          [
+            113,
+            118,
+            112
+          ],
+          [
+            74,
+            55,
+            82
+          ],
+          [
+            95,
+            78,
+            87
+          ],
+          [
+            153,
+            157,
+            147
+          ]
+        ],
+        "station_flow_series": [
+          659,
+          660,
+          677
+        ],
+        "mean_speed_m_s": 9.684467978436853,
+        "headway_samples": 1990,
+        "lane_changes_per_second": 0.9355555555555556
+      },
+      "tripinfo": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_00\\run_20261122_011650_tripinfo.xml",
+      "fcd": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_00\\run_20261122_011650_fcd.xml",
+      "log": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_00\\run_20261122_011650.log",
+      "output_dir": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_00",
+      "runtime_seconds": 14.296999999998661,
+      "asset_hashes": {
+        "network.net.xml": "83215d982e6c7a1950e6d4f63ce3dfabc279de8c0d00f9e16b9da008c62d3028",
+        "routes.rou.xml": "c0646a40fb65436ac0f76791fa99fdc68bc3eeb6b536c26e4c4690d9061c0ce6",
+        "boundary.add.xml": "9c6e09ab16b63642664f319b090b51fc8ca0e20f928a683a63a26573fe303e9f"
+      }
+    },
+    {
+      "number": 1,
+      "status": "COMPLETE",
+      "dataset": "ngsim_i80",
+      "is_synthetic": false,
+      "scope": "boundary_conditioned_calibration",
+      "hov": true,
+      "time": "2026-11-21T19:47:19.085985+00:00",
+      "sumo_version": "1.27.1",
+      "seed": 42,
+      "parameters": {
+        "tau": 1.45,
+        "accel": 2.6,
+        "decel": 4.5,
+        "emergencyDecel": 9.0,
+        "minGap": 2.5,
+        "sigma": 0.5,
+        "lcStrategic": 1.0,
+        "lcCooperative": 1.0,
+        "lcSpeedGain": 2.0
+      },
+      "vector": {
+        "tau": 1.45,
+        "sigma": 0.5,
+        "minGap": 2.5,
+        "lcSpeedGain": 2.0,
+        "lcCooperative": 1.0,
+        "boundary_quantile": 0.85
+      },
+      "objective": 0.19554294697144914,
+      "objective_components": {
+        "flow": 0.08781779833384785,
+        "speed": 0.08814857259637628,
+        "speed_variance": 0.5555555555555556,
+        "headway": 0.22860144747885983
+      },
+      "fit_score": 75.33164228038598,
+      "fit_components": {
+        "speed_distribution": 77.38995983700956,
+        "flow_accuracy": 91.21822016661521,
+        "headway_distribution": 75.78599048144685,
+        "lane_change_frequency": 67.27828746177369,
+        "temporal_correlation": 40.61158072073887
+      },
+      "simulation": {
+        "station_flow": [
+          [
+            108,
+            116,
+            128
+          ],
+          [
+            110,
+            119,
+            118
+          ],
+          [
+            110,
+            111,
+            108
+          ],
+          [
+            96,
+            80,
+            107
+          ],
+          [
+            89,
+            92,
+            99
+          ],
+          [
+            135,
+            129,
+            132
+          ]
+        ],
+        "station_flow_series": [
+          648,
+          647,
+          692
+        ],
+        "mean_speed_m_s": 9.48024330348347,
+        "headway_samples": 1981,
+        "lane_changes_per_second": 0.4888888888888889
+      },
+      "tripinfo": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_01\\run_20261122_011704_tripinfo.xml",
+      "fcd": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_01\\run_20261122_011704_fcd.xml",
+      "log": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_01\\run_20261122_011704.log",
+      "output_dir": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_01",
+      "runtime_seconds": 14.57799999999952,
+      "asset_hashes": {
+        "network.net.xml": "83215d982e6c7a1950e6d4f63ce3dfabc279de8c0d00f9e16b9da008c62d3028",
+        "routes.rou.xml": "f89d1569e8ad550b1268fd7ead361f40f8815ece7e367a7b64b76eb9652cba27",
+        "boundary.add.xml": "761ec6c0cb50091b61bd613b8f0189d4c4b897cfce6ccf1cebdf18a0ef7c807d"
+      }
+    },
+    {
+      "number": 2,
+      "status": "COMPLETE",
+      "dataset": "ngsim_i80",
+      "is_synthetic": false,
+      "scope": "boundary_conditioned_calibration",
+      "hov": true,
+      "time": "2026-11-21T19:47:35.293203+00:00",
+      "sumo_version": "1.27.1",
+      "seed": 42,
+      "parameters": {
+        "tau": 1.45,
+        "accel": 2.6,
+        "decel": 4.5,
+        "emergencyDecel": 9.0,
+        "minGap": 2.5,
+        "sigma": 0.7,
+        "lcStrategic": 1.0,
+        "lcCooperative": 1.0,
+        "lcSpeedGain": 0.8
+      },
+      "vector": {
+        "tau": 1.45,
+        "sigma": 0.7,
+        "minGap": 2.5,
+        "lcSpeedGain": 0.8,
+        "lcCooperative": 1.0,
+        "boundary_quantile": 0.65
+      },
+      "objective": 0.19766713639899222,
+      "objective_components": {
+        "flow": 0.1033488931319248,
+        "speed": 0.06944837886208419,
+        "speed_variance": 0.5555555555555556,
+        "headway": 0.24381954376485912
+      },
+      "fit_score": 78.73768288789428,
+      "fit_components": {
+        "speed_distribution": 82.06420672153111,
+        "flow_accuracy": 89.66511068680751,
+        "headway_distribution": 74.33120274298805,
+        "lane_change_frequency": 49.2354740061162,
+        "temporal_correlation": 94.50581550218031
+      },
+      "simulation": {
+        "station_flow": [
+          [
+            108,
+            117,
+            127
+          ],
+          [
+            108,
+            100,
+            120
+          ],
+          [
+            109,
+            104,
+            107
+          ],
+          [
+            95,
+            64,
+            94
+          ],
+          [
+            97,
+            82,
+            88
+          ],
+          [
+            131,
+            127,
+            127
+          ]
+        ],
+        "station_flow_series": [
+          648,
+          594,
+          663
+        ],
+        "mean_speed_m_s": 8.41242291699948,
+        "headway_samples": 1899,
+        "lane_changes_per_second": 0.35777777777777775
+      },
+      "tripinfo": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_02\\run_20261122_011719_tripinfo.xml",
+      "fcd": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_02\\run_20261122_011719_fcd.xml",
+      "log": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_02\\run_20261122_011719.log",
+      "output_dir": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_02",
+      "runtime_seconds": 16.15600000000086,
+      "asset_hashes": {
+        "network.net.xml": "83215d982e6c7a1950e6d4f63ce3dfabc279de8c0d00f9e16b9da008c62d3028",
+        "routes.rou.xml": "aae3cb7ed399fa74073299bfc06182e514c884bd581576fd652a902c113b6487",
+        "boundary.add.xml": "20d1c7f2addb6553f1b307d8a7280f66ea02abd8666aa235535a9fc786164154"
+      }
+    },
+    {
+      "number": 3,
+      "status": "COMPLETE",
+      "dataset": "ngsim_i80",
+      "is_synthetic": false,
+      "scope": "boundary_conditioned_calibration",
+      "hov": true,
+      "time": "2026-11-21T19:47:49.536644+00:00",
+      "sumo_version": "1.27.1",
+      "seed": 42,
+      "parameters": {
+        "tau": 1.3,
+        "accel": 2.6,
+        "decel": 4.5,
+        "emergencyDecel": 9.0,
+        "minGap": 2.0,
+        "sigma": 0.5,
+        "lcStrategic": 1.0,
+        "lcCooperative": 1.0,
+        "lcSpeedGain": 1.25
+      },
+      "vector": {
+        "tau": 1.3,
+        "sigma": 0.5,
+        "minGap": 2.0,
+        "lcSpeedGain": 1.25,
+        "lcCooperative": 1.0,
+        "boundary_quantile": 0.85
+      },
+      "objective": 0.218468678354934,
+      "objective_components": {
+        "flow": 0.11748068014458342,
+        "speed": 0.10720165898750525,
+        "speed_variance": 0.6111111111111112,
+        "headway": 0.1709368637862679
+      },
+      "fit_score": 84.54086822745299,
+      "fit_components": {
+        "speed_distribution": 74.0490289778058,
+        "flow_accuracy": 88.25193198554166,
+        "headway_distribution": 81.59111204642731,
+        "lane_change_frequency": 92.96636085626912,
+        "temporal_correlation": 100.0
+      },
+      "simulation": {
+        "station_flow": [
+          [
+            109,
+            115,
+            128
+          ],
+          [
+            120,
+            128,
+            120
+          ],
+          [
+            109,
+            117,
+            96
+          ],
+          [
+            83,
+            80,
+            89
+          ],
+          [
+            91,
+            87,
+            99
+          ],
+          [
+            143,
+            142,
+            138
+          ]
+        ],
+        "station_flow_series": [
+          655,
+          669,
+          670
+        ],
+        "mean_speed_m_s": 9.850863072822214,
+        "headway_samples": 1988,
+        "lane_changes_per_second": 0.6755555555555556
+      },
+      "tripinfo": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_03\\run_20261122_011735_tripinfo.xml",
+      "fcd": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_03\\run_20261122_011735_fcd.xml",
+      "log": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_03\\run_20261122_011735.log",
+      "output_dir": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_03",
+      "runtime_seconds": 14.218000000000757,
+      "asset_hashes": {
+        "network.net.xml": "83215d982e6c7a1950e6d4f63ce3dfabc279de8c0d00f9e16b9da008c62d3028",
+        "routes.rou.xml": "0edb3612412b18cf1f93c6c9db79f71ca07aa9bc6e8e2a49f115dcab6111b650",
+        "boundary.add.xml": "761ec6c0cb50091b61bd613b8f0189d4c4b897cfce6ccf1cebdf18a0ef7c807d"
+      }
+    },
+    {
+      "number": 4,
+      "status": "COMPLETE",
+      "dataset": "ngsim_i80",
+      "is_synthetic": false,
+      "scope": "boundary_conditioned_calibration",
+      "hov": true,
+      "time": "2026-11-21T19:48:03.797172+00:00",
+      "sumo_version": "1.27.1",
+      "seed": 42,
+      "parameters": {
+        "tau": 1.7246901359878897,
+        "accel": 2.6,
+        "decel": 4.5,
+        "emergencyDecel": 9.0,
+        "minGap": 1.7709616420617322,
+        "sigma": 0.5103159860530755,
+        "lcStrategic": 1.0,
+        "lcCooperative": 0.2039193910825196,
+        "lcSpeedGain": 1.2372507810145725
+      },
+      "vector": {
+        "tau": 1.7246901359878897,
+        "sigma": 0.5103159860530755,
+        "minGap": 1.7709616420617322,
+        "lcSpeedGain": 1.2372507810145725,
+        "lcCooperative": 0.2039193910825196,
+        "boundary_quantile": 0.9253114449036739
+      },
+      "objective": 0.2042424021194096,
+      "objective_components": {
+        "flow": 0.07712161526401769,
+        "speed": 0.1095161275902752,
+        "speed_variance": 0.5555555555555556,
+        "headway": 0.2942780662560882
+      },
+      "fit_score": 77.24448454407323,
+      "fit_components": {
+        "speed_distribution": 70.77484049681775,
+        "flow_accuracy": 92.28783847359823,
+        "headway_distribution": 68.82880425011429,
+        "lane_change_frequency": 61.16207951070336,
+        "temporal_correlation": 99.99999999999999
+      },
+      "simulation": {
+        "station_flow": [
+          [
+            108,
+            115,
+            126
+          ],
+          [
+            107,
+            107,
+            112
+          ],
+          [
+            100,
+            108,
+            94
+          ],
+          [
+            101,
+            88,
+            98
+          ],
+          [
+            90,
+            100,
+            92
+          ],
+          [
+            127,
+            123,
+            121
+          ]
+        ],
+        "station_flow_series": [
+          633,
+          641,
+          643
+        ],
+        "mean_speed_m_s": 10.001372432382352,
+        "headway_samples": 1911,
+        "lane_changes_per_second": 0.4444444444444444
+      },
+      "tripinfo": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_04\\run_20261122_011749_tripinfo.xml",
+      "fcd": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_04\\run_20261122_011749_fcd.xml",
+      "log": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_04\\run_20261122_011749.log",
+      "output_dir": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_04",
+      "runtime_seconds": 14.218000000000757,
+      "asset_hashes": {
+        "network.net.xml": "83215d982e6c7a1950e6d4f63ce3dfabc279de8c0d00f9e16b9da008c62d3028",
+        "routes.rou.xml": "3bd967cb936f18b7bc07862fe9f8ed8a01063a8745ca80f7f0de5112673ffe53",
+        "boundary.add.xml": "6746d894c131af0b533f630d7cd3bc8856378e11c99a7b148511566328ea8053"
+      }
+    },
+    {
+      "number": 5,
+      "status": "COMPLETE",
+      "dataset": "ngsim_i80",
+      "is_synthetic": false,
+      "scope": "boundary_conditioned_calibration",
+      "hov": true,
+      "time": "2026-11-21T19:48:16.217671+00:00",
+      "sumo_version": "1.27.1",
+      "seed": 42,
+      "parameters": {
+        "tau": 0.5625082506562432,
+        "accel": 2.6,
+        "decel": 4.5,
+        "emergencyDecel": 9.0,
+        "minGap": 3.5175621444255833,
+        "sigma": 0.3130965003044124,
+        "lcStrategic": 1.0,
+        "lcCooperative": 0.38636638097314524,
+        "lcSpeedGain": 1.8768433161625413
+      },
+      "vector": {
+        "tau": 0.5625082506562432,
+        "sigma": 0.3130965003044124,
+        "minGap": 3.5175621444255833,
+        "lcSpeedGain": 1.8768433161625413,
+        "lcCooperative": 0.38636638097314524,
+        "boundary_quantile": 0.9092923290712698
+      },
+      "objective": 0.28585259591670026,
+      "objective_components": {
+        "flow": 0.18713628430790336,
+        "speed": 0.19557486165794752,
+        "speed_variance": 0.6111111111111112,
+        "headway": 0.3010340147393235
+      },
+      "fit_score": 60.79264307687181,
+      "fit_components": {
+        "speed_distribution": 57.800662788665335,
+        "flow_accuracy": 81.28637156920966,
+        "headway_distribution": 65.65425673984899,
+        "lane_change_frequency": 0.0,
+        "temporal_correlation": 100.0
+      },
+      "simulation": {
+        "station_flow": [
+          [
+            109,
+            116,
+            127
+          ],
+          [
+            133,
+            146,
+            143
+          ],
+          [
+            99,
+            110,
+            84
+          ],
+          [
+            76,
+            67,
+            66
+          ],
+          [
+            84,
+            89,
+            81
+          ],
+          [
+            161,
+            151,
+            152
+          ]
+        ],
+        "station_flow_series": [
+          662,
+          679,
+          653
+        ],
+        "mean_speed_m_s": 11.11501767852034,
+        "headway_samples": 1988,
+        "lane_changes_per_second": 1.8655555555555556
+      },
+      "tripinfo": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_05\\run_20261122_011804_tripinfo.xml",
+      "fcd": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_05\\run_20261122_011804_fcd.xml",
+      "log": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_05\\run_20261122_011804.log",
+      "output_dir": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_05",
+      "runtime_seconds": 12.375,
+      "asset_hashes": {
+        "network.net.xml": "83215d982e6c7a1950e6d4f63ce3dfabc279de8c0d00f9e16b9da008c62d3028",
+        "routes.rou.xml": "ed888e967308b8c221c46d64d11da2f55246c2eaf9c18efb07eec0fc4c5c7aff",
+        "boundary.add.xml": "c66fb6ed637b0219e02763de7aecf6b814f024be9726918e0b4defc5dcbbd428"
+      }
+    },
+    {
+      "number": 6,
+      "status": "COMPLETE",
+      "dataset": "ngsim_i80",
+      "is_synthetic": false,
+      "scope": "boundary_conditioned_calibration",
+      "hov": true,
+      "time": "2026-11-21T19:48:28.284606+00:00",
+      "sumo_version": "1.27.1",
+      "seed": 42,
+      "parameters": {
+        "tau": 2.9084897751160987,
+        "accel": 2.6,
+        "decel": 4.5,
+        "emergencyDecel": 9.0,
+        "minGap": 3.181207455442199,
+        "sigma": 0.5237106282668322,
+        "lcStrategic": 1.0,
+        "lcCooperative": 0.5631787591935824,
+        "lcSpeedGain": 0.9624923430598
+      },
+      "vector": {
+        "tau": 2.9084897751160987,
+        "sigma": 0.5237106282668322,
+        "minGap": 3.181207455442199,
+        "lcSpeedGain": 0.9624923430598,
+        "lcCooperative": 0.5631787591935824,
+        "boundary_quantile": 0.8748120808088655
+      },
+      "objective": 0.3341513074509066,
+      "objective_components": {
+        "flow": 0.3213958499428842,
+        "speed": 0.09592152934639689,
+        "speed_variance": 0.5555555555555556,
+        "headway": 0.6570539755872268
+      },
+      "fit_score": 55.47948880326436,
+      "fit_components": {
+        "speed_distribution": 74.49432394078272,
+        "flow_accuracy": 67.86041500571159,
+        "headway_distribution": 31.026920388453792,
+        "lane_change_frequency": 23.70030581039755,
+        "temporal_correlation": 64.05657920351253
+      },
+      "simulation": {
+        "station_flow": [
+          [
+            89,
+            96,
+            95
+          ],
+          [
+            75,
+            72,
+            75
+          ],
+          [
+            79,
+            74,
+            68
+          ],
+          [
+            70,
+            60,
+            66
+          ],
+          [
+            75,
+            67,
+            68
+          ],
+          [
+            84,
+            84,
+            82
+          ]
+        ],
+        "station_flow_series": [
+          472,
+          453,
+          454
+        ],
+        "mean_speed_m_s": 9.25243127849945,
+        "headway_samples": 1373,
+        "lane_changes_per_second": 0.17222222222222222
+      },
+      "tripinfo": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_06\\run_20261122_011816_tripinfo.xml",
+      "fcd": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_06\\run_20261122_011816_fcd.xml",
+      "log": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_06\\run_20261122_011816.log",
+      "output_dir": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_06",
+      "runtime_seconds": 12.015999999999622,
+      "asset_hashes": {
+        "network.net.xml": "83215d982e6c7a1950e6d4f63ce3dfabc279de8c0d00f9e16b9da008c62d3028",
+        "routes.rou.xml": "c377ba0a0b57a1bcaca0a533076a54dc8f60c98b5530e6a634594ef9e98d9ebb",
+        "boundary.add.xml": "2c4c665c3889bad266b83dd267d79f5dd8f8d40b96bb328ee5c2491b42fba5d2"
+      }
+    },
+    {
+      "number": 7,
+      "status": "COMPLETE",
+      "dataset": "ngsim_i80",
+      "is_synthetic": false,
+      "scope": "boundary_conditioned_calibration",
+      "hov": true,
+      "time": "2026-11-21T19:48:41.883180+00:00",
+      "sumo_version": "1.27.1",
+      "seed": 42,
+      "parameters": {
+        "tau": 0.7698881893235349,
+        "accel": 2.6,
+        "decel": 4.5,
+        "emergencyDecel": 9.0,
+        "minGap": 1.1961951590459585,
+        "sigma": 0.021713918118358322,
+        "lcStrategic": 1.0,
+        "lcCooperative": 0.8982103647592767,
+        "lcSpeedGain": 0.3794922707573649
+      },
+      "vector": {
+        "tau": 0.7698881893235349,
+        "sigma": 0.021713918118358322,
+        "minGap": 1.1961951590459585,
+        "lcSpeedGain": 0.3794922707573649,
+        "lcCooperative": 0.8982103647592767,
+        "boundary_quantile": 0.7761332726384292
+      },
+      "objective": 0.31004206052286615,
+      "objective_components": {
+        "flow": 0.2507630325274852,
+        "speed": 0.13659064503751395,
+        "speed_variance": 0.6666666666666666,
+        "headway": 0.3542632066728452
+      },
+      "fit_score": 65.31469098724193,
+      "fit_components": {
+        "speed_distribution": 67.97610287384965,
+        "flow_accuracy": 74.92369674725148,
+        "headway_distribution": 60.427156755590985,
+        "lane_change_frequency": 27.37003058103975,
+        "temporal_correlation": 100.0
+      },
+      "simulation": {
+        "station_flow": [
+          [
+            109,
+            116,
+            126
+          ],
+          [
+            109,
+            146,
+            117
+          ],
+          [
+            108,
+            123,
+            100
+          ],
+          [
+            56,
+            42,
+            65
+          ],
+          [
+            90,
+            64,
+            87
+          ],
+          [
+            191,
+            180,
+            169
+          ]
+        ],
+        "station_flow_series": [
+          663,
+          671,
+          664
+        ],
+        "mean_speed_m_s": 10.256464748940168,
+        "headway_samples": 1992,
+        "lane_changes_per_second": 1.2544444444444445
+      },
+      "tripinfo": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_07\\run_20261122_011828_tripinfo.xml",
+      "fcd": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_07\\run_20261122_011828_fcd.xml",
+      "log": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_07\\run_20261122_011828.log",
+      "output_dir": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_07",
+      "runtime_seconds": 13.561999999999898,
+      "asset_hashes": {
+        "network.net.xml": "83215d982e6c7a1950e6d4f63ce3dfabc279de8c0d00f9e16b9da008c62d3028",
+        "routes.rou.xml": "c6fd4d0f20a5c44408d44805bc4946f9a5df311f3897440b5c13366bcdd79588",
+        "boundary.add.xml": "4c009de16d4b6e24b9a5ab24d082c7abcba82f32cd4b7359ee58cbb55bae080d"
+      }
+    },
+    {
+      "number": 8,
+      "status": "COMPLETE",
+      "dataset": "ngsim_i80",
+      "is_synthetic": false,
+      "scope": "boundary_conditioned_calibration",
+      "hov": true,
+      "time": "2026-11-21T19:48:56.117914+00:00",
+      "sumo_version": "1.27.1",
+      "seed": 42,
+      "parameters": {
+        "tau": 1.0812643929938808,
+        "accel": 2.6,
+        "decel": 4.5,
+        "emergencyDecel": 9.0,
+        "minGap": 1.778394281050579,
+        "sigma": 0.9298014348822898,
+        "lcStrategic": 1.0,
+        "lcCooperative": 0.3640810418665249,
+        "lcSpeedGain": 1.7751314805299434
+      },
+      "vector": {
+        "tau": 1.0812643929938808,
+        "sigma": 0.9298014348822898,
+        "minGap": 1.778394281050579,
+        "lcSpeedGain": 1.7751314805299434,
+        "lcCooperative": 0.3640810418665249,
+        "boundary_quantile": 0.8385959339887042
+      },
+      "objective": 0.23645344944970223,
+      "objective_components": {
+        "flow": 0.1470027994278811,
+        "speed": 0.11071158108067142,
+        "speed_variance": 0.6111111111111112,
+        "headway": 0.2221663313212609
+      },
+      "fit_score": 75.41325045513385,
+      "fit_components": {
+        "speed_distribution": 72.18603051959408,
+        "flow_accuracy": 85.29972005721189,
+        "headway_distribution": 75.23595092017612,
+        "lane_change_frequency": 49.2354740061162,
+        "temporal_correlation": 100.0
+      },
+      "simulation": {
+        "station_flow": [
+          [
+            110,
+            116,
+            127
+          ],
+          [
+            120,
+            138,
+            125
+          ],
+          [
+            115,
+            115,
+            105
+          ],
+          [
+            83,
+            70,
+            80
+          ],
+          [
+            88,
+            82,
+            89
+          ],
+          [
+            143,
+            148,
+            140
+          ]
+        ],
+        "station_flow_series": [
+          659,
+          669,
+          666
+        ],
+        "mean_speed_m_s": 9.926853691660785,
+        "headway_samples": 1988,
+        "lane_changes_per_second": 1.0955555555555556
+      },
+      "tripinfo": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_08\\run_20261122_011842_tripinfo.xml",
+      "fcd": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_08\\run_20261122_011842_fcd.xml",
+      "log": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_08\\run_20261122_011842.log",
+      "output_dir": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_08",
+      "runtime_seconds": 14.186999999999898,
+      "asset_hashes": {
+        "network.net.xml": "83215d982e6c7a1950e6d4f63ce3dfabc279de8c0d00f9e16b9da008c62d3028",
+        "routes.rou.xml": "45cd24247381b422d1bc44a5dbc047a78d669d638ec1021b0dd7751f5755f450",
+        "boundary.add.xml": "47cd390bd4e6760d7ea1ba1e662f918225d39f55523434435133658e8e14ed79"
+      }
+    },
+    {
+      "number": 9,
+      "status": "COMPLETE",
+      "dataset": "ngsim_i80",
+      "is_synthetic": false,
+      "scope": "boundary_conditioned_calibration",
+      "hov": true,
+      "time": "2026-11-21T19:49:12.009254+00:00",
+      "sumo_version": "1.27.1",
+      "seed": 42,
+      "parameters": {
+        "tau": 1.966791259325448,
+        "accel": 2.6,
+        "decel": 4.5,
+        "emergencyDecel": 9.0,
+        "minGap": 1.0357729367313318,
+        "sigma": 0.47700994301881283,
+        "lcStrategic": 1.0,
+        "lcCooperative": 0.8900950340667523,
+        "lcSpeedGain": 0.9758710749515594
+      },
+      "vector": {
+        "tau": 1.966791259325448,
+        "sigma": 0.47700994301881283,
+        "minGap": 1.0357729367313318,
+        "lcSpeedGain": 0.9758710749515594,
+        "lcCooperative": 0.8900950340667523,
+        "boundary_quantile": 0.6855287492281037
+      },
+      "objective": 0.22089162599855883,
+      "objective_components": {
+        "flow": 0.12258734339452465,
+        "speed": 0.07250287622133156,
+        "speed_variance": 0.5555555555555556,
+        "headway": 0.3899471466323834
+      },
+      "fit_score": 72.81782730184035,
+      "fit_components": {
+        "speed_distribution": 78.05552569129577,
+        "flow_accuracy": 87.74126566054754,
+        "headway_distribution": 58.74814114407037,
+        "lane_change_frequency": 40.978593272171246,
+        "temporal_correlation": 95.69435959674979
+      },
+      "simulation": {
+        "station_flow": [
+          [
+            104,
+            118,
+            123
+          ],
+          [
+            104,
+            95,
+            109
+          ],
+          [
+            102,
+            96,
+            105
+          ],
+          [
+            94,
+            69,
+            88
+          ],
+          [
+            91,
+            79,
+            82
+          ],
+          [
+            116,
+            113,
+            113
+          ]
+        ],
+        "station_flow_series": [
+          611,
+          570,
+          620
+        ],
+        "mean_speed_m_s": 8.276784649010498,
+        "headway_samples": 1795,
+        "lane_changes_per_second": 0.29777777777777775
+      },
+      "tripinfo": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_09\\run_20261122_011856_tripinfo.xml",
+      "fcd": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_09\\run_20261122_011856_fcd.xml",
+      "log": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_09\\run_20261122_011856.log",
+      "output_dir": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_09",
+      "runtime_seconds": 15.843999999999141,
+      "asset_hashes": {
+        "network.net.xml": "83215d982e6c7a1950e6d4f63ce3dfabc279de8c0d00f9e16b9da008c62d3028",
+        "routes.rou.xml": "a8c4fc932521544982d4b5e10274632b36cbb66168d666f7499784dac81e7790",
+        "boundary.add.xml": "45982d2e953e2162cfbb9bba1b0dc1fb399fdf7d9531ecc8b16345d2ef2ef195"
+      }
+    },
+    {
+      "number": 10,
+      "status": "COMPLETE",
+      "dataset": "ngsim_i80",
+      "is_synthetic": false,
+      "scope": "boundary_conditioned_calibration",
+      "hov": true,
+      "time": "2026-11-21T19:49:25.609686+00:00",
+      "sumo_version": "1.27.1",
+      "seed": 42,
+      "parameters": {
+        "tau": 2.3624981616068688,
+        "accel": 2.6,
+        "decel": 4.5,
+        "emergencyDecel": 9.0,
+        "minGap": 3.251393699568249,
+        "sigma": 0.49604131216971425,
+        "lcStrategic": 1.0,
+        "lcCooperative": 0.6226933111879702,
+        "lcSpeedGain": 1.7446461966942033
+      },
+      "vector": {
+        "tau": 2.3624981616068688,
+        "sigma": 0.49604131216971425,
+        "minGap": 3.251393699568249,
+        "lcSpeedGain": 1.7446461966942033,
+        "lcCooperative": 0.6226933111879702,
+        "boundary_quantile": 0.8102914705042888
+      },
+      "objective": 0.28248553527696624,
+      "objective_components": {
+        "flow": 0.23907893781191947,
+        "speed": 0.07106008711258027,
+        "speed_variance": 0.5555555555555556,
+        "headway": 0.5442482290731318
+      },
+      "fit_score": 65.75265834942383,
+      "fit_components": {
+        "speed_distribution": 77.81430222625615,
+        "flow_accuracy": 76.09210621880806,
+        "headway_distribution": 42.52461986950161,
+        "lane_change_frequency": 32.56880733944955,
+        "temporal_correlation": 99.95096052027212
+      },
+      "simulation": {
+        "station_flow": [
+          [
+            98,
+            114,
+            107
+          ],
+          [
+            85,
+            85,
+            90
+          ],
+          [
+            86,
+            86,
+            84
+          ],
+          [
+            78,
+            63,
+            78
+          ],
+          [
+            79,
+            63,
+            67
+          ],
+          [
+            97,
+            94,
+            94
+          ]
+        ],
+        "station_flow_series": [
+          523,
+          505,
+          520
+        ],
+        "mean_speed_m_s": 8.71777703877651,
+        "headway_samples": 1542,
+        "lane_changes_per_second": 0.23666666666666666
+      },
+      "tripinfo": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_10\\run_20261122_011912_tripinfo.xml",
+      "fcd": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_10\\run_20261122_011912_fcd.xml",
+      "log": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_10\\run_20261122_011912.log",
+      "output_dir": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_10",
+      "runtime_seconds": 13.54700000000048,
+      "asset_hashes": {
+        "network.net.xml": "83215d982e6c7a1950e6d4f63ce3dfabc279de8c0d00f9e16b9da008c62d3028",
+        "routes.rou.xml": "2bd296b140001ce6b4c4b7ffcb7ea2171fe0e515807d3346fae2451629a03d42",
+        "boundary.add.xml": "cdab6d7f7385004f644ead73856ba8cdc1fd1c08a1b7751b0580dcc6d28931d5"
+      }
+    },
+    {
+      "number": 11,
+      "status": "COMPLETE",
+      "dataset": "ngsim_i80",
+      "is_synthetic": false,
+      "scope": "boundary_conditioned_calibration",
+      "hov": true,
+      "time": "2026-11-21T19:49:39.062379+00:00",
+      "sumo_version": "1.27.1",
+      "seed": 42,
+      "parameters": {
+        "tau": 1.1631852297743914,
+        "accel": 2.6,
+        "decel": 4.5,
+        "emergencyDecel": 9.0,
+        "minGap": 2.6946237714512518,
+        "sigma": 0.5253453189765961,
+        "lcStrategic": 1.0,
+        "lcCooperative": 0.753224394026472,
+        "lcSpeedGain": 1.1923054450701156
+      },
+      "vector": {
+        "tau": 1.1631852297743914,
+        "sigma": 0.5253453189765961,
+        "minGap": 2.6946237714512518,
+        "lcSpeedGain": 1.1923054450701156,
+        "lcCooperative": 0.753224394026472,
+        "boundary_quantile": 0.9262552403162363
+      },
+      "objective": 0.23163394666750287,
+      "objective_components": {
+        "flow": 0.10895001370113609,
+        "speed": 0.15771880941983704,
+        "speed_variance": 0.6111111111111112,
+        "headway": 0.18516076138875026
+      },
+      "fit_score": 78.80338129118375,
+      "fit_components": {
+        "speed_distribution": 64.47781272996232,
+        "flow_accuracy": 89.1049986298864,
+        "headway_distribution": 79.15288402774573,
+        "lane_change_frequency": 75.68807339449542,
+        "temporal_correlation": 99.99999999999999
+      },
+      "simulation": {
+        "station_flow": [
+          [
+            109,
+            116,
+            127
+          ],
+          [
+            120,
+            125,
+            120
+          ],
+          [
+            98,
+            104,
+            95
+          ],
+          [
+            85,
+            81,
+            85
+          ],
+          [
+            96,
+            110,
+            94
+          ],
+          [
+            151,
+            143,
+            139
+          ]
+        ],
+        "station_flow_series": [
+          659,
+          679,
+          660
+        ],
+        "mean_speed_m_s": 10.631343196511908,
+        "headway_samples": 1992,
+        "lane_changes_per_second": 0.9033333333333333
+      },
+      "tripinfo": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_11\\run_20261122_011926_tripinfo.xml",
+      "fcd": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_11\\run_20261122_011926_fcd.xml",
+      "log": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_11\\run_20261122_011926.log",
+      "output_dir": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_11",
+      "runtime_seconds": 13.406000000000859,
+      "asset_hashes": {
+        "network.net.xml": "83215d982e6c7a1950e6d4f63ce3dfabc279de8c0d00f9e16b9da008c62d3028",
+        "routes.rou.xml": "6e07f524a8c563fdfe2b6aa050b7f0218a7d171f12b61d26a2c6aeeabd996d12",
+        "boundary.add.xml": "06a96b325dce7947ea3856d72cad801bda28e808b3e7543912768e4d28a424e3"
+      }
+    }
+  ],
+  "confirmations": [
+    {
+      "status": "COMPLETE",
+      "dataset": "ngsim_i80",
+      "is_synthetic": false,
+      "scope": "boundary_conditioned_calibration",
+      "hov": true,
+      "time": "2026-11-21T19:49:53.413028+00:00",
+      "sumo_version": "1.27.1",
+      "seed": 43,
+      "parameters": {
+        "tau": 1.3,
+        "accel": 2.6,
+        "decel": 4.5,
+        "emergencyDecel": 9.0,
+        "minGap": 2.0,
+        "sigma": 0.5,
+        "lcStrategic": 1.0,
+        "lcCooperative": 1.0,
+        "lcSpeedGain": 1.25
+      },
+      "vector": {
+        "tau": 1.3,
+        "sigma": 0.5,
+        "minGap": 2.0,
+        "lcSpeedGain": 1.25,
+        "lcCooperative": 1.0,
+        "boundary_quantile": 0.85
+      },
+      "objective": 0.226580813988235,
+      "objective_components": {
+        "flow": 0.10802061100952548,
+        "speed": 0.10976227795853055,
+        "speed_variance": 0.6666666666666666,
+        "headway": 0.17110552863532277
+      },
+      "fit_score": 85.29527867844561,
+      "fit_components": {
+        "speed_distribution": 72.29938703415901,
+        "flow_accuracy": 89.19793889904746,
+        "headway_distribution": 81.87392591442794,
+        "lane_change_frequency": 99.54128440366972,
+        "temporal_correlation": 99.99999999999999
+      },
+      "simulation": {
+        "station_flow": [
+          [
+            109,
+            115,
+            128
+          ],
+          [
+            119,
+            122,
+            120
+          ],
+          [
+            107,
+            116,
+            101
+          ],
+          [
+            86,
+            79,
+            93
+          ],
+          [
+            89,
+            92,
+            96
+          ],
+          [
+            146,
+            140,
+            136
+          ]
+        ],
+        "station_flow_series": [
+          656,
+          664,
+          674
+        ],
+        "mean_speed_m_s": 9.883726968824796,
+        "headway_samples": 1988,
+        "lane_changes_per_second": 0.73
+      },
+      "tripinfo": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\confirm_seed43\\run_20261122_011939_tripinfo.xml",
+      "fcd": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\confirm_seed43\\run_20261122_011939_fcd.xml",
+      "log": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\confirm_seed43\\run_20261122_011939.log",
+      "output_dir": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\confirm_seed43",
+      "runtime_seconds": 14.359000000000378,
+      "asset_hashes": {
+        "network.net.xml": "83215d982e6c7a1950e6d4f63ce3dfabc279de8c0d00f9e16b9da008c62d3028",
+        "routes.rou.xml": "0edb3612412b18cf1f93c6c9db79f71ca07aa9bc6e8e2a49f115dcab6111b650",
+        "boundary.add.xml": "761ec6c0cb50091b61bd613b8f0189d4c4b897cfce6ccf1cebdf18a0ef7c807d"
+      }
+    },
+    {
+      "status": "COMPLETE",
+      "dataset": "ngsim_i80",
+      "is_synthetic": false,
+      "scope": "boundary_conditioned_calibration",
+      "hov": true,
+      "time": "2026-11-21T19:50:07.623552+00:00",
+      "sumo_version": "1.27.1",
+      "seed": 44,
+      "parameters": {
+        "tau": 1.3,
+        "accel": 2.6,
+        "decel": 4.5,
+        "emergencyDecel": 9.0,
+        "minGap": 2.0,
+        "sigma": 0.5,
+        "lcStrategic": 1.0,
+        "lcCooperative": 1.0,
+        "lcSpeedGain": 1.25
+      },
+      "vector": {
+        "tau": 1.3,
+        "sigma": 0.5,
+        "minGap": 2.0,
+        "lcSpeedGain": 1.25,
+        "lcCooperative": 1.0,
+        "boundary_quantile": 0.85
+      },
+      "objective": 0.2260453698408451,
+      "objective_components": {
+        "flow": 0.10905810773453098,
+        "speed": 0.10743885360482955,
+        "speed_variance": 0.6666666666666666,
+        "headway": 0.16857137332250455
+      },
+      "fit_score": 84.8100734061046,
+      "fit_components": {
+        "speed_distribution": 73.7078216354151,
+        "flow_accuracy": 89.0941892265469,
+        "headway_distribution": 81.4786962093544,
+        "lane_change_frequency": 94.18960244648318,
+        "temporal_correlation": 99.99999999999999
+      },
+      "simulation": {
+        "station_flow": [
+          [
+            109,
+            115,
+            128
+          ],
+          [
+            113,
+            122,
+            126
+          ],
+          [
+            110,
+            113,
+            100
+          ],
+          [
+            84,
+            77,
+            92
+          ],
+          [
+            95,
+            92,
+            98
+          ],
+          [
+            147,
+            143,
+            131
+          ]
+        ],
+        "station_flow_series": [
+          658,
+          662,
+          675
+        ],
+        "mean_speed_m_s": 9.834721871749176,
+        "headway_samples": 1989,
+        "lane_changes_per_second": 0.6844444444444444
+      },
+      "tripinfo": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\confirm_seed44\\run_20261122_011953_tripinfo.xml",
+      "fcd": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\confirm_seed44\\run_20261122_011953_fcd.xml",
+      "log": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\confirm_seed44\\run_20261122_011953.log",
+      "output_dir": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\confirm_seed44",
+      "runtime_seconds": 14.186999999999898,
+      "asset_hashes": {
+        "network.net.xml": "83215d982e6c7a1950e6d4f63ce3dfabc279de8c0d00f9e16b9da008c62d3028",
+        "routes.rou.xml": "0edb3612412b18cf1f93c6c9db79f71ca07aa9bc6e8e2a49f115dcab6111b650",
+        "boundary.add.xml": "761ec6c0cb50091b61bd613b8f0189d4c4b897cfce6ccf1cebdf18a0ef7c807d"
+      }
+    }
+  ],
+  "observed": {
+    "station_flow": [
+      [
+        114,
+        117,
+        126
+      ],
+      [
+        129,
+        113,
+        122
+      ],
+      [
+        104,
+        95,
+        100
+      ],
+      [
+        108,
+        101,
+        109
+      ],
+      [
+        116,
+        103,
+        107
+      ],
+      [
+        121,
+        126,
+        123
+      ]
+    ],
+    "station_flow_series": [
+      692,
+      655,
+      687
+    ],
+    "mean_speed_m_s": 8.662833339461992,
+    "headway_samples": 2028,
+    "lane_changes_per_second": 0.7266666666666667
+  },
+  "planned_trials": 12,
+  "best_by_fit": {
+    "number": 3,
+    "status": "COMPLETE",
+    "dataset": "ngsim_i80",
+    "is_synthetic": false,
+    "scope": "boundary_conditioned_calibration",
+    "hov": true,
+    "time": "2026-11-21T19:47:49.536644+00:00",
+    "sumo_version": "1.27.1",
+    "seed": 42,
+    "parameters": {
+      "tau": 1.3,
+      "accel": 2.6,
+      "decel": 4.5,
+      "emergencyDecel": 9.0,
+      "minGap": 2.0,
+      "sigma": 0.5,
+      "lcStrategic": 1.0,
+      "lcCooperative": 1.0,
+      "lcSpeedGain": 1.25
+    },
+    "vector": {
+      "tau": 1.3,
+      "sigma": 0.5,
+      "minGap": 2.0,
+      "lcSpeedGain": 1.25,
+      "lcCooperative": 1.0,
+      "boundary_quantile": 0.85
+    },
+    "objective": 0.218468678354934,
+    "objective_components": {
+      "flow": 0.11748068014458342,
+      "speed": 0.10720165898750525,
+      "speed_variance": 0.6111111111111112,
+      "headway": 0.1709368637862679
+    },
+    "fit_score": 84.54086822745299,
+    "fit_components": {
+      "speed_distribution": 74.0490289778058,
+      "flow_accuracy": 88.25193198554166,
+      "headway_distribution": 81.59111204642731,
+      "lane_change_frequency": 92.96636085626912,
+      "temporal_correlation": 100.0
+    },
+    "simulation": {
+      "station_flow": [
+        [
+          109,
+          115,
+          128
+        ],
+        [
+          120,
+          128,
+          120
+        ],
+        [
+          109,
+          117,
+          96
+        ],
+        [
+          83,
+          80,
+          89
+        ],
+        [
+          91,
+          87,
+          99
+        ],
+        [
+          143,
+          142,
+          138
+        ]
+      ],
+      "station_flow_series": [
+        655,
+        669,
+        670
+      ],
+      "mean_speed_m_s": 9.850863072822214,
+      "headway_samples": 1988,
+      "lane_changes_per_second": 0.6755555555555556
+    },
+    "tripinfo": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_03\\run_20261122_011735_tripinfo.xml",
+    "fcd": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_03\\run_20261122_011735_fcd.xml",
+    "log": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_03\\run_20261122_011735.log",
+    "output_dir": "results\\ngsim_i80\\boundary_calibration\\b7d2899906f5\\trial_03",
+    "runtime_seconds": 14.218000000000757,
+    "asset_hashes": {
+      "network.net.xml": "83215d982e6c7a1950e6d4f63ce3dfabc279de8c0d00f9e16b9da008c62d3028",
+      "routes.rou.xml": "0edb3612412b18cf1f93c6c9db79f71ca07aa9bc6e8e2a49f115dcab6111b650",
+      "boundary.add.xml": "761ec6c0cb50091b61bd613b8f0189d4c4b897cfce6ccf1cebdf18a0ef7c807d"
+    }
+  },
+  "average_across_seeds": 84.8820734373344
+}

@@ -1,0 +1,95 @@
+Loading net-file from 'results\ngsim_i80\av_stability\runs\reference_b_25_45\network.net.xml' ... done (13ms).
+Loading additional-files from 'results\ngsim_i80\av_stability\runs\reference_b_25_45\boundary.add.xml' ... done (4ms).
+Loading route-files incrementally from 'results\ngsim_i80\av_stability\runs\reference_b_25_45\routes.rou.xml'
+Loading done.
+Simulation version 1.27.1 started via libsumo with time: 0.00.
+Warning: Choosing new speed factor 1.49 for vehicle 'i80_377' to match departure speed 18.44 (max 18.32).
+Warning: Choosing new speed factor 1.49 for vehicle 'i80_384' to match departure speed 18.44 (max 15.93).
+Warning: Choosing new speed factor 1.31 for vehicle 'i80_419' to match departure speed 16.24 (max 14.72).
+Warning: Choosing new speed factor 1.49 for vehicle 'i80_441' to match departure speed 18.44 (max 15.97).
+Warning: Choosing new speed factor 1.49 for vehicle 'i80_452' to match departure speed 18.44 (max 15.91).
+Warning: Choosing new speed factor 1.49 for vehicle 'i80_453' to match departure speed 18.44 (max 17.72).
+Warning: Choosing new speed factor 1.49 for vehicle 'i80_476' to match departure speed 18.44 (max 18.31).
+Warning: Choosing new speed factor 1.49 for vehicle 'i80_478' to match departure speed 18.44 (max 17.61).
+Warning: Choosing new speed factor 1.49 for vehicle 'i80_496' to match departure speed 18.44 (max 17.63).
+Warning: Choosing new speed factor 2.29 for vehicle 'i80_506' to match departure speed 22.91 (max 22.88).
+Warning: Choosing new speed factor 2.29 for vehicle 'i80_513' to match departure speed 22.91 (max 20.49).
+Warning: Choosing new speed factor 2.29 for vehicle 'i80_526' to match departure speed 22.91 (max 21.13).
+Warning: Choosing new speed factor 2.25 for vehicle 'i80_539' to match departure speed 22.57 (max 21.33).
+Warning: Choosing new speed factor 2.29 for vehicle 'i80_547' to match departure speed 22.91 (max 20.19).
+Warning: Choosing new speed factor 2.29 for vehicle 'i80_564' to match departure speed 22.91 (max 21.80).
+Warning: Choosing new speed factor 2.15 for vehicle 'i80_613' to match departure speed 21.57 (max 20.75).
+Warning: Choosing new speed factor 2.29 for vehicle 'i80_657' to match departure speed 22.91 (max 20.47).
+Warning: Choosing new speed factor 1.38 for vehicle 'i80_767' to match departure speed 17.89 (max 15.76).
+Warning: Choosing new speed factor 1.38 for vehicle 'i80_776' to match departure speed 17.89 (max 16.70).
+Warning: Choosing new speed factor 1.38 for vehicle 'i80_784' to match departure speed 17.89 (max 11.59).
+Warning: Choosing new speed factor 1.38 for vehicle 'i80_807' to match departure speed 17.89 (max 17.53).
+Warning: Choosing new speed factor 1.38 for vehicle 'i80_833' to match departure speed 17.89 (max 17.22).
+Warning: Choosing new speed factor 1.22 for vehicle 'i80_877' to match departure speed 19.10 (max 15.20).
+Warning: Choosing new speed factor 1.26 for vehicle 'i80_891' to match departure speed 16.42 (max 16.42).
+Warning: Choosing new speed factor 1.38 for vehicle 'i80_910' to match departure speed 17.89 (max 16.73).
+Warning: Choosing new speed factor 1.38 for vehicle 'i80_932' to match departure speed 17.89 (max 16.42).
+Warning: Choosing new speed factor 1.28 for vehicle 'i80_915' to match departure speed 20.01 (max 11.80).
+Warning: Choosing new speed factor 1.46 for vehicle 'i80_1168' to match departure speed 19.93 (max 19.84).
+Warning: Choosing new speed factor 1.44 for vehicle 'i80_1182' to match departure speed 19.67 (max 19.06).
+Warning: Choosing new speed factor 1.46 for vehicle 'i80_1201' to match departure speed 19.93 (max 19.18).
+Warning: Choosing new speed factor 1.46 for vehicle 'i80_1230' to match departure speed 19.93 (max 19.03).
+Warning: Choosing new speed factor 1.83 for vehicle 'i80_1255' to match departure speed 21.16 (max 19.62).
+Warning: Choosing new speed factor 1.80 for vehicle 'i80_1297' to match departure speed 20.76 (max 20.16).
+Warning: Choosing new speed factor 1.60 for vehicle 'i80_1331' to match departure speed 18.45 (max 18.09).
+Warning: Choosing new speed factor 1.65 for vehicle 'i80_1349' to match departure speed 19.06 (max 18.70).
+Warning: Choosing new speed factor 1.15 for vehicle 'i80_1374' to match departure speed 17.94 (max 16.33).
+Warning: Choosing new speed factor 1.29 for vehicle 'i80_1396' to match departure speed 14.79 (max 13.59).
+Warning: Choosing new speed factor 1.74 for vehicle 'i80_1376' to match departure speed 20.12 (max 19.15).
+Warning: Choosing new speed factor 1.83 for vehicle 'i80_1389' to match departure speed 21.16 (max 20.70).
+Warning: Choosing new speed factor 1.98 for vehicle 'i80_1440' to match departure speed 21.72 (max 21.14).
+Warning: Choosing new speed factor 1.98 for vehicle 'i80_1452' to match departure speed 21.72 (max 20.33).
+Warning: Choosing new speed factor 1.98 for vehicle 'i80_1472' to match departure speed 21.72 (max 18.10).
+Warning: Choosing new speed factor 1.90 for vehicle 'i80_1494' to match departure speed 20.88 (max 20.34).
+Warning: Choosing new speed factor 1.98 for vehicle 'i80_1515' to match departure speed 21.72 (max 17.90).
+Warning: Choosing new speed factor 1.98 for vehicle 'i80_1540' to match departure speed 21.72 (max 18.36).
+Warning: Choosing new speed factor 1.91 for vehicle 'i80_1543' to match departure speed 20.95 (max 18.81).
+Warning: Choosing new speed factor 1.96 for vehicle 'i80_1567' to match departure speed 21.48 (max 21.23).
+Warning: Choosing new speed factor 1.88 for vehicle 'i80_1605' to match departure speed 19.97 (max 18.84).
+Warning: Choosing new speed factor 2.15 for vehicle 'i80_1640' to match departure speed 22.90 (max 22.33).
+Warning: Choosing new speed factor 1.23 for vehicle 'i80_1707' to match departure speed 10.64 (max 9.42).
+Warning: Choosing new speed factor 2.15 for vehicle 'i80_1644' to match departure speed 22.90 (max 22.01).
+Warning: Choosing new speed factor 2.15 for vehicle 'i80_1705' to match departure speed 22.90 (max 22.84).
+Warning: Choosing new speed factor 2.13 for vehicle 'i80_1712' to match departure speed 22.70 (max 18.12).
+Warning: Choosing new speed factor 1.82 for vehicle 'i80_1719' to match departure speed 19.42 (max 18.13).
+Warning: Choosing new speed factor 1.21 for vehicle 'i80_1794' to match departure speed 9.18 (max 9.03).
+Warning: Choosing new speed factor 1.21 for vehicle 'i80_1793' to match departure speed 9.56 (max 7.42).
+Warning: Choosing new speed factor 2.55 for vehicle 'i80_1760' to match departure speed 20.11 (max 18.40).
+Warning: Choosing new speed factor 2.24 for vehicle 'i80_1775' to match departure speed 17.69 (max 17.17).
+Warning: Choosing new speed factor 2.55 for vehicle 'i80_1823' to match departure speed 20.11 (max 20.10).
+Warning: Choosing new speed factor 2.52 for vehicle 'i80_1880' to match departure speed 19.85 (max 18.96).
+Warning: Choosing new speed factor 2.55 for vehicle 'i80_1881' to match departure speed 20.11 (max 17.68).
+Warning: Choosing new speed factor 2.53 for vehicle 'i80_1903' to match departure speed 19.93 (max 16.76).
+Warning: Choosing new speed factor 1.45 for vehicle 'i80_2183' to match departure speed 16.81 (max 16.48).
+Warning: Choosing new speed factor 1.40 for vehicle 'i80_3353' to match departure speed 16.19 (max 15.36).
+Warning: Choosing new speed factor 1.43 for vehicle 'i80_2209' to match departure speed 16.61 (max 13.49).
+Warning: Choosing new speed factor 1.45 for vehicle 'i80_2238' to match departure speed 16.81 (max 15.30).
+Warning: Choosing new speed factor 1.45 for vehicle 'i80_2250' to match departure speed 16.81 (max 14.99).
+Warning: Choosing new speed factor 1.31 for vehicle 'i80_2288' to match departure speed 15.20 (max 14.85).
+Warning: Choosing new speed factor 1.44 for vehicle 'i80_2463' to match departure speed 17.31 (max 16.01).
+Warning: Choosing new speed factor 1.39 for vehicle 'i80_2776' to match departure speed 16.63 (max 16.14).
+Warning: Choosing new speed factor 1.37 for vehicle 'i80_2783' to match departure speed 16.44 (max 15.49).
+Warning: Choosing new speed factor 1.44 for vehicle 'i80_2794' to match departure speed 17.31 (max 17.12).
+Warning: Choosing new speed factor 2.16 for vehicle 'i80_3132' to match departure speed 16.99 (max 14.32).
+Warning: Choosing new speed factor 1.20 for vehicle 'i80_3188' to match departure speed 9.49 (max 7.84).
+Warning: Choosing new speed factor 1.78 for vehicle 'i80_3151' to match departure speed 14.02 (max 13.75).
+Warning: Choosing new speed factor 2.04 for vehicle 'i80_3162' to match departure speed 16.05 (max 15.90).
+Warning: Choosing new speed factor 1.46 for vehicle 'i80_3178' to match departure speed 17.54 (max 17.52).
+Warning: Choosing new speed factor 1.37 for vehicle 'i80_3227' to match departure speed 16.55 (max 15.41).
+Warning: Choosing new speed factor 1.59 for vehicle 'i80_3317' to match departure speed 19.19 (max 18.22).
+Warning: Choosing new speed factor 1.44 for vehicle 'i80_3327' to match departure speed 17.32 (max 17.21).
+Simulation ended at time: 960.00.
+Reason: Libsumo requested termination.
+Performance:
+ Duration: 14.29s
+ Real time factor: 67.1892
+ UPS: 79185.820269
+Vehicles:
+ Inserted: 2052
+ Running: 59
+ Waiting: 0
