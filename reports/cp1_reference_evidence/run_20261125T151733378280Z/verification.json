@@ -1,0 +1,83 @@
+{
+  "evidence_id": "E-CP1-REF-001",
+  "scope": "Calibration-period reference assets; no tuning or holdout access",
+  "status": "PASS",
+  "checks": {
+    "observed_source_digest_matches_previously_verified_replay": true,
+    "archive_integrity": true,
+    "calibration_only": true,
+    "expected_counts_from_frozen_demand": true,
+    "expected_assignments": true,
+    "expected_step_count": true,
+    "every_completed_trip_attribute_matches_archive": true,
+    "metrics_match_archived_oracle": true,
+    "safety_telemetry_matches_archived_oracle": true
+  },
+  "started_utc": "2026-11-25T15:17:33.378280+00:00",
+  "ended_utc": "2026-11-25T15:21:58.324667+00:00",
+  "elapsed_seconds": 264.94626269999935,
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "repository_commit": "b597de8e822876e1e230773a19f13ef6787baa6c",
+  "source_sha256": "2cadd9a29c080ee3045c6bcf6a978449e94da30b483667bec3ae30bd180f3d91",
+  "split_sha256": "53299c591e22992aa891738acc5b49b36af1e1d2ac160e8ba47b03acef9fda70",
+  "calibration_report_sha256": "09eda1537c99a98b2a363e73ed262fde43bef52e0460dea3356c81dd02e6af02",
+  "selected_parameters": {
+    "tau": 1.3,
+    "sigma": 0.5,
+    "minGap": 2.0,
+    "lcSpeedGain": 1.25,
+    "lcCooperative": 1.0,
+    "boundary_quantile": 0.85
+  },
+  "calibration_asset_sha256": {
+    "i80.sumocfg": "b5e4a8cf7a18c4c884b4d67093ddb7f5e2aad5d0cb8a390e060fce7d96d17376",
+    "routes.rou.xml": "0edb3612412b18cf1f93c6c9db79f71ca07aa9bc6e8e2a49f115dcab6111b650",
+    "network.net.xml": "83215d982e6c7a1950e6d4f63ce3dfabc279de8c0d00f9e16b9da008c62d3028",
+    "boundary.add.xml": "761ec6c0cb50091b61bd613b8f0189d4c4b897cfce6ccf1cebdf18a0ef7c807d"
+  },
+  "oracle_manifest_sha256": "1c8d5a14ebb5afa90a3ebe54988cdabc46bd70e6db1d71235b416bc1f3879ddd",
+  "oracle_trip_count": 1993,
+  "actual_trip_count": 1993,
+  "calibration_window_ms": [
+    1113433140000,
+    1113434100000
+  ],
+  "assessed_simulation_seconds": [
+    60,
+    960
+  ],
+  "actual": {
+    "id": "reference_b_25_45",
+    "dataset": "ngsim_i80",
+    "status": "COMPLETE",
+    "calibration": "reference",
+    "approach": "b",
+    "penetration": 25,
+    "seed": 45,
+    "steps": 9600,
+    "sumo_version": "SUMO 1.27.1",
+    "vehicles_av": 513,
+    "vehicles_human": 1539,
+    "metrics": {
+      "traffic": {
+        "throughput": {
+          "value": 7920.0
+        },
+        "delay": {
+          "value": 9.382449494949494
+        },
+        "violation_rate": {
+          "value": 10.504794463634525
+        }
+      }
+    },
+    "output_hashes": {
+      "reports\\cp1_reference_evidence\\run_20261125T151733378280Z\\runs\\reference_b_25_45\\tripinfo.xml": "9629d86befa4efa322afcb11d3260736ecc1a4b7c6886a889c2bd15aa09e9712",
+      "reports\\cp1_reference_evidence\\run_20261125T151733378280Z\\runs\\reference_b_25_45\\collisions.xml": "472ca6bcdce672259bce25072bdd3116145a09511d2d88fe826e41d83bf5896d",
+      "reports\\cp1_reference_evidence\\run_20261125T151733378280Z\\runs\\reference_b_25_45\\sumo.log": "55ebf4b2558bbccfc8744ef194d4926f0cd15cd5125cef422b68e410152f3cab",
+      "reports\\cp1_reference_evidence\\run_20261125T151733378280Z\\runs\\reference_b_25_45\\safety_events.json": "fe62669ac617775acfc298935163f54d9e136941a3044fbb16a598e98da36716"
+    }
+  },
+  "run_directory": "reports\\cp1_reference_evidence\\run_20261125T151733378280Z\\runs\\reference_b_25_45"
+}

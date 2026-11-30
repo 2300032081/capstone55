@@ -1,0 +1,122 @@
+{
+  "evidence_id": "E-CP1-KPI-001",
+  "scope": "Read-only archive reconciliation; no SUMO, observed target reads, tuning or new acceptance run.",
+  "status": "PASS",
+  "calibration": {
+    "mean": 84.8820734373344,
+    "conditions": [
+      {
+        "seed": 42,
+        "value": 84.54086822745299,
+        "components": {
+          "speed_distribution": 74.0490289778058,
+          "flow_accuracy": 88.25193198554166,
+          "headway_distribution": 81.59111204642731,
+          "lane_change_frequency": 92.96636085626912,
+          "temporal_correlation": 100.0
+        }
+      },
+      {
+        "seed": 43,
+        "value": 85.29527867844561,
+        "components": {
+          "speed_distribution": 72.29938703415901,
+          "flow_accuracy": 89.19793889904746,
+          "headway_distribution": 81.87392591442794,
+          "lane_change_frequency": 99.54128440366972,
+          "temporal_correlation": 99.99999999999999
+        }
+      },
+      {
+        "seed": 44,
+        "value": 84.8100734061046,
+        "components": {
+          "speed_distribution": 73.7078216354151,
+          "flow_accuracy": 89.0941892265469,
+          "headway_distribution": 81.4786962093544,
+          "lane_change_frequency": 94.18960244648318,
+          "temporal_correlation": 99.99999999999999
+        }
+      }
+    ]
+  },
+  "historical_agreement": {
+    "status": "FAIL",
+    "baseline_percent": 0.0,
+    "target_percent": 3.0,
+    "calibrated_percent": 0.0,
+    "gain_pp": 0.0
+  },
+  "recovery_oracle": {
+    "baseline_percent": 0.0,
+    "av_percent": 77.77777777777777,
+    "gain_pp": 77.77777777777777,
+    "by_fault_and_penetration": [
+      {
+        "fault": "communication_loss",
+        "penetration": 0,
+        "outcomes": {
+          "False": 3
+        }
+      },
+      {
+        "fault": "communication_loss",
+        "penetration": 25,
+        "outcomes": {
+          "True": 2,
+          "False": 1
+        }
+      },
+      {
+        "fault": "localization_error",
+        "penetration": 0,
+        "outcomes": {
+          "False": 3
+        }
+      },
+      {
+        "fault": "localization_error",
+        "penetration": 25,
+        "outcomes": {
+          "True": 2,
+          "False": 1
+        }
+      },
+      {
+        "fault": "sensor_dropout",
+        "penetration": 0,
+        "outcomes": {
+          "False": 3
+        }
+      },
+      {
+        "fault": "sensor_dropout",
+        "penetration": 25,
+        "outcomes": {
+          "True": 3
+        }
+      }
+    ],
+    "successful": {
+      "baseline": 0,
+      "av": 7
+    }
+  },
+  "historical_safety": {
+    "events": 5,
+    "vehicle_km": 1284.169079803798,
+    "rate_per_1000_vehicle_km": 3.8935682836748615,
+    "trigger_counts": {
+      "emergency_braking": 4,
+      "critical_ttc": 1
+    }
+  },
+  "fresh_safety": {
+    "events": 10,
+    "vehicle_km": 951.9462788746586,
+    "rate_per_1000_vehicle_km": 10.504794463634525,
+    "control_event_counts": {
+      "HV": 10
+    }
+  }
+}

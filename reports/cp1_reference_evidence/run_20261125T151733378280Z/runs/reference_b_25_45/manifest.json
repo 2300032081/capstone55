@@ -1,0 +1,32 @@
+{
+  "id": "reference_b_25_45",
+  "dataset": "ngsim_i80",
+  "status": "COMPLETE",
+  "calibration": "reference",
+  "approach": "b",
+  "penetration": 25,
+  "seed": 45,
+  "steps": 9600,
+  "sumo_version": "SUMO 1.27.1",
+  "vehicles_av": 513,
+  "vehicles_human": 1539,
+  "metrics": {
+    "traffic": {
+      "throughput": {
+        "value": 7920.0
+      },
+      "delay": {
+        "value": 9.382449494949494
+      },
+      "violation_rate": {
+        "value": 10.504794463634525
+      }
+    }
+  },
+  "output_hashes": {
+    "reports\\cp1_reference_evidence\\run_20261125T151733378280Z\\runs\\reference_b_25_45\\tripinfo.xml": "9629d86befa4efa322afcb11d3260736ecc1a4b7c6886a889c2bd15aa09e9712",
+    "reports\\cp1_reference_evidence\\run_20261125T151733378280Z\\runs\\reference_b_25_45\\collisions.xml": "472ca6bcdce672259bce25072bdd3116145a09511d2d88fe826e41d83bf5896d",
+    "reports\\cp1_reference_evidence\\run_20261125T151733378280Z\\runs\\reference_b_25_45\\sumo.log": "55ebf4b2558bbccfc8744ef194d4926f0cd15cd5125cef422b68e410152f3cab",
+    "reports\\cp1_reference_evidence\\run_20261125T151733378280Z\\runs\\reference_b_25_45\\safety_events.json": "fe62669ac617775acfc298935163f54d9e136941a3044fbb16a598e98da36716"
+  }
+}

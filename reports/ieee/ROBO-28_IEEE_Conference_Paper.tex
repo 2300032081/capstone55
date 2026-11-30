@@ -1,0 +1,239 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite,amsmath,amssymb,booktabs,graphicx,xcolor,url}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\definecolor{navy}{HTML}{163951}
+\definecolor{teal}{HTML}{096B73}
+\definecolor{rust}{HTML}{9C3F20}
+\tikzset{
+ stage/.style={draw=navy,rounded corners=2pt,fill=blue!4,text width=31mm,
+   minimum height=13mm,align=left,inner sep=4pt,line width=.55pt},
+ obs/.style={stage,fill=teal!9,draw=teal},
+ gate/.style={stage,fill=orange!11,draw=rust},
+ flow/.style={stage,text width=47mm,minimum height=8mm,align=center},
+ decision/.style={diamond,draw=rust,fill=orange!11,aspect=3,text width=23mm,align=center,inner sep=1pt},
+ pipe/.style={-{Latex[length=2mm]},navy,line width=.65pt},
+ reserved/.style={pipe,draw=rust,dashed}
+}
+% Overleaf: paste this file into main.tex and compile with pdfLaTeX.
+% The figures, plotted coordinates, and bibliography are inline.
+\title{Calibrating a Microscopic Traffic Reference for Mixed-Autonomy Studies Using NGSIM I-80 Data}
+\author{\IEEEauthorblockN{Barla Venkata Vignesh Sree Charan \quad Jarajapu Indra Neel\\
+Veerla Kavyamrutha \quad Thota Naresh}
+\IEEEauthorblockA{\textit{Department of Computer Science and Engineering (CSE-1)}\\
+\textit{Koneru Lakshmaiah Education Foundation (Deemed to be University)}\\
+Vaddeswaram, Andhra Pradesh, India\\
+\texttt{2300033010@kluniversity.in}\quad\texttt{2300030272@kluniversity.in}\\
+\texttt{2300032081@kluniversity.in}\quad\texttt{2300030679@kluniversity.in}}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Traffic simulators used to study autonomous vehicles are often calibrated against observed throughput, although matching throughput alone can leave important differences in speed and following behavior. This paper develops a reproducible microscopic reference using observed trajectories from Interstate 80 in Emeryville, California. The workflow prepares observed demand, fits a boundary-conditioned simulator with a bounded search, and checks a separate mixed-autonomy execution against an archived output oracle. The selected driver profile achieved a three-seed mean calibration score of 84.88 out of 100. Across eighteen lane and time bins, the mean absolute differences were 146.44 vehicles per hour and 1.23 meters per second. One bin matched at 1464 vehicles per hour while mean speed differed by 1.55 meters per second. The mixed-autonomy reference reproduced 513 automated and 1539 human-driven assignments and 1993 completed trip records. In a historical temporal holdout, the default and calibrated configurations both agreed in zero of two windows. The results show why calibration fit, executable reproduction, and out-of-sample agreement require separate evidence.
+\end{abstract}
+\begin{IEEEkeywords}
+traffic microsimulation, model calibration, vehicle trajectories, mixed autonomy, reproducibility
+\end{IEEEkeywords}
+
+\section{Introduction}
+Microscopic simulation lets researchers study automated and human-driven traffic under controlled conditions. Such studies need a human-driver reference that represents the measured operating conditions of the corridor. Throughput is informative, but distinct speeds, spacings, and lane distributions can generate similar counts. Parameters that control these behaviors can be difficult to distinguish under a particular observed trajectory \cite{wang}.
+
+We ask whether a reproducible calibration workflow can expose mismatches that a flow comparison would miss. Observed data come from the Next Generation Simulation (NGSIM) program \cite{ngsim}. The reference runs in Simulation of Urban MObility (SUMO) \cite{sumo}. This paper contributes a recorded multi-metric calibration, a comparison across lane and time bins, and an output-checking protocol for a fixed mixed-autonomy fixture. A historical temporal holdout provides evidence about a later interval of the same corridor. The workload does not measure the causal effect of automated vehicles on traffic.
+
+\section{Related Work}
+Wang \emph{et al.} distinguish structural identifiability from practical identifiability in car-following models \cite{wang}. Ciuffo and Lima Azevedo show how sensitivity analysis can narrow a calibration problem to parameters that influence measured outputs \cite{ciuffo}. These works motivate documenting which behaviors and parameters a calibration constrains. In mixed-autonomy applications, Pelizza \emph{et al.} study lane-change behavior \cite{pelizza}, and Chang and Chen evaluate dedicated-lane designs \cite{chang}. The present work focuses on the quality and reproducibility of the reference on which such comparisons depend.
+
+\section{Methodology}
+\subsection{Observations and Simulation Workload}
+The local I-80 export contains 4,566,387 trajectory observations. The selected 960-s calibration interval contains 1,250,770 observations at 10 Hz and ends before the registered temporal cutoff. The first observed lane and entry conditions define vehicle demand. The schematic network represents a 503-m, six-lane mainline and an entry ramp. High-occupancy lane eligibility is approximated using the starting lane because vehicle occupancy is unavailable. The downstream speed condition uses a lane-specific quantile in 60-s blocks derived from calibration-side data. SUMO 1.27.1 advances at a 0.1-s step.
+
+The first 60 s are warm-up. Flow and passage headway are measured at the 350-m station. The three scoring bins are 60--360, 360--660, and 660--960 s. Counts over five minutes are multiplied by 12 for hourly flow. Lane speed and lane changes are measured in the designated corridor interior. Observed and simulated trajectories use the same measurement definitions. Figure~\ref{fig:pipeline} shows how the calibration and evidence paths are separated.
+
+\begin{figure*}[t]
+\centering
+\resizebox{.98\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize]
+ \node[obs] (raw) at (0,0) {\textbf{Recorded trajectories}\\NGSIM I-80 source and digest};
+ \node[obs] (prep) at (4.2,0) {\textbf{Prepare observations}\\Validate cadence, units and vehicle records};
+ \node[obs] (split) at (8.4,0) {\textbf{Temporal partition}\\Register cutoff and fitting interval};
+ \node[gate] (hold) at (12.6,0) {\textbf{Reserved observations}\\Historical holdout targets read after selection};
+ \node[stage] (input) at (0,-2.05) {\textbf{Build SUMO inputs}\\Network, lane access, demand and boundary};
+ \node[stage] (fit) at (4.2,-2.05) {\textbf{Search and score}\\Create trial, simulate, measure and rank};
+ \node[stage] (freeze) at (8.4,-2.05) {\textbf{Retain reference}\\Save chosen vector and confirm with two seeds};
+ \node[gate] (check) at (12.6,-2.05) {\textbf{Historical transfer test}\\Evaluate joint agreement in two windows};
+ \node[stage] (lane) at (0,-4.1) {\textbf{Lane comparisons}\\Observed and simulated speeds and flows};
+ \node[stage] (replay) at (4.2,-4.1) {\textbf{Human-driver replay}\\Verify trajectories and trips};
+ \node[stage] (mixed) at (8.4,-4.1) {\textbf{Mixed-autonomy run}\\Assign cohort and apply TraCI control};
+ \node[stage] (oracle) at (12.6,-4.1) {\textbf{Reproduction oracle}\\Verify cohort, trips, metrics and events};
+ \draw[pipe] (raw) -- (prep);
+ \draw[pipe] (prep) -- (split);
+ \draw[reserved] (split) -- (hold);
+ \draw[pipe] (split.south) -- ++(0,-.28) -| (input.north);
+ \draw[pipe] (input) -- (fit);
+ \draw[pipe] (fit) -- (freeze);
+ \draw[pipe] (freeze.south) -- ++(0,-.33) -| (lane.north);
+ \draw[pipe] (freeze.south) -- ++(0,-.33) -| (replay.north);
+ \draw[pipe] (freeze) -- (mixed);
+ \draw[pipe] (mixed) -- (oracle);
+ \draw[reserved] (hold) -- (check);
+ \draw[reserved] (freeze) -- (check);
+\end{tikzpicture}}
+\caption{Calibration and verification architecture. Solid links trace calibration-side evidence. Dashed links show the historical holdout branch after selection. The human-driver replay and mixed-autonomy execution have separate outputs.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Parameter Search and Composite Fit}
+The seeded Optuna tree-structured Parzen estimator \cite{optuna} ran twelve calibration trials at simulation seed 42, including four explicitly queued starting configurations. Table~\ref{tab:params} gives the search dimensions and selected settings. The best valid profile was retained and evaluated without refitting at seeds 43 and 44.
+
+\begin{table}[t]
+\caption{Parameter bounds and selected reference values}
+\label{tab:params}
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Parameter & Bounds & Selected\\
+\midrule
+Desired time headway (s) & 0.5--3.0 & 1.30\\
+Standstill gap (m) & 1.0--4.0 & 2.00\\
+Driver imperfection & 0--1 & 0.50\\
+Lane-change speed gain & 0--2 & 1.25\\
+Lane-change cooperation & 0--1 & 1.00\\
+Boundary speed quantile & 0.50--0.95 & 0.85\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The fit combines five component scores on a 0--100 scale.
+\begin{equation}
+ F=0.30S_v+0.25S_q+0.20S_h+0.15S_l+0.10S_t .
+\end{equation}
+The speed score $S_v$ averages $100(1-D)$ across lanes, where $D$ is the two-sample Kolmogorov--Smirnov statistic. The headway score $S_h$ applies the same statistic to passage headways below 5 s. The flow score $S_q$ uses $100(1-\mathrm{MAPE})$ with a floor of zero and omits zero observed denominators. The lane-change score $S_l$ applies the same mapping to the absolute relative error in lane-change frequency. The temporal score $S_t$ uses the largest finite Pearson correlation of aggregate flow at lags of $-2$ to $+2$ bins, clipped to $[0,1]$ and scaled by 100. The archived reference criterion was 80 points.
+
+\subsection{Mixed-Autonomy Control and Verification}
+The mixed-autonomy fixture uses the calibrated assets, a 25\% automated share, and seed 45. It sorts the 2052 scheduled vehicle identities and performs a seeded shuffle to select the first 513 as automated. The Traffic Control Interface (TraCI) activates the controller when an assigned vehicle departs. The controller reads speed and leader state, applies its following logic, and requests a speed subject to SUMO checks. It uses a 1.5-s time gap, a 3-m standstill gap, and acceleration requests between $-3.0$ and $1.5\,\mathrm{m/s^2}$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize,node distance=4mm]
+ \node[flow] (open) {\textbf{Check frozen fixture}\\Verify profile, seed and asset digests};
+ \node[flow,below=of open] (init) {\textbf{Initialize SUMO and cohort}\\Sort and shuffle scheduled vehicle IDs};
+ \node[decision,below=of init] (type) {Automated\\vehicle departs?};
+ \node[flow,below=of type] (add) {\textbf{Activate its TraCI controller}\\Apply safety mode and enrol vehicle};
+ \node[flow,below=of add] (step) {\textbf{Process the 0.1-s step}\\Update active AV speed requests; retain native human driving; record events};
+ \node[decision,below=of step] (done) {960 s\\reached?};
+ \node[flow,below=of done] (oracle) {\textbf{Evaluate the expected outputs}\\Verify cohort counts and match archived trip attributes, traffic metrics and safety telemetry};
+ \draw[pipe] (open) -- (init);
+ \draw[pipe] (init) -- (type);
+ \draw[pipe] (type) -- node[right,font=\tiny]{yes} (add);
+ \draw[pipe] (type.east) -- ++(13mm,0) |- (step.east);
+ \node[font=\tiny,anchor=south] at ([xshift=7mm]type.east) {no};
+ \draw[pipe] (add) -- (step);
+ \draw[pipe] (step) -- (done);
+ \draw[pipe] (done) -- node[right,font=\tiny]{yes} (oracle);
+ \draw[pipe] (done.west) -- ++(-13mm,0) |- (type.west);
+ \node[font=\tiny,anchor=south] at ([xshift=-7mm]done.west) {no};
+\end{tikzpicture}
+\caption{Mixed-autonomy execution and output checking at seed 45. The loop activates newly departed automated vehicles and updates the active cohort on successive steps.}
+\label{fig:oracle}
+\end{figure}
+The expected assignment count is derived independently from frozen demand. The run also compares every completed-trip attribute, reported traffic metrics, and safety telemetry with the preserved output oracle. The monitor consolidates events by vehicle and records collisions, time to collision (TTC) below 1.5 s, braking below $-6\,\mathrm{m/s^2}$, and headways below 0.5 s when speed exceeds $20\,\mathrm{m/s}$. Figure~\ref{fig:oracle} distinguishes the step loop from the final comparison.
+
+\subsection{Historical Temporal Validation}
+The archived validation used a later I-80 interval, with 60 s of warm-up and two 300-s windows. Default and calibrated runs used matched seeds 45--47. Each window was evaluated on throughput, mean headway, and mean speed in each of six lanes. An agreement required each three-seed simulated mean to fall within its observed 95\% interval. The intervals use five one-minute blocks per window and a Student $t$ critical value. Repeated seeds improve the estimate of the simulation mean within a window and leave the number of observed windows at two.
+
+
+\section{Results}
+\subsection{Calibration Fit and Lane-Level Errors}
+Table~\ref{tab:fit} reports the scores of the selected configuration. Its mean fit of 84.88 exceeded the archived 80-point reference criterion. Figure~\ref{fig:lanes} shows the 18 lane and time bins. Across the rounded values in the archived comparison, the unweighted mean absolute differences are 146.44 vehicles/h for flow and 1.23 m/s for mean speed. These descriptive averages summarize bins from one corridor and one selected calibration.
+
+In lane 2 during 660--960 s, the observed and simulated flows were both 1464 vehicles/h. The observed mean speed was 7.08 m/s and the simulated mean was 8.63 m/s, a difference of 1.55 m/s. In lane 4 all three bins underpredicted flow by 212--284 vehicles/h. Lane 6 overpredicted by 144--292 vehicles/h. The residuals reveal where traffic differs even when the composite meets its overall criterion.
+
+\begin{table}[t]
+\caption{Fit at the selected reference profile}
+\label{tab:fit}
+\centering
+\begin{tabular}{@{}llr@{}}
+\toprule
+Seed & Role & Fit (/100)\\
+\midrule
+42 & Selected search trial & 84.54\\
+43 & Confirmation & 85.30\\
+44 & Confirmation & 84.81\\
+\midrule
+\multicolumn{2}{@{}l}{Arithmetic mean} & \textbf{84.88}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+ group style={group size=2 by 1,horizontal sep=12mm},
+ width=.45\textwidth,height=4.5cm,
+ xmin=.5,xmax=18.5,xtick={2,5,8,11,14,17},
+ xticklabels={L1,L2,L3,L4,L5,L6},
+ xlabel={Lane (three ordered bins)},
+ tick label style={font=\scriptsize},label style={font=\scriptsize},
+ title style={font=\footnotesize},grid=major,grid style={gray!22},
+ legend style={font=\scriptsize,draw=none,at={(.5,-.40)},anchor=north,legend columns=2}]
+\nextgroupplot[title={(a) Station flow},ylabel={Flow (vehicles/h)},ymin=850,ymax=1850]
+\addplot[teal,thick,only marks,mark=*,mark size=1.8pt] coordinates {(1,1368) (2,1404) (3,1512) (4,1548) (5,1356) (6,1464) (7,1248) (8,1140) (9,1200) (10,1296) (11,1212) (12,1308) (13,1392) (14,1236) (15,1284) (16,1452) (17,1512) (18,1476)};
+\addlegendentry{Observed}
+\addplot[rust,thick,only marks,mark=+,mark size=2.5pt] coordinates {(1,1308) (2,1380) (3,1536) (4,1408) (5,1488) (6,1464) (7,1304) (8,1384) (9,1188) (10,1012) (11,944) (12,1096) (13,1100) (14,1084) (15,1172) (16,1744) (17,1700) (18,1620)};
+\addlegendentry{SUMO mean}
+\nextgroupplot[title={(b) Interior mean speed},ylabel={Speed (m/s)},ymin=4,ymax=23]
+\addplot[teal,thick,only marks,mark=*,mark size=1.8pt] coordinates {(1,16.96) (2,18.88) (3,15.34) (4,7.89) (5,6.76) (6,7.08) (7,8.25) (8,6.49) (9,6.69) (10,7.56) (11,5.91) (12,5.58) (13,8.61) (14,6.60) (15,5.90) (16,7.96) (17,7.25) (18,6.20)};
+\addplot[rust,thick,only marks,mark=+,mark size=2.5pt] coordinates {(1,19.40) (2,21.36) (3,17.72) (4,9.30) (5,8.20) (6,8.63) (7,8.75) (8,7.51) (9,7.56) (10,8.29) (11,5.99) (12,6.93) (13,8.28) (14,6.70) (15,7.18) (16,9.75) (17,7.98) (18,7.88)};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Observed versus simulated measurements for the NGSIM I-80 calibration interval. Each lane has three successive 300-s bins, beginning at 60 s. Simulated marks are means over seeds 42--44. Lane 2's third flow pair overlaps at 1464 vehicles/h, while its speed pair differs by 1.55 m/s.}
+\label{fig:lanes}
+\end{figure*}
+
+\subsection{Reproduction and Safety Telemetry}
+The calibrated human-driver replay reproduced 1990 trips and 9600 inspector samples. Separately, the live mixed-autonomy fixture reproduced 513 automated and 1539 human-driven assignments, 9600 simulation steps, and 1993 completed trip records. The live verification took 264.95 s on a Windows workstation. All nine reproduction checks matched the expected provenance, counts, and archived outputs.
+
+The mixed-autonomy monitor reproduced ten critical TTC events over 951.95 vehicle-km. The seed-45 assignment placed all ten event subjects in the human-driven cohort. This classification records the assigned control mode of each subject. The evidence does not identify the cause of each event. An output oracle can match a nonzero safety-event count while demonstrating that the software reproduced the workload.
+
+\subsection{Historical Out-of-Sample Agreement}
+Both configurations met the joint criterion in zero of two windows, yielding a gain of zero percentage points. In the first scoring window, observed lane-2 mean speed was 3.65 m/s with an interval of 1.48--5.81 m/s. The default simulation mean was 24.28 m/s and the calibrated simulation mean was 9.33 m/s. Both windows met the throughput comparison. The calibrated speed moved closer to the observed value in that lane and window while still missing the observed interval.
+
+\section{Discussion}
+This study separates fit to measured variables, repeatable software execution, and transfer to independent observations. The first two checks establish a reproducible reference for the specified corridor and workload. The archived temporal test failed its joint window rule. At the calibration stage, the exact lane-bin flow match alongside a speed mismatch already showed that agreement in one summary measure could hide a difference in another. These results are compatible with weak practical identifiability. The measurements alone cannot identify the fitted parameters uniquely or determine the range of effects across alternative calibrations.
+
+The model simplifies the ramp and downstream geometry and uses an entry-lane proxy for high-occupancy access. It remains unclear how much each assumption contributes to the residuals. The reproduction run uses one seed and one automated share. The historical temporal agreement study has two consecutive scoring windows on the same corridor, so its evidence does not establish cross-site behavior or field safety. The archive cannot be used as a fresh confirmatory holdout.
+
+A follow-up study would pre-register a matched experiment across independently selected profiles that fit the same observations comparably well. It would hold demand, workload and scoring conditions fixed, measure the direction and magnitude of automated-vehicle effects relative to a matched human-driver case, and distinguish between-profile variation from simulation-seed variation. Independent observations would be reserved before tuning.
+
+\section{Conclusion}
+The NGSIM I-80 calibration produced a repeatable SUMO reference with a mean fit of 84.88/100. A separate mixed-autonomy execution reproduced its vehicle assignments, trip records and logged telemetry. Local speed errors remained even in a bin with exact flow agreement, and a historical temporal comparison failed the joint agreement rule. These findings support reporting disaggregated fit, executable reproduction, and independent evaluation evidence when calibrating a traffic simulation for mixed-autonomy research.
+
+\section*{Reproducibility}
+The observation source is the USDOT NGSIM catalogue \cite{ngsim}. The project repository records the preparation workflow, simulator configuration, and verification commands \cite{repo}. The calibration report identifier is \texttt{b7d2899906f5}. The mixed-autonomy verification receipt is \texttt{E-CP1-REF-001}. The plotted marks are embedded in the manuscript and come from the archived lane comparison table.
+
+\section*{Acknowledgment}
+The authors thank Ms. Cherukupalli Naga Lakshmi Sowjanya for project guidance. OpenAI Codex was used to draft the manuscript text and to write the LaTeX for the workflow diagrams and lane comparison figure. The quantitative inputs came from the project run records and the archived lane comparison table.
+
+\IEEEtriggeratref{3}
+\begin{thebibliography}{00}
+\bibitem{wang}
+Y. Wang, M. L. Delle Monache, and D. B. Work, \textquotedblleft Identifiability of car-following dynamics,\textquotedblright\ \emph{Physica D: Nonlinear Phenomena}, vol. 430, art. no. 133090, 2022, doi: 10.1016/j.physd.2021.133090.
+\bibitem{ngsim}
+U.S. Department of Transportation, \textquotedblleft Next Generation Simulation (NGSIM) Vehicle Trajectories and Supporting Data,\textquotedblright\ Data Catalog. [Online]. Available: \url{https://data.transportation.gov/d/8ect-6jqj}
+\bibitem{sumo}
+P. Alvarez Lopez \emph{et al.}, \textquotedblleft Microscopic traffic simulation using SUMO,\textquotedblright\ in \emph{Proc. IEEE Intell. Transp. Syst. Conf.}, 2018, pp. 2575--2582, doi: 10.1109/ITSC.2018.8569938.
+\bibitem{ciuffo}
+B. Ciuffo and C. Lima Azevedo, \textquotedblleft A sensitivity-analysis-based approach for the calibration of traffic simulation models,\textquotedblright\ \emph{IEEE Trans. Intell. Transp. Syst.}, vol. 15, no. 3, pp. 1298--1309, 2014, doi: 10.1109/TITS.2014.2302674.
+\bibitem{pelizza}
+A. Pelizza, F. Orsini, S. Yilmaz-Niewerth, R. Rossi, and B. Friedrich, \textquotedblleft Exploring the impact of automated vehicles lane-changing behavior on urban network efficiency,\textquotedblright\ in \emph{Proc. Models Technol. Intell. Transp. Syst.}, 2023, doi: 10.1109/MT-ITS56129.2023.10241492.
+\bibitem{chang}
+Q. Chang and H. Chen, \textquotedblleft Impacts of autonomous vehicles on freeway with conditional isolated and dedicated lanes,\textquotedblright\ \emph{Sci. Rep.}, vol. 15, art. no. 21374, 2025, doi: 10.1038/s41598-025-06735-x.
+\bibitem{optuna}
+T. Akiba, S. Sano, T. Yanase, T. Ohta, and M. Koyama, \textquotedblleft Optuna: A next-generation hyperparameter optimization framework,\textquotedblright\ in \emph{Proc. ACM SIGKDD Int. Conf. Knowl. Discovery Data Mining}, 2019, pp. 2623--2631, doi: 10.1145/3292500.3330701.
+\bibitem{repo}
+ROBO-28 Team, \textquotedblleft Traffic simulation calibration for autonomous transport studies,\textquotedblright\ project repository, 2026. [Online]. Available: \url{https://github.com/indraneelj/ROBO-28-v2}
+\end{thebibliography}
+\end{document}

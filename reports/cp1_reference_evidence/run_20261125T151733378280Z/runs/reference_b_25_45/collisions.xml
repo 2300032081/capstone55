@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-11-25T20:47:35.623797+05:30 by Eclipse SUMO sumo 1.27.1
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="reports\cp1_reference_evidence\run_20261125T151733378280Z\runs\reference_b_25_45\network.net.xml"/>
+        <route-files value="reports\cp1_reference_evidence\run_20261125T151733378280Z\runs\reference_b_25_45\routes.rou.xml"/>
+        <additional-files value="reports\cp1_reference_evidence\run_20261125T151733378280Z\runs\reference_b_25_45\boundary.add.xml"/>
+    </input>
+
+    <output>
+        <tripinfo-output value="D:\ROBO-28-v2\reports\cp1_reference_evidence\run_20261125T151733378280Z\runs\reference_b_25_45\tripinfo.xml"/>
+        <collision-output value="D:\ROBO-28-v2\reports\cp1_reference_evidence\run_20261125T151733378280Z\runs\reference_b_25_45\collisions.xml"/>
+    </output>
+
+    <time>
+        <begin value="0"/>
+        <end value="960"/>
+        <step-length value="0.1"/>
+    </time>
+
+    <processing>
+        <time-to-teleport value="-1"/>
+    </processing>
+
+    <report>
+        <log value="D:\ROBO-28-v2\reports\cp1_reference_evidence\run_20261125T151733378280Z\runs\reference_b_25_45\sumo.log"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <traci_server>
+        <remote-port value="49679"/>
+    </traci_server>
+
+    <random_number>
+        <seed value="45"/>
+    </random_number>
+
+</sumoConfiguration>
+-->
+
+<collisions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/collision_file.xsd">
+</collisions>

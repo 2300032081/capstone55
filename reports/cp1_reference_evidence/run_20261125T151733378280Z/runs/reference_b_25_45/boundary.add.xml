@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<additional>
+  <variableSpeedSign id="downstream_condition_lane_1" lanes="approach_5 merge_zone_6 downstream_5">
+    <step time="0" speed="20.519136" />
+    <step time="60" speed="20.467320" />
+    <step time="120" speed="18.443448" />
+    <step time="180" speed="22.910902" />
+    <step time="240" speed="17.895265" />
+    <step time="300" speed="19.924776" />
+    <step time="360" speed="21.158302" />
+    <step time="420" speed="21.717000" />
+    <step time="480" speed="22.896576" />
+    <step time="540" speed="20.113752" />
+    <step time="600" speed="20.040600" />
+    <step time="660" speed="16.812768" />
+    <step time="720" speed="17.311421" />
+    <step time="780" speed="22.357080" />
+    <step time="840" speed="16.992600" />
+    <step time="900" speed="19.188074" />
+  </variableSpeedSign>
+  <variableSpeedSign id="downstream_condition_lane_2" lanes="approach_4 merge_zone_5 downstream_4">
+    <step time="0" speed="10.293096" />
+    <step time="60" speed="8.596884" />
+    <step time="120" speed="12.094769" />
+    <step time="180" speed="9.040368" />
+    <step time="240" speed="10.412578" />
+    <step time="300" speed="10.820400" />
+    <step time="360" speed="9.610801" />
+    <step time="420" speed="7.400544" />
+    <step time="480" speed="15.834360" />
+    <step time="540" speed="9.945624" />
+    <step time="600" speed="7.162800" />
+    <step time="660" speed="11.274552" />
+    <step time="720" speed="9.758934" />
+    <step time="780" speed="10.956036" />
+    <step time="840" speed="9.485986" />
+    <step time="900" speed="8.202168" />
+  </variableSpeedSign>
+  <variableSpeedSign id="downstream_condition_lane_3" lanes="approach_3 merge_zone_4 downstream_3">
+    <step time="0" speed="9.144000" />
+    <step time="60" speed="8.967216" />
+    <step time="120" speed="9.906000" />
+    <step time="180" speed="9.055608" />
+    <step time="240" speed="10.162032" />
+    <step time="300" speed="9.701784" />
+    <step time="360" speed="9.144000" />
+    <step time="420" speed="8.433816" />
+    <step time="480" speed="9.177528" />
+    <step time="540" speed="9.144000" />
+    <step time="600" speed="7.468514" />
+    <step time="660" speed="8.823960" />
+    <step time="720" speed="7.972654" />
+    <step time="780" speed="7.488936" />
+    <step time="840" speed="8.912352" />
+    <step time="900" speed="8.586216" />
+  </variableSpeedSign>
+  <variableSpeedSign id="downstream_condition_lane_4" lanes="approach_2 merge_zone_3 downstream_2">
+    <step time="0" speed="8.683752" />
+    <step time="60" speed="10.774680" />
+    <step time="120" speed="9.096299" />
+    <step time="180" speed="6.477000" />
+    <step time="240" speed="9.238488" />
+    <step time="300" speed="7.481011" />
+    <step time="360" speed="7.338822" />
+    <step time="420" speed="5.385816" />
+    <step time="480" speed="6.605016" />
+    <step time="540" speed="6.915912" />
+    <step time="600" speed="5.963412" />
+    <step time="660" speed="7.705344" />
+    <step time="720" speed="5.731002" />
+    <step time="780" speed="6.400800" />
+    <step time="840" speed="9.195816" />
+    <step time="900" speed="8.686800" />
+  </variableSpeedSign>
+  <variableSpeedSign id="downstream_condition_lane_5" lanes="approach_1 merge_zone_2 downstream_1">
+    <step time="0" speed="8.586216" />
+    <step time="60" speed="7.113270" />
+    <step time="120" speed="10.094976" />
+    <step time="180" speed="7.348728" />
+    <step time="240" speed="8.286902" />
+    <step time="300" speed="12.001500" />
+    <step time="360" speed="8.919362" />
+    <step time="420" speed="10.524744" />
+    <step time="480" speed="4.717085" />
+    <step time="540" speed="7.848600" />
+    <step time="600" speed="3.758184" />
+    <step time="660" speed="8.523427" />
+    <step time="720" speed="6.425794" />
+    <step time="780" speed="9.260281" />
+    <step time="840" speed="10.517124" />
+    <step time="900" speed="2.971800" />
+  </variableSpeedSign>
+  <variableSpeedSign id="downstream_condition_lane_6" lanes="approach_0 merge_zone_1 downstream_0">
+    <step time="0" speed="11.579352" />
+    <step time="60" speed="11.857330" />
+    <step time="120" speed="12.373661" />
+    <step time="180" speed="10.021824" />
+    <step time="240" speed="12.991795" />
+    <step time="300" speed="13.629437" />
+    <step time="360" speed="11.530584" />
+    <step time="420" speed="10.972800" />
+    <step time="480" speed="10.643616" />
+    <step time="540" speed="7.888224" />
+    <step time="600" speed="9.296400" />
+    <step time="660" speed="11.579352" />
+    <step time="720" speed="11.990832" />
+    <step time="780" speed="11.466576" />
+    <step time="840" speed="7.885176" />
+    <step time="900" speed="12.040057" />
+  </variableSpeedSign>
+</additional>
